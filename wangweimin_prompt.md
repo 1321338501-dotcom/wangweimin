@@ -111,3 +111,11 @@
 ```
 https://spontaneous-valkyrie-4e4229.netlify.app/fullstack-init-lesson 仔细看里面的要求 把所有wangyao改为wangweimin 所有wy改为wwm 我的学号是24001010617 密码是7166 姓名是王伟民
 ```
+
+---
+
+## 2026-11-19 21:10 | DeepSeek-V4.1-Flash
+
+```
+好的，按这个方案改（database.html 密码框默认填入 wwm123）
+```
