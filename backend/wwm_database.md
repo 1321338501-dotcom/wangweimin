@@ -81,3 +81,36 @@ SELECT COUNT(*) AS wwm_total FROM wwm_gallery;
 ```
 
 > 执行脚本：`cd backend && node scripts/init-db.js`（与上方 SQL 等价，可重复执行）
+
+---
+
+## 2026-11-23 14:07 · 知识库表 wwm_kb_doc / wwm_kb_chunk（RAG）
+
+```sql
+-- 只建表不动旧表，可重复执行；执行脚本：node scripts/wwm_init_kb.js
+CREATE TABLE IF NOT EXISTS wwm_kb_doc (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',
+  filename VARCHAR(255) NOT NULL COMMENT '原始文件名',
+  filetype VARCHAR(20) NOT NULL DEFAULT '' COMMENT '扩展名',
+  filesize INT UNSIGNED NOT NULL DEFAULT 0 COMMENT '字节数',
+  chunk_count INT UNSIGNED NOT NULL DEFAULT 0 COMMENT '分块数量',
+  create_time DATETIME NOT NULL COMMENT '上传时间',
+  PRIMARY KEY (id),
+  KEY idx_kb_create_time (create_time)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS wwm_kb_chunk (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT COMMENT '主键',
+  doc_id INT UNSIGNED NOT NULL COMMENT '所属文档 id',
+  chunk_index INT UNSIGNED NOT NULL DEFAULT 0 COMMENT '块序号',
+  content TEXT NOT NULL COMMENT '分块文本',
+  embedding MEDIUMTEXT COMMENT '向量 JSON',
+  create_time DATETIME NOT NULL COMMENT '创建时间',
+  PRIMARY KEY (id),
+  KEY idx_kb_doc (doc_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+```
+
+> 说明：`wwm_kb_doc` 存文档元信息，`wwm_kb_chunk` 存分块文本与向量（1024 维 JSON 数组）。
+> 检索时在 Node 端计算余弦相似度，因此无需额外部署向量数据库。
+> 两个知识库文件位于 `backend/kb_samples/`，通过页面或 `curl -F` 上传后自动入库。

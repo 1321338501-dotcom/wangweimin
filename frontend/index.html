@@ -24,6 +24,22 @@
     <span class="wwm_hero__id">姓名：王伟民　学号：24001010617</span>
   </section>
 
+  <!-- 原生 Swiper 轮播图 -->
+  <section class="wwm_section">
+    <div class="wwm_section__title">
+      <h2>精选图文 · 轮播</h2>
+      <p>原生 JS 实现的 Swiper，自动播放 / 左右切换 / 指示器</p>
+    </div>
+    <div class="wwm_swiper" id="wwmSwiper">
+      <div class="wwm_swiper__track" id="wwmSwiperTrack">
+        <!-- JS 动态填充 -->
+      </div>
+      <button class="wwm_swiper__btn wwm_swiper__btn--prev" id="wwmSwiperPrev" aria-label="上一张">‹</button>
+      <button class="wwm_swiper__btn wwm_swiper__btn--next" id="wwmSwiperNext" aria-label="下一张">›</button>
+      <div class="wwm_swiper__dots" id="wwmSwiperDots"></div>
+    </div>
+  </section>
+
   <section class="wwm_section">
     <div class="wwm_section__title">
       <h2>页面导航</h2>
@@ -51,6 +67,46 @@
           <span class="wwm_card__num">03 · GALLERY</span>
           <h3>图文列表</h3>
           <p>读取数据库表 <code>wwm_gallery</code>，通过 <code>/api/gallery</code> 展示上图下文卡片。</p>
+        </div>
+        <span class="wwm_card__go">进入页面 →</span>
+      </a>
+      <a class="wwm_card" href="chat.html">
+        <div>
+          <span class="wwm_card__num">04 · CHAT</span>
+          <h3>AI 聊天</h3>
+          <p>前端把问题发给 <code>/api/chat</code>，由后端带 Key 请求大模型，支持多轮对话与平台切换。</p>
+        </div>
+        <span class="wwm_card__go">进入页面 →</span>
+      </a>
+      <a class="wwm_card" href="service.html">
+        <div>
+          <span class="wwm_card__num">05 · SERVICE</span>
+          <h3>在线客服</h3>
+          <p>同一套接口，只改 system 人设，就变成「中华美食街」的在线客服。</p>
+        </div>
+        <span class="wwm_card__go">进入页面 →</span>
+      </a>
+      <a class="wwm_card" href="kb.html">
+        <div>
+          <span class="wwm_card__num">06 · RAG</span>
+          <h3>知识库问答</h3>
+          <p>上传 doc/docx/ppt/pdf/txt，自动解析分块并向量化，基于检索结果作答并给出出处。</p>
+        </div>
+        <span class="wwm_card__go">进入页面 →</span>
+      </a>
+      <a class="wwm_card" href="vision.html">
+        <div>
+          <span class="wwm_card__num">07 · VISION</span>
+          <h3>图像识别</h3>
+          <p>上传图片，由 <code>/api/vision</code> 调用视觉模型返回中文描述。</p>
+        </div>
+        <span class="wwm_card__go">进入页面 →</span>
+      </a>
+      <a class="wwm_card" href="asr.html">
+        <div>
+          <span class="wwm_card__num">08 · ASR</span>
+          <h3>语音识别</h3>
+          <p>上传音频或现场录音，七牛 qwen-audio-3.0-asr-flash 输出文字。</p>
         </div>
         <span class="wwm_card__go">进入页面 →</span>
       </a>
