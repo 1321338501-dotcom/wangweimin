@@ -1,48 +1,51 @@
+<!--
+  姓名：王伟民 | 学号：24001010617 | 时间：2026-12-03
+  项目：波点音乐 - 听歌识曲
+  功能：上传音频片段，调用 /api/asr 语音识别，识别歌词/语音内容。
+-->
 <!DOCTYPE html>
-<!-- 姓名：王伟民 | 学号：24001010617 | 时间：2026-11-23 | 大模型：DeepSeek-V4.1-Flash -->
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>语音识别 · 王伟民</title>
-<link rel="stylesheet" href="css/wwm_style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>听歌识曲 - 波点音乐</title>
+  <link rel="stylesheet" href="css/wwm_style.css">
 </head>
 <body>
-<div class="wwm_page">
-  <header class="wwm_header">
-    <a class="wwm_brand" href="index.html"><span class="wwm_brand__badge">WWM</span>王伟民的全栈实践</a>
-    <div class="wwm_header__meta">学号 24001010617 · 语音识别</div>
-  </header>
-
-  <section class="wwm_panel">
-    <h2>语音识别</h2>
-    <p class="wwm_panel__sub">使用七牛的 qwen-audio-3.0-asr-flash 模型：上传音频或现场录音，输出文字。</p>
-
-    <div class="wwm_api">接口地址：<a id="wwmAsrApi" href="/api/asr" target="_blank">/api/asr</a></div>
-
-    <div class="wwm_file_row">
-      <input type="file" id="wwmAsrFile" accept="audio/*">
-      <button class="wwm_btn" id="wwmAsrBtn" type="button">识别上传的音频</button>
-      <button class="wwm_btn wwm_btn--ghost" id="wwmAsrRecBtn" type="button">开始录音</button>
+  <div class="wwm-app">
+    <div class="wwm-navbar"><a href="about.html" class="wwm-navbar__back">‹</a><div class="wwm-navbar__title">听歌识曲</div></div>
+    <div class="wwm-form">
+      <div style="background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;padding:20px;border-radius:10px;text-align:center;">
+        <div style="font-size:32px;">🎵</div><h3 style="margin-top:8px;">AI 听歌识曲</h3>
+        <div style="font-size:12px;opacity:.8;margin-top:4px;">上传音频片段，AI 帮你识别歌词内容</div>
+      </div>
+      <div class="wwm-form__group" style="margin-top:20px;">
+        <label class="wwm-form__label">选择音频</label>
+        <input type="file" id="wwm_file" accept="audio/*" class="wwm-form__input" style="padding:8px;">
+      </div>
+      <button class="wwm-btn wwm-btn--block" onclick="wwm_asr()">开始识别</button>
+      <div id="wwm_result" style="margin-top:20px;background:#fff;border-radius:10px;padding:16px;font-size:13px;line-height:1.6;color:#333;"></div>
     </div>
-    <p class="wwm_hint">支持 mp3 / wav / m4a / webm 等常见音频；录音需允许浏览器使用麦克风。</p>
-
-    <div id="wwmAsrStatus" class="wwm_chat__status"></div>
-
-    <audio class="wwm_audio" id="wwmAsrAudio" controls style="display:none;"></audio>
-
-    <div id="wwmAsrAnswer" class="wwm_answer" style="display:none;"></div>
-  </section>
-
-  <p><a class="wwm_back" href="index.html">← 返回首页</a></p>
-
-  <footer class="wwm_footer">
-    <span>姓名：王伟民　学号：24001010617</span>
-    <span>语音 → 七牛 ASR → 文字</span>
-  </footer>
-</div>
-
-<script src="js/wwm_common.js"></script>
-<script src="js/wwm_asr.js"></script>
+    <nav class="wwm-tabbar"></nav>
+  </div>
+  <script src="js/wwm_common.js"></script>
+  <script>
+    wwm_renderTabbar('');
+    async function wwm_asr() {
+      const wwm_f = document.getElementById('wwm_file').files[0];
+      if (!wwm_f) { alert('请选择音频'); return; }
+      const wwm_fd = new FormData();
+      wwm_fd.append('audio', wwm_f);
+      document.getElementById('wwm_result').innerHTML = '<div style="color:#888;">识别中...</div>';
+      const wwm_token = localStorage.getItem('wwm_token') || '';
+      try {
+        const wwm_res = await fetch(wwm_API + '/asr', { method: 'POST', body: wwm_fd, headers: wwm_token ? { 'Authorization': 'Bearer ' + wwm_token } : {} });
+        const wwm_d = await wwm_res.json();
+        if (wwm_d.code === 0) {
+          document.getElementById('wwm_result').innerHTML = '<strong>识别结果：</strong><br>' + (wwm_d.data.wwm_text || JSON.stringify(wwm_d.data));
+        } else { document.getElementById('wwm_result').innerHTML = '<span style="color:#e74c3c;">' + wwm_d.msg + '</span>'; }
+      } catch (wwm_e) { document.getElementById('wwm_result').innerHTML = '<span style="color:#e74c3c;">请求失败</span>'; }
+    }
+  </script>
 </body>
 </html>

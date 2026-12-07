@@ -1,0 +1,89 @@
+<!--
+  姓名：王伟民 | 学号：24001010617 | 时间：2026-12-03
+  项目：波点音乐 - 列表页
+  功能：歌单/歌曲 tab 切换列表，支持分页加载，tab 选项卡 JS 效果。
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>波点音乐 - 歌单</title>
+  <link rel="stylesheet" href="css/wwm_style.css">
+</head>
+<body>
+  <div class="wwm-app">
+    <div class="wwm-navbar"><div class="wwm-navbar__title">发现音乐</div></div>
+
+    <div class="wwm-tabs">
+      <div class="wwm-tabs__item active" data-tab="playlist">歌单</div>
+      <div class="wwm-tabs__item" data-tab="song">歌曲</div>
+    </div>
+
+    <div id="wwm_content" style="padding:12px 0;"></div>
+    <div id="wwm_page" style="text-align:center;padding:16px;"></div>
+
+    <nav class="wwm-tabbar"></nav>
+  </div>
+
+  <script src="js/wwm_common.js"></script>
+  <script>
+    /* 作者：王伟民 | 功能：tab 切换歌单/歌曲列表，分页加载 */
+    wwm_renderTabbar('list');
+    let wwm_tab = new URLSearchParams(location.search).get('tab') || 'playlist';
+    let wwm_page = 1;
+
+    function wwm_switchTab(wwm_t) {
+      wwm_tab = wwm_t; wwm_page = 1;
+      document.querySelectorAll('.wwm-tabs__item').forEach(wwm_el => {
+        wwm_el.classList.toggle('active', wwm_el.dataset.tab === wwm_t);
+      });
+      wwm_load();
+    }
+
+    async function wwm_load() {
+      const wwm_box = document.getElementById('wwm_content');
+      wwm_box.innerHTML = '<div style="text-align:center;padding:20px;color:#888;">加载中...</div>';
+      if (wwm_tab === 'playlist') {
+        const wwm_d = await wwm_request('/playlists');
+        if (wwm_d.code !== 0) { wwm_box.innerHTML = '加载失败'; return; }
+        wwm_box.innerHTML = '<div class="wwm-card-grid">' + wwm_d.data.list.map(wwm_p => `
+          <a href="detail.html?id=${wwm_p.id}&type=playlist" class="wwm-card">
+            <img class="wwm-card__img" src="${wwm_p.cover}" alt="${wwm_p.name}">
+            <div class="wwm-card__name">${wwm_p.name}</div>
+            <div class="wwm-card__meta">${wwm_formatCount(wwm_p.play_count)} 次播放</div>
+          </a>`).join('') + '</div>';
+        document.getElementById('wwm_page').innerHTML = '';
+      } else {
+        const wwm_d = await wwm_request(`/songs?page=${wwm_page}&size=10`);
+        if (wwm_d.code !== 0) { wwm_box.innerHTML = '加载失败'; return; }
+        const wwm_html = wwm_d.data.list.map((wwm_s, wwm_i) => `
+          <a href="detail.html?id=${wwm_s.id}" class="wwm-song-item" style="padding:10px 14px;">
+            <span class="wwm-song-item__no">${(wwm_page - 1) * 10 + wwm_i + 1}</span>
+            <img class="wwm-song-item__img" src="${wwm_s.cover}" alt="${wwm_s.title}">
+            <div class="wwm-song-item__info">
+              <div class="wwm-song-item__title">${wwm_s.title}</div>
+              <div class="wwm-song-item__artist">${wwm_s.artist}</div>
+            </div>
+            <span class="wwm-song-item__dur">${wwm_s.duration}"</span>
+          </a>`).join('');
+        wwm_box.innerHTML = '<div class="wwm-song-list">' + wwm_html + '</div>';
+        const wwm_total = wwm_d.data.total;
+        const wwm_pages = Math.ceil(wwm_total / 10);
+        document.getElementById('wwm_page').innerHTML = wwm_pages > 1 ?
+          `<button class="wwm-btn wwm-btn--outline" onclick="wwm_prevPage()" ${wwm_page <= 1 ? 'disabled' : ''}>上一页</button>
+           <span style="margin:0 12px;">${wwm_page}/${wwm_pages}</span>
+           <button class="wwm-btn wwm-btn--outline" onclick="wwm_nextPage()" ${wwm_page >= wwm_pages ? 'disabled' : ''}>下一页</button>` : '';
+      }
+    }
+
+    function wwm_prevPage() { if (wwm_page > 1) { wwm_page--; wwm_load(); } }
+    function wwm_nextPage() { wwm_page++; wwm_load(); }
+
+    document.querySelectorAll('.wwm-tabs__item').forEach(wwm_el => {
+      wwm_el.addEventListener('click', () => wwm_switchTab(wwm_el.dataset.tab));
+    });
+    wwm_switchTab(wwm_tab);
+  </script>
+</body>
+</html>

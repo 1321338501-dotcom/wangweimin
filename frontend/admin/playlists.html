@@ -1,0 +1,104 @@
+<!--
+  姓名：王伟民 | 学号：24001010617 | 时间：2026-12-03
+  项目：波点音乐 - 歌单管理
+  功能：歌单列表、搜索、分页、新增/编辑/删除歌单。
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>歌单管理 - 波点音乐后台</title>
+  <link rel="stylesheet" href="../css/wwm_style.css">
+</head>
+<body style="background:#f5f5f7;">
+  <div id="wwm_nav"></div>
+  <div style="max-width:1100px;margin:0 auto;padding:20px;">
+    <div style="display:flex;gap:10px;margin-bottom:16px;">
+      <input class="wwm-form__input" id="wwm_kw" placeholder="搜索歌单名称" style="max-width:240px;">
+      <button class="wwm-btn" onclick="wwm_load()">搜索</button>
+      <button class="wwm-btn" style="background:#43e97b;margin-left:auto;" onclick="wwm_edit()">+ 新增歌单</button>
+    </div>
+    <div style="background:#fff;border-radius:10px;overflow:hidden;">
+      <table style="width:100%;border-collapse:collapse;font-size:13px;">
+        <thead style="background:#f5f5f7;"><tr>
+          <th style="padding:12px;text-align:left;">ID</th><th style="padding:12px;text-align:left;">封面</th>
+          <th style="padding:12px;text-align:left;">名称</th><th style="padding:12px;text-align:left;">描述</th>
+          <th style="padding:12px;text-align:left;">歌曲</th><th style="padding:12px;text-align:left;">播放量</th>
+          <th style="padding:12px;text-align:left;">操作</th></tr></thead>
+        <tbody id="wwm_tbody"></tbody>
+      </table>
+    </div>
+    <div id="wwm_page" style="margin-top:16px;"></div>
+  </div>
+  <div id="wwm_modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;align-items:center;justify-content:center;">
+    <div style="background:#fff;border-radius:10px;padding:24px;width:90%;max-width:480px;">
+      <h3 id="wwm_modal_title">新增歌单</h3>
+      <input type="hidden" id="wwm_id">
+      <div class="wwm-form__group"><label class="wwm-form__label">歌单名称</label><input class="wwm-form__input" id="wwm_name"></div>
+      <div class="wwm-form__group"><label class="wwm-form__label">描述</label><input class="wwm-form__input" id="wwm_desc"></div>
+      <div class="wwm-form__group"><label class="wwm-form__label">封面URL</label><input class="wwm-form__input" id="wwm_cover"></div>
+      <div class="wwm-form__group"><label class="wwm-form__label">歌曲ID(逗号分隔)</label><input class="wwm-form__input" id="wwm_sids"></div>
+      <div style="display:flex;gap:10px;">
+        <button class="wwm-btn wwm-btn--block" onclick="wwm_save()">保存</button>
+        <button class="wwm-btn wwm-btn--block wwm-btn--outline" onclick="wwm_close()">取消</button>
+      </div>
+    </div>
+  </div>
+  <script src="../js/wwm_common.js"></script>
+  <script src="wwm_admin.js"></script>
+  <script>
+    if (!wwm_adminCheck()) {}
+    document.getElementById('wwm_nav').innerHTML = wwm_adminNav('playlists');
+    let wwm_page = 1;
+    async function wwm_load() {
+      const wwm_kw = document.getElementById('wwm_kw').value.trim();
+      const wwm_d = await wwm_request(`/admin/playlists?page=${wwm_page}&size=10&keyword=${encodeURIComponent(wwm_kw)}`);
+      if (wwm_d.code !== 0) return;
+      document.getElementById('wwm_tbody').innerHTML = wwm_d.data.list.map(wwm_p => `
+        <tr style="border-top:1px solid #eee;">
+          <td style="padding:10px;">${wwm_p.id}</td>
+          <td style="padding:10px;"><img src="${wwm_p.cover.replace(/^images\//, '../images/')}" style="width:36px;height:36px;border-radius:4px;"></td>
+          <td style="padding:10px;">${wwm_p.name}</td>
+          <td style="padding:10px;">${wwm_p.description}</td>
+          <td style="padding:10px;">${wwm_p.song_ids}</td>
+          <td style="padding:10px;">${wwm_p.play_count}</td>
+          <td style="padding:10px;">
+            <a href="javascript:;" onclick='wwm_edit(${JSON.stringify(wwm_p)})' style="color:#667eea;margin-right:12px;">编辑</a>
+            <a href="javascript:;" onclick="wwm_del(${wwm_p.id})" style="color:#e74c3c;">删除</a>
+          </td>
+        </tr>`).join('');
+      const wwm_pages = Math.ceil(wwm_d.data.total / 10);
+      document.getElementById('wwm_page').innerHTML = wwm_pages > 1 ?
+        `<button class="wwm-btn wwm-btn--outline" onclick="wwm_gopage(${wwm_page-1})" ${wwm_page<=1?'disabled':''}>上一页</button>
+         <span style="margin:0 10px;">${wwm_page}/${wwm_pages}</span>
+         <button class="wwm-btn wwm-btn--outline" onclick="wwm_gopage(${wwm_page+1})" ${wwm_page>=wwm_pages?'disabled':''}>下一页</button>` : '';
+    }
+    function wwm_gopage(p){wwm_page=p;wwm_load();}
+    function wwm_edit(p){
+      p=p||{};
+      document.getElementById('wwm_modal_title').textContent=p.id?'编辑歌单':'新增歌单';
+      document.getElementById('wwm_id').value=p.id||'';
+      document.getElementById('wwm_name').value=p.name||'';
+      document.getElementById('wwm_desc').value=p.description||'';
+      document.getElementById('wwm_cover').value=p.cover||'images/cover-01.png';
+      document.getElementById('wwm_sids').value=p.song_ids||'';
+      document.getElementById('wwm_modal').style.display='flex';
+    }
+    function wwm_close(){document.getElementById('wwm_modal').style.display='none';}
+    async function wwm_save(){
+      const body={name:document.getElementById('wwm_name').value.trim(),
+        description:document.getElementById('wwm_desc').value.trim(),
+        cover:document.getElementById('wwm_cover').value.trim(),
+        song_ids:document.getElementById('wwm_sids').value.trim()};
+      if(!body.name){alert('歌单名称必填');return;}
+      const id=document.getElementById('wwm_id').value;
+      const d=id?await wwm_request(`/admin/playlists/${id}`,{method:'PUT',body:JSON.stringify(body)})
+        :await wwm_request('/admin/playlists',{method:'POST',body:JSON.stringify(body)});
+      if(d.code===0){wwm_close();wwm_load();}else alert(d.msg);
+    }
+    async function wwm_del(id){if(!confirm('确认删除？'))return;const d=await wwm_request(`/admin/playlists/${id}`,{method:'DELETE'});if(d.code===0)wwm_load();else alert(d.msg);}
+    wwm_load();
+  </script>
+</body>
+</html>

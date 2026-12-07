@@ -1,0 +1,54 @@
+<!--
+  姓名：王伟民 | 学号：24001010617 | 时间：2026-12-03
+  项目：波点音乐 - 个人中心
+  功能：展示用户信息、收藏歌曲列表，未登录跳转登录，支持退出登录。
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>波点音乐 - 我的</title>
+  <link rel="stylesheet" href="css/wwm_style.css">
+</head>
+<body>
+  <div class="wwm-app">
+    <div class="wwm-navbar"><div class="wwm-navbar__title">我的</div></div>
+    <div id="wwm_profile"></div>
+    <div class="wwm-section"><span class="wwm-section__title">我的收藏</span></div>
+    <div id="wwm_favs" class="wwm-song-list"></div>
+    <nav class="wwm-tabbar"></nav>
+  </div>
+  <script src="js/wwm_common.js"></script>
+  <script>
+    /* 作者：王伟民 | 功能：加载用户信息与收藏列表，未登录跳转登录，支持退出 */
+    wwm_renderTabbar('profile');
+    if (!wwm_isLogin()) { location.href = 'login.html'; }
+
+    async function wwm_loadProfile() {
+      const wwm_d = await wwm_request('/user/profile');
+      if (wwm_d.code !== 0) { wwm_logout(); location.href = 'login.html'; return; }
+      const wwm_u = wwm_d.data;
+      document.getElementById('wwm_profile').innerHTML = `
+        <div style="background:linear-gradient(135deg,#ff2d78,#ff6b9d);color:#fff;padding:30px 14px;text-align:center;">
+          <img src="${wwm_u.avatar}" style="width:70px;height:70px;border-radius:50%;border:3px solid #fff;margin:0 auto;">
+          <div style="font-size:20px;font-weight:700;margin-top:10px;">${wwm_u.nickname}</div>
+          <div style="font-size:12px;opacity:.8;">@${wwm_u.username} · 收藏 ${wwm_u.favorite_count} 首</div>
+          <button class="wwm-btn wwm-btn--outline" style="margin-top:14px;background:rgba(255,255,255,.2);color:#fff;border-color:#fff;" onclick="wwm_doLogout()">退出登录</button>
+        </div>`;
+      const wwm_f = await wwm_request('/favorites');
+      const wwm_list = wwm_f.data.list;
+      document.getElementById('wwm_favs').innerHTML = wwm_list.length ? wwm_list.map(wwm_s => `
+        <a href="detail.html?id=${wwm_s.id}" class="wwm-song-item">
+          <img class="wwm-song-item__img" src="${wwm_s.cover}" alt="${wwm_s.title}">
+          <div class="wwm-song-item__info"><div class="wwm-song-item__title">${wwm_s.title}</div>
+          <div class="wwm-song-item__artist">${wwm_s.artist}</div></div>
+          <span class="wwm-song-item__dur">${wwm_s.duration}"</span>
+        </a>`).join('') : '<div style="text-align:center;padding:30px;color:#888;">还没有收藏歌曲</div>';
+    }
+
+    function wwm_doLogout() { wwm_logout(); location.href = 'login.html'; }
+    wwm_loadProfile();
+  </script>
+</body>
+</html>

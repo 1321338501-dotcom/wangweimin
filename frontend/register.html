@@ -1,0 +1,71 @@
+<!--
+  姓名：王伟民 | 学号：24001010617 | 时间：2026-12-03
+  项目：波点音乐 - 注册页
+  功能：用户注册表单，校验用户名、密码、确认密码，注册成功跳转登录。
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>波点音乐 - 注册</title>
+  <link rel="stylesheet" href="css/wwm_style.css">
+</head>
+<body>
+  <div class="wwm-app">
+    <div class="wwm-navbar"><div class="wwm-navbar__title">注册</div></div>
+    <div class="wwm-form">
+      <div class="wwm-form__group">
+        <label class="wwm-form__label">用户名</label>
+        <input class="wwm-form__input" id="wwm_username" placeholder="3-20位字母数字下划线">
+        <div class="wwm-form__error" id="wwm_err_user"></div>
+      </div>
+      <div class="wwm-form__group">
+        <label class="wwm-form__label">昵称</label>
+        <input class="wwm-form__input" id="wwm_nickname" placeholder="给自己起个名字">
+      </div>
+      <div class="wwm-form__group">
+        <label class="wwm-form__label">密码</label>
+        <input class="wwm-form__input" id="wwm_password" type="password" placeholder="至少6位">
+        <div class="wwm-form__error" id="wwm_err_pwd"></div>
+      </div>
+      <div class="wwm-form__group">
+        <label class="wwm-form__label">确认密码</label>
+        <input class="wwm-form__input" id="wwm_password2" type="password" placeholder="再次输入密码">
+        <div class="wwm-form__error" id="wwm_err_pwd2"></div>
+      </div>
+      <button class="wwm-btn wwm-btn--block" onclick="wwm_doRegister()">注 册</button>
+      <div style="text-align:center;margin-top:16px;font-size:13px;color:#888;">
+        已有账号？<a href="login.html" style="color:var(--wwm-primary);">返回登录</a>
+      </div>
+    </div>
+  </div>
+  <script src="js/wwm_common.js"></script>
+  <script>
+    /* 作者：王伟民 | 功能：注册表单校验，调用注册接口 */
+    async function wwm_doRegister() {
+      const wwm_u = document.getElementById('wwm_username').value.trim();
+      const wwm_n = document.getElementById('wwm_nickname').value.trim();
+      const wwm_p = document.getElementById('wwm_password').value;
+      const wwm_p2 = document.getElementById('wwm_password2').value;
+      document.getElementById('wwm_err_user').textContent = '';
+      document.getElementById('wwm_err_pwd').textContent = '';
+      document.getElementById('wwm_err_pwd2').textContent = '';
+      let wwm_ok = true;
+      if (!/^[a-zA-Z0-9_]{3,20}$/.test(wwm_u)) {
+        document.getElementById('wwm_err_user').textContent = '用户名需3-20位字母数字下划线'; wwm_ok = false;
+      }
+      if (wwm_p.length < 6) {
+        document.getElementById('wwm_err_pwd').textContent = '密码至少6位'; wwm_ok = false;
+      }
+      if (wwm_p !== wwm_p2) {
+        document.getElementById('wwm_err_pwd2').textContent = '两次密码不一致'; wwm_ok = false;
+      }
+      if (!wwm_ok) return;
+      const wwm_d = await wwm_request('/user/register', { method: 'POST', body: JSON.stringify({ username: wwm_u, nickname: wwm_n, password: wwm_p }) });
+      if (wwm_d.code === 0) { alert('注册成功，请登录'); location.href = 'login.html'; }
+      else alert(wwm_d.msg);
+    }
+  </script>
+</body>
+</html>

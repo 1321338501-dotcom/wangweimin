@@ -1,0 +1,57 @@
+<!--
+  姓名：王伟民 | 学号：24001010617 | 时间：2026-12-03
+  项目：波点音乐 - 关于页
+  功能：项目介绍、技术栈说明、AI 扩展功能入口（封面识别/听歌识曲/AI 推荐）、后台管理入口。
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>波点音乐 - 关于</title>
+  <link rel="stylesheet" href="css/wwm_style.css">
+</head>
+<body>
+  <div class="wwm-app">
+    <div class="wwm-navbar"><a href="index.html" class="wwm-navbar__back">‹</a><div class="wwm-navbar__title">关于波点音乐</div></div>
+
+    <div style="text-align:center;padding:30px 14px;background:linear-gradient(135deg,#ff2d78,#ff6b9d);color:#fff;">
+      <div style="font-size:40px;">♪</div>
+      <h2>波点音乐</h2>
+      <div style="opacity:.8;font-size:13px;margin-top:6px;">让音乐点亮生活</div>
+    </div>
+
+    <div class="wwm-form">
+      <h3 style="font-size:15px;margin-bottom:10px;">项目信息</h3>
+      <div style="background:#fff;border-radius:10px;padding:14px;font-size:13px;line-height:2;color:#555;">
+        <div>姓名：王伟民</div>
+        <div>学号：24001010617</div>
+        <div>班级：计算机 24006</div>
+        <div>课程：高级网页设计 I</div>
+        <div>技术：HTML5 + CSS3 + JavaScript + Node.js + Express + MySQL</div>
+      </div>
+
+      <h3 style="font-size:15px;margin:20px 0 10px;">AI 扩展功能</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <a href="vision.html" class="wwm-card" style="padding:20px;text-align:center;">
+          <div style="font-size:28px;">🖼️</div><div style="margin-top:8px;font-size:13px;">封面识别</div>
+        </a>
+        <a href="asr.html" class="wwm-card" style="padding:20px;text-align:center;">
+          <div style="font-size:28px;">🎵</div><div style="margin-top:8px;font-size:13px;">听歌识曲</div>
+        </a>
+        <a href="chat.html" class="wwm-card" style="padding:20px;text-align:center;grid-column:span 2;">
+          <div style="font-size:28px;">🤖</div><div style="margin-top:8px;font-size:13px;">AI 音乐推荐助手</div>
+        </a>
+      </div>
+
+      <h3 style="font-size:15px;margin:20px 0 10px;">管理后台</h3>
+      <a href="admin/login.html" class="wwm-btn wwm-btn--block">进入管理后台</a>
+    </div>
+
+    <div class="wwm-footer">波点音乐 © 2026 王伟民 24001010617</div>
+    <nav class="wwm-tabbar"></nav>
+  </div>
+  <script src="js/wwm_common.js"></script>
+  <script>wwm_renderTabbar('');</script>
+</body>
+</html>

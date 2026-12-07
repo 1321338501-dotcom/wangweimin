@@ -1,0 +1,48 @@
+<!--
+  姓名：王伟民 | 学号：24001010617 | 时间：2026-12-03
+  项目：波点音乐 - 后台仪表盘
+  功能：展示统计数据（歌曲/歌单/用户/评论数）、TOP5 歌曲柱状图、分类占比饼图（canvas 动画）。
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>波点音乐后台 - 仪表盘</title>
+  <link rel="stylesheet" href="../css/wwm_style.css">
+</head>
+<body style="background:#f5f5f7;">
+  <div id="wwm_nav"></div>
+  <div style="max-width:1100px;margin:0 auto;padding:20px;">
+    <div id="wwm_cards" style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:20px;"></div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;">
+      <div style="background:#fff;border-radius:10px;padding:20px;flex:1;min-width:320px;">
+        <h3 style="margin-bottom:14px;">TOP5 歌曲播放量</h3>
+        <canvas id="wwm_bar" width="460" height="260"></canvas>
+      </div>
+      <div style="background:#fff;border-radius:10px;padding:20px;flex:1;min-width:320px;">
+        <h3 style="margin-bottom:14px;">歌曲分类占比</h3>
+        <canvas id="wwm_pie" width="460" height="260"></canvas>
+      </div>
+    </div>
+  </div>
+  <script src="../js/wwm_common.js"></script>
+  <script src="wwm_admin.js"></script>
+  <script>
+    if (!wwm_adminCheck()) {}
+    document.getElementById('wwm_nav').innerHTML = wwm_adminNav('dashboard');
+
+    wwm_request('/admin/stat').then(wwm_d => {
+      if (wwm_d.code !== 0) { if (wwm_d.code === 401) location.href = 'login.html'; return; }
+      const wwm_s = wwm_d.data;
+      document.getElementById('wwm_cards').innerHTML =
+        wwm_statCard('歌曲总数', wwm_s.song_count, '#ff2d78') +
+        wwm_statCard('歌单总数', wwm_s.playlist_count, '#667eea') +
+        wwm_statCard('用户总数', wwm_s.user_count, '#43e97b') +
+        wwm_statCard('评论总数', wwm_s.comment_count, '#feca57');
+      wwm_drawBar('wwm_bar', wwm_s.top_songs.map(s => s.play_count), wwm_s.top_songs.map(s => s.title));
+      wwm_drawPie('wwm_pie', wwm_s.category_count.map(c => c.count), wwm_s.category_count.map(c => c.category));
+    });
+  </script>
+</body>
+</html>

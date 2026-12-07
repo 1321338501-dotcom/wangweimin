@@ -3,3 +3,8 @@ node_modules/
 .DS_Store
 Thumbs.db
 .trae-html-share-packages/
+
+# 第三方智能体技能包（本地工具，不入库）
+.trae/
+.agents/
+skills-lock.json

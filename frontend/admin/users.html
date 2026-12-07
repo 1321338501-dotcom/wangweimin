@@ -1,0 +1,54 @@
+<!--
+  姓名：王伟民 | 学号：24001010617 | 时间：2026-12-03
+  项目：波点音乐 - 用户管理
+  功能：用户列表展示、搜索、删除用户。
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>用户管理 - 波点音乐后台</title>
+  <link rel="stylesheet" href="../css/wwm_style.css">
+</head>
+<body style="background:#f5f5f7;">
+  <div id="wwm_nav"></div>
+  <div style="max-width:1100px;margin:0 auto;padding:20px;">
+    <div style="display:flex;gap:10px;margin-bottom:16px;">
+      <input class="wwm-form__input" id="wwm_kw" placeholder="搜索用户名/昵称" style="max-width:240px;">
+      <button class="wwm-btn" onclick="wwm_load()">搜索</button>
+    </div>
+    <div style="background:#fff;border-radius:10px;overflow:hidden;">
+      <table style="width:100%;border-collapse:collapse;font-size:13px;">
+        <thead style="background:#f5f5f7;"><tr>
+          <th style="padding:12px;text-align:left;">ID</th><th style="padding:12px;text-align:left;">头像</th>
+          <th style="padding:12px;text-align:left;">用户名</th><th style="padding:12px;text-align:left;">昵称</th>
+          <th style="padding:12px;text-align:left;">注册时间</th><th style="padding:12px;text-align:left;">操作</th></tr></thead>
+        <tbody id="wwm_tbody"></tbody>
+      </table>
+    </div>
+  </div>
+  <script src="../js/wwm_common.js"></script>
+  <script src="wwm_admin.js"></script>
+  <script>
+    if (!wwm_adminCheck()) {}
+    document.getElementById('wwm_nav').innerHTML = wwm_adminNav('users');
+    async function wwm_load() {
+      const wwm_kw = document.getElementById('wwm_kw').value.trim();
+      const wwm_d = await wwm_request(`/admin/users?keyword=${encodeURIComponent(wwm_kw)}`);
+      if (wwm_d.code !== 0) return;
+      document.getElementById('wwm_tbody').innerHTML = wwm_d.data.list.map(wwm_u => `
+        <tr style="border-top:1px solid #eee;">
+          <td style="padding:10px;">${wwm_u.id}</td>
+          <td style="padding:10px;"><img src="${wwm_u.avatar}" style="width:36px;height:36px;border-radius:50%;"></td>
+          <td style="padding:10px;">${wwm_u.username}</td>
+          <td style="padding:10px;">${wwm_u.nickname}</td>
+          <td style="padding:10px;">${wwm_u.create_time}</td>
+          <td style="padding:10px;"><a href="javascript:;" onclick="wwm_del(${wwm_u.id})" style="color:#e74c3c;">删除</a></td>
+        </tr>`).join('');
+    }
+    async function wwm_del(id) { if (!confirm('确认删除该用户？')) return; const d = await wwm_request(`/admin/users/${id}`, { method: 'DELETE' }); if (d.code === 0) wwm_load(); else alert(d.msg); }
+    wwm_load();
+  </script>
+</body>
+</html>

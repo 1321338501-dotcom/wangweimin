@@ -1,9 +1,14 @@
-# 全栈项目初始化实践
+# 波点音乐 · 高级网页设计 I 三级项目
 
-- 学号：24001010617
 - 姓名：王伟民
-- 项目类别：模仿（全栈项目初始化课堂案例）
-- 技术栈：原生 HTML / CSS / JavaScript + Node.js + Express + MySQL
+- 学号：24001010617
+- 班级：计算机 24006
+- 课程：高级网页设计 I
+- 技术栈：原生 HTML / CSS / JavaScript + Node.js + Express + MySQL（无任何第三方库/框架/CDN）
+
+## 项目简介
+
+波点音乐是一个移动端音乐播放 Web 应用，提供歌曲浏览、歌单、搜索、收藏、评论、登录注册以及后台管理功能，并集成 AI 封面识别、听歌识曲、AI 音乐推荐等扩展能力。
 
 ## 目录结构
 
@@ -11,32 +16,68 @@
 fullstack-project/
 ├─ AGENTS.md                 项目规则（AI 必读）
 ├─ readme.md                 项目说明
-├─ start.bat                 一键启动后端服务
-├─ wangweimin_prompt.md      提示词记录（追加写入）
-├─ frontend/                 前端静态资源（原生 HTML/CSS/JS）
-│  ├─ index.html             首页（canvas 粒子动画 + 页面导航）
-│  ├─ database.html          数据库连接测试
-│  ├─ news.html              科技新闻列表
-│  ├─ gallery.html           图文列表
-│  ├─ css/  js/  images/  fonts/
-└─ backend/                  后端（Node.js + Express，端口 8617）
+├─ wangweimin_prompt.md      提示词记录
+├─ frontend/                 前端静态资源
+│  ├─ index.html             首页（轮播 + 推荐歌单 + 热门歌曲）
+│  ├─ list.html              列表页（歌单/歌曲 tab 切换 + 分页）
+│  ├─ detail.html            详情页（歌曲/歌单详情 + 歌词 + 评论）
+│  ├─ login.html             登录页
+│  ├─ register.html          注册页
+│  ├─ profile.html           个人中心（收藏列表）
+│  ├─ search.html            搜索页（搜索历史本地存储）
+│  ├─ about.html             关于页（项目介绍 + AI 功能入口）
+│  ├─ vision.html            AI 封面识别
+│  ├─ asr.html               AI 听歌识曲
+│  ├─ chat.html              AI 音乐推荐助手
+│  ├─ admin/                 后台管理
+│  │  ├─ login.html          后台登录
+│  │  ├─ dashboard.html      仪表盘（统计 + canvas 图表）
+│  │  ├─ songs.html          歌曲管理（CRUD + 搜索 + 分页）
+│  │  ├─ playlists.html      歌单管理（CRUD + 搜索 + 分页）
+│  │  └─ users.html          用户管理（列表 + 删除）
+│  ├─ css/wwm_style.css      统一样式
+│  ├─ js/wwm_common.js       公共脚本
+│  └─ images/                封面素材
+└─ backend/                  后端（端口 8617）
    ├─ app.js                 服务入口
    ├─ db.js                  MySQL 连接池
-   ├─ routes/                路由
+   ├─ routes/wwm_routes.js   路由
    ├─ controllers/           控制器
-   ├─ models/                数据模型
-   ├─ scripts/init-db.js     建库建表 + 测试数据
-   ├─ wwm_interface.md       接口记录（追加写入）
-   └─ wwm_database.md        数据库记录（追加写入）
+   ├─ utils/wwm_schema.js    建表 + 种子数据
+   ├─ utils/wwm_auth.js      token 鉴权
+   ├─ wwm_interface.md       接口文档
+   └─ wwm_database.md        数据库文档
 ```
 
-## 启动方式
+## 运行步骤
 
-1. 双击根目录 `start.bat`（或进入 `backend/` 执行 `node app.js`）
-2. 浏览器访问 `http://localhost:8617`
+1. 配置数据库：编辑 `backend/.env`，填入 `DB_USER`、`DB_PASSWORD`、`DB_HOST`、`DB_NAME`
+2. 安装依赖：`cd backend && npm install`
+3. 启动服务：`node app.js`（首次启动自动建表并插入测试数据）
+4. 访问前台：`http://localhost:8617/index.html`
+5. 访问后台：`http://localhost:8617/admin/login.html`
 
-## 数据库
+## 测试账号
 
-- 数据库名：`wwm_fullstack`
-- 表：`wwm_news`（科技新闻）、`wwm_gallery`（图文列表）
-- 凭据放在 `backend/.env`，该文件不提交到 git
+- 前台用户：`wangwm` / `123456`
+- 后台管理员：`admin` / `admin123`
+
+## 功能清单
+
+### 前台（8 页）
+首页、列表、详情、登录、注册、个人中心、搜索、关于
+
+### 后端接口（20+）
+歌曲列表/详情/搜索、歌单列表/详情、评论列表/发表、收藏增/查/删、用户注册/登录/个人信息、后台统计、歌曲/歌单/用户 CRUD
+
+### 后台管理（3 实体 CRUD）
+歌曲、歌单、用户，均支持搜索与分页
+
+### JS 效果（6+）
+轮播图自动播放、tab 选项卡切换、搜索过滤、滚动监听（返回顶部）、localStorage 搜索历史、表单校验
+
+### 动画（3+）
+CSS transition（卡片悬停上浮）、CSS animation（轮播指示点呼吸）、canvas 粒子背景动画、canvas 图表绘制动画
+
+### AI 扩展
+封面识别（/api/vision）、听歌识曲（/api/asr）、AI 音乐推荐（/api/chat）

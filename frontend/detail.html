@@ -1,0 +1,102 @@
+<!--
+  姓名：王伟民 | 学号：24001010617 | 时间：2026-12-03
+  项目：波点音乐 - 详情页
+  功能：通过 URL 传参 id 加载歌曲/歌单详情，展示歌词、评论，支持收藏与发表评论。
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>波点音乐 - 详情</title>
+  <link rel="stylesheet" href="css/wwm_style.css">
+</head>
+<body>
+  <div class="wwm-app">
+    <div class="wwm-navbar"></div>
+    <div id="wwm_detail"></div>
+    <div class="wwm-section"><span class="wwm-section__title">评论</span></div>
+    <div id="wwm_comments" style="padding:0 14px 16px;"></div>
+    <div class="wwm-form" style="padding:0 14px 20px;">
+      <input class="wwm-form__input" id="wwm_cmt_input" placeholder="说点什么..." maxlength="200">
+      <button class="wwm-btn wwm-btn--block" style="margin-top:10px;" onclick="wwm_submitComment()">发表评论</button>
+    </div>
+    <nav class="wwm-tabbar"></nav>
+  </div>
+
+  <script src="js/wwm_common.js"></script>
+  <script>
+    /* 作者：王伟民 | 功能：解析 URL 的 id 与 type，加载详情、评论，处理收藏与评论提交 */
+    wwm_renderTabbar('');
+    const wwm_params = new URLSearchParams(location.search);
+    const wwm_id = Number(wwm_params.get('id'));
+    const wwm_type = wwm_params.get('type') || 'song';
+    wwm_renderNav('详情', true);
+
+    async function wwm_loadDetail() {
+      const wwm_box = document.getElementById('wwm_detail');
+      if (wwm_type === 'playlist') {
+        const wwm_d = await wwm_request(`/playlists/${wwm_id}`);
+        if (wwm_d.code !== 0) { wwm_box.innerHTML = '歌单不存在'; return; }
+        const wwm_p = wwm_d.data;
+        wwm_box.innerHTML = `
+          <img class="wwm-detail-cover" src="${wwm_p.cover}" alt="${wwm_p.name}">
+          <div class="wwm-detail-info">
+            <div class="wwm-detail-title">${wwm_p.name}</div>
+            <div class="wwm-detail-artist">${wwm_p.description} · ${wwm_formatCount(wwm_p.play_count)} 播放</div>
+          </div>
+          <div class="wwm-song-list">${wwm_p.songs.map((wwm_s, wwm_i) => `
+            <a href="detail.html?id=${wwm_s.id}" class="wwm-song-item">
+              <span class="wwm-song-item__no">${wwm_i + 1}</span>
+              <img class="wwm-song-item__img" src="${wwm_s.cover}" alt="${wwm_s.title}">
+              <div class="wwm-song-item__info"><div class="wwm-song-item__title">${wwm_s.title}</div>
+              <div class="wwm-song-item__artist">${wwm_s.artist}</div></div>
+              <span class="wwm-song-item__dur">${wwm_s.duration}"</span>
+            </a>`).join('')}</div>`;
+        document.getElementById('wwm_comments').innerHTML = '<div style="color:#888;text-align:center;padding:20px;">歌单暂无评论</div>';
+      } else {
+        const wwm_d = await wwm_request(`/songs/${wwm_id}`);
+        if (wwm_d.code !== 0) { wwm_box.innerHTML = '歌曲不存在'; return; }
+        const wwm_s = wwm_d.data;
+        wwm_box.innerHTML = `
+          <img class="wwm-detail-cover" src="${wwm_s.cover}" alt="${wwm_s.title}">
+          <div class="wwm-detail-info">
+            <div class="wwm-detail-title">${wwm_s.title}</div>
+            <div class="wwm-detail-artist">${wwm_s.artist} · ${wwm_s.album} · ${wwm_formatCount(wwm_s.play_count)} 播放</div>
+            <button class="wwm-btn" style="margin-top:14px;" onclick="wwm_toggleFav()">♡ 收藏</button>
+          </div>
+          <div class="wwm-lyrics">${wwm_s.lyrics || '暂无歌词'}</div>`;
+        wwm_loadComments();
+      }
+    }
+
+    async function wwm_loadComments() {
+      const wwm_d = await wwm_request(`/songs/${wwm_id}/comments`);
+      const wwm_list = wwm_d.data.list;
+      document.getElementById('wwm_comments').innerHTML = wwm_list.length ? wwm_list.map(wwm_c => `
+        <div style="padding:10px 0;border-bottom:1px solid #eee;">
+          <div style="font-weight:600;">${wwm_c.nickname}</div>
+          <div style="color:#555;margin:4px 0;">${wwm_c.content}</div>
+          <div style="font-size:11px;color:#aaa;">${String(wwm_c.create_time).replace('T', ' ').slice(0, 16)}</div>
+        </div>`).join('') : '<div style="color:#888;text-align:center;padding:20px;">暂无评论，快来抢沙发</div>';
+    }
+
+    async function wwm_toggleFav() {
+      if (!wwm_isLogin()) { location.href = 'login.html'; return; }
+      const wwm_d = await wwm_request('/favorites', { method: 'POST', body: JSON.stringify({ songId: wwm_id }) });
+      alert(wwm_d.msg);
+    }
+
+    async function wwm_submitComment() {
+      if (!wwm_isLogin()) { location.href = 'login.html'; return; }
+      const wwm_content = document.getElementById('wwm_cmt_input').value.trim();
+      if (!wwm_content) return;
+      const wwm_d = await wwm_request(`/songs/${wwm_id}/comments`, { method: 'POST', body: JSON.stringify({ content: wwm_content }) });
+      if (wwm_d.code === 0) { document.getElementById('wwm_cmt_input').value = ''; wwm_loadComments(); }
+      else alert(wwm_d.msg);
+    }
+
+    wwm_loadDetail();
+  </script>
+</body>
+</html>

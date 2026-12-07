@@ -1,136 +1,80 @@
+<!--
+  姓名：王伟民 | 学号：24001010617 | 时间：2026-12-03
+  项目：波点音乐 - 首页
+  功能：波点音乐移动端首页，含轮播图、推荐歌单、热门歌曲列表，底部 tabbar 导航。
+-->
 <!DOCTYPE html>
-<!-- 姓名：王伟民 | 学号：24001010617 | 时间：2026-11-19 | 大模型：DeepSeek-V4.1-Flash -->
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>全栈项目初始化实践 · 王伟民</title>
-<link rel="stylesheet" href="css/wwm_style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>波点音乐 - 发现</title>
+  <link rel="stylesheet" href="css/wwm_style.css">
 </head>
 <body>
-<canvas id="wwm_canvas" class="wwm_canvas"></canvas>
+  <canvas class="wwm-canvas"></canvas>
+  <div class="wwm-app">
+    <div class="wwm-navbar"><div class="wwm-navbar__title">波点音乐</div></div>
 
-<div class="wwm_page">
-  <header class="wwm_header">
-    <a class="wwm_brand" href="index.html"><span class="wwm_brand__badge">WWM</span>王伟民的全栈实践</a>
-    <div class="wwm_header__meta">学号 24001010617 · 后端端口 8617</div>
-  </header>
-
-  <section class="wwm_hero">
-    <p class="wwm_hero__kicker">Fullstack Project Init · 2026-2027-1</p>
-    <h1>全栈项目初始化实践</h1>
-    <p>项目名称：全栈项目初始化实践　项目类别：模仿（课堂案例）</p>
-    <p>从 AGENTS.md 规则到 MySQL 数据接口：Express 后端 + 原生前端，走完「规则 → 骨架 → 接口 → 页面」的完整链路。</p>
-    <span class="wwm_hero__id">姓名：王伟民　学号：24001010617</span>
-  </section>
-
-  <!-- 原生 Swiper 轮播图 -->
-  <section class="wwm_section">
-    <div class="wwm_section__title">
-      <h2>精选图文 · 轮播</h2>
-      <p>原生 JS 实现的 Swiper，自动播放 / 左右切换 / 指示器</p>
-    </div>
-    <div class="wwm_swiper" id="wwmSwiper">
-      <div class="wwm_swiper__track" id="wwmSwiperTrack">
-        <!-- JS 动态填充 -->
+    <!-- 轮播图 -->
+    <div class="wwm-banner">
+      <div class="wwm-banner__slide active">华语流行热歌榜</div>
+      <div class="wwm-banner__slide">每日推荐 · 为你而选</div>
+      <div class="wwm-banner__slide">经典摇滚典藏</div>
+      <div class="wwm-banner__dots">
+        <span class="wwm-banner__dot active"></span>
+        <span class="wwm-banner__dot"></span>
+        <span class="wwm-banner__dot"></span>
       </div>
-      <button class="wwm_swiper__btn wwm_swiper__btn--prev" id="wwmSwiperPrev" aria-label="上一张">‹</button>
-      <button class="wwm_swiper__btn wwm_swiper__btn--next" id="wwmSwiperNext" aria-label="下一张">›</button>
-      <div class="wwm_swiper__dots" id="wwmSwiperDots"></div>
     </div>
-  </section>
 
-  <section class="wwm_section">
-    <div class="wwm_section__title">
-      <h2>页面导航</h2>
-      <p>所有已完成的 HTML 页面入口</p>
-    </div>
-    <div class="wwm_cards">
-      <a class="wwm_card wwm_card--featured" href="database.html">
-        <div>
-          <span class="wwm_card__num">01 · DATABASE</span>
-          <h3>数据库连接测试</h3>
-          <p>输入用户名与密码，调用 <code>/api/db-test</code> 验证 MySQL 连接，成功失败都有提示。</p>
-        </div>
-        <span class="wwm_card__go">进入页面 →</span>
-      </a>
-      <a class="wwm_card" href="news.html">
-        <div>
-          <span class="wwm_card__num">02 · NEWS</span>
-          <h3>科技新闻列表</h3>
-          <p>读取数据库表 <code>wwm_news</code>，通过 <code>/api/news</code> 展示标题、摘要、来源与时间。</p>
-        </div>
-        <span class="wwm_card__go">进入页面 →</span>
-      </a>
-      <a class="wwm_card" href="gallery.html">
-        <div>
-          <span class="wwm_card__num">03 · GALLERY</span>
-          <h3>图文列表</h3>
-          <p>读取数据库表 <code>wwm_gallery</code>，通过 <code>/api/gallery</code> 展示上图下文卡片。</p>
-        </div>
-        <span class="wwm_card__go">进入页面 →</span>
-      </a>
-      <a class="wwm_card" href="chat.html">
-        <div>
-          <span class="wwm_card__num">04 · CHAT</span>
-          <h3>AI 聊天</h3>
-          <p>前端把问题发给 <code>/api/chat</code>，由后端带 Key 请求大模型，支持多轮对话与平台切换。</p>
-        </div>
-        <span class="wwm_card__go">进入页面 →</span>
-      </a>
-      <a class="wwm_card" href="service.html">
-        <div>
-          <span class="wwm_card__num">05 · SERVICE</span>
-          <h3>在线客服</h3>
-          <p>同一套接口，只改 system 人设，就变成「中华美食街」的在线客服。</p>
-        </div>
-        <span class="wwm_card__go">进入页面 →</span>
-      </a>
-      <a class="wwm_card" href="kb.html">
-        <div>
-          <span class="wwm_card__num">06 · RAG</span>
-          <h3>知识库问答</h3>
-          <p>上传 doc/docx/ppt/pdf/txt，自动解析分块并向量化，基于检索结果作答并给出出处。</p>
-        </div>
-        <span class="wwm_card__go">进入页面 →</span>
-      </a>
-      <a class="wwm_card" href="vision.html">
-        <div>
-          <span class="wwm_card__num">07 · VISION</span>
-          <h3>图像识别</h3>
-          <p>上传图片，由 <code>/api/vision</code> 调用视觉模型返回中文描述。</p>
-        </div>
-        <span class="wwm_card__go">进入页面 →</span>
-      </a>
-      <a class="wwm_card" href="asr.html">
-        <div>
-          <span class="wwm_card__num">08 · ASR</span>
-          <h3>语音识别</h3>
-          <p>上传音频或现场录音，七牛 qwen-audio-3.0-asr-flash 输出文字。</p>
-        </div>
-        <span class="wwm_card__go">进入页面 →</span>
-      </a>
-    </div>
-  </section>
+    <!-- 推荐歌单 -->
+    <div class="wwm-section"><span class="wwm-section__title">推荐歌单</span><a href="list.html" class="wwm-section__more">更多 ›</a></div>
+    <div class="wwm-card-grid" id="wwm_playlists"></div>
 
-  <section class="wwm_section">
-    <div class="wwm_section__title">
-      <h2>服务状态</h2>
-      <p>GET /api/health 实时检测</p>
-    </div>
-    <div class="wwm_panel">
-      <div class="wwm_api">接口地址：<a id="wwmHealthLink" href="/api/health" target="_blank">/api/health</a></div>
-      <div id="wwmHealth" class="wwm_empty">正在检测服务状态…</div>
-    </div>
-  </section>
+    <!-- 热门歌曲 -->
+    <div class="wwm-section"><span class="wwm-section__title">热门歌曲</span><a href="list.html?tab=song" class="wwm-section__more">更多 ›</a></div>
+    <div class="wwm-song-list" id="wwm_songs"></div>
 
-  <footer class="wwm_footer">
-    <span>姓名：王伟民　学号：24001010617</span>
-    <span>高级网页设计 · 全栈项目初始化课堂案例 · 2026-2027-1</span>
-  </footer>
-</div>
+    <div class="wwm-footer">波点音乐 © 王伟民 24001010617 · <a href="about.html" style="color:#999;">关于</a></div>
+    <nav class="wwm-tabbar"></nav>
+    <div class="wwm-top">↑</div>
+  </div>
 
-<script src="js/wwm_common.js"></script>
-<script src="js/wwm_index.js"></script>
+  <script src="js/wwm_common.js"></script>
+  <script>
+    /* 作者：王伟民 | 功能：首页加载歌单与歌曲列表，初始化轮播/返回顶部/粒子背景 */
+    wwm_renderTabbar('home');
+    wwm_initBanner();
+    wwm_initTop();
+    wwm_initCanvas();
+
+    // 加载推荐歌单
+    wwm_request('/playlists').then(wwm_d => {
+      if (wwm_d.code !== 0) return;
+      const wwm_list = wwm_d.data.list.slice(0, 6);
+      document.getElementById('wwm_playlists').innerHTML = wwm_list.map(wwm_p => `
+        <a href="detail.html?id=${wwm_p.id}&type=playlist" class="wwm-card">
+          <img class="wwm-card__img" src="${wwm_p.cover}" alt="${wwm_p.name}">
+          <div class="wwm-card__name">${wwm_p.name}</div>
+          <div class="wwm-card__meta">${wwm_formatCount(wwm_p.play_count)} 次播放</div>
+        </a>`).join('');
+    });
+
+    // 加载热门歌曲
+    wwm_request('/songs?size=10').then(wwm_d => {
+      if (wwm_d.code !== 0) return;
+      document.getElementById('wwm_songs').innerHTML = wwm_d.data.list.map((wwm_s, wwm_i) => `
+        <a href="detail.html?id=${wwm_s.id}" class="wwm-song-item">
+          <span class="wwm-song-item__no">${wwm_i + 1}</span>
+          <img class="wwm-song-item__img" src="${wwm_s.cover}" alt="${wwm_s.title}">
+          <div class="wwm-song-item__info">
+            <div class="wwm-song-item__title">${wwm_s.title}</div>
+            <div class="wwm-song-item__artist">${wwm_s.artist} · ${wwm_s.album}</div>
+          </div>
+          <span class="wwm-song-item__dur">${wwm_s.duration}"</span>
+        </a>`).join('');
+    });
+  </script>
 </body>
 </html>

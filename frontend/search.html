@@ -1,0 +1,78 @@
+<!--
+  姓名：王伟民 | 学号：24001010617 | 时间：2026-12-03
+  项目：波点音乐 - 搜索页
+  功能：关键词搜索歌曲，搜索历史用 localStorage 持久化，支持清空历史。
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>波点音乐 - 搜索</title>
+  <link rel="stylesheet" href="css/wwm_style.css">
+</head>
+<body>
+  <div class="wwm-app">
+    <div class="wwm-navbar">
+      <a href="index.html" class="wwm-navbar__back">‹</a>
+      <input class="wwm-navbar__search" id="wwm_kw" placeholder="搜索歌曲/歌手/专辑">
+      <a href="javascript:;" onclick="wwm_doSearch()" style="color:var(--wwm-primary);font-size:14px;">搜索</a>
+    </div>
+    <div id="wwm_history" style="padding:14px;"></div>
+    <div id="wwm_result" class="wwm-song-list"></div>
+    <nav class="wwm-tabbar"></nav>
+  </div>
+  <script src="js/wwm_common.js"></script>
+  <script>
+    /* 作者：王伟民 | 功能：搜索歌曲，历史关键词存 localStorage，可点击历史快速搜索 */
+    wwm_renderTabbar('search');
+    const wwm_KEY = 'wwm_search_history';
+
+    function wwm_getHistory() {
+      try { return JSON.parse(localStorage.getItem(wwm_KEY) || '[]'); } catch { return []; }
+    }
+    function wwm_setHistory(wwm_kw) {
+      let wwm_arr = wwm_getHistory();
+      wwm_arr = [wwm_kw, ...wwm_arr.filter(w => w !== wwm_kw)].slice(0, 10);
+      localStorage.setItem(wwm_KEY, JSON.stringify(wwm_arr));
+    }
+    function wwm_renderHistory() {
+      const wwm_arr = wwm_getHistory();
+      const wwm_box = document.getElementById('wwm_history');
+      if (!wwm_arr.length) { wwm_box.innerHTML = ''; return; }
+      wwm_box.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <span style="font-weight:600;">搜索历史</span>
+          <a href="javascript:;" onclick="wwm_clearHistory()" style="color:#888;font-size:12px;">清空</a>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">${wwm_arr.map(w => `
+          <span onclick="wwm_doSearch('${w}')" style="background:#fff;padding:6px 14px;border-radius:20px;font-size:13px;color:#555;cursor:pointer;">${w}</span>
+        `).join('')}</div>`;
+    }
+    function wwm_clearHistory() { localStorage.removeItem(wwm_KEY); wwm_renderHistory(); }
+
+    async function wwm_doSearch(wwm_kw) {
+      const wwm_k = (wwm_kw ?? document.getElementById('wwm_kw').value).trim();
+      if (!wwm_k) return;
+      document.getElementById('wwm_kw').value = wwm_k;
+      wwm_setHistory(wwm_k);
+      wwm_renderHistory();
+      const wwm_d = await wwm_request(`/songs/search?keyword=${encodeURIComponent(wwm_k)}`);
+      const wwm_list = wwm_d.data.list;
+      const wwm_box = document.getElementById('wwm_result');
+      wwm_box.innerHTML = wwm_list.length ? wwm_list.map(wwm_s => `
+        <a href="detail.html?id=${wwm_s.id}" class="wwm-song-item">
+          <img class="wwm-song-item__img" src="${wwm_s.cover}" alt="${wwm_s.title}">
+          <div class="wwm-song-item__info">
+            <div class="wwm-song-item__title">${wwm_s.title}</div>
+            <div class="wwm-song-item__artist">${wwm_s.artist} · ${wwm_s.album}</div>
+          </div>
+          <span class="wwm-song-item__dur">${wwm_s.duration}"</span>
+        </a>`).join('') : '<div style="text-align:center;padding:40px;color:#888;">未找到相关歌曲</div>';
+    }
+
+    document.getElementById('wwm_kw').addEventListener('keydown', wwm_e => { if (wwm_e.key === 'Enter') wwm_doSearch(); });
+    wwm_renderHistory();
+  </script>
+</body>
+</html>
