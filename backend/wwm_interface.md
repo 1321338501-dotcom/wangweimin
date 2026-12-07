@@ -320,3 +320,87 @@
 ```
 
 - **说明**：音频以 multipart 转发到七牛 `https://api.qnaigc.com/v1/audio/transcriptions`，模型 `qwen-audio-3.0-asr-flash`。控制台打印请求参数与原始响应。
+
+
+---
+
+## 波点音乐接口（2026-12-03 新增）
+
+### 1. 歌曲列表
+- 路径：GET /api/songs?page=1&size=10&category=流行
+- 响应示例：
+```json
+{"code":0,"msg":"ok","data":{"total":10,"page":1,"size":10,"list":[{"id":1,"title":"晴天","artist":"周杰伦","album":"叶惠美","cover":"images/song-01.png","duration":269,"category":"流行","play_count":128000000}]}}
+```
+
+### 2. 歌曲详情
+- 路径：GET /api/songs/:id
+- 说明：访问一次 play_count 自动 +1
+- 响应：{code:0,data:{id,title,artist,album,cover,duration,category,play_count,lyrics}}
+
+### 3. 歌曲搜索
+- 路径：GET /api/songs/search?keyword=周杰伦
+- 说明：对 title / artist / album 模糊匹配
+- 响应：{code:0,data:{total,list:[...]}}
+
+### 4. 歌单列表
+- 路径：GET /api/playlists
+- 响应：{code:0,data:{total,list:[{id,name,description,cover,song_ids,play_count}]}}
+
+### 5. 歌单详情
+- 路径：GET /api/playlists/:id
+- 说明：解析 song_ids 关联查询歌曲
+- 响应：{code:0,data:{id,name,description,cover,play_count,songs:[...]}}
+
+### 6. 评论列表
+- 路径：GET /api/songs/:id/comments
+- 响应：{code:0,data:{list:[{id,user_id,nickname,avatar,content,create_time}]}}
+
+### 7. 发表评论（需登录）
+- 路径：POST /api/songs/:id/comments
+- 请求体：{"content":"评论内容"}
+- 响应：{code:0,msg:"评论成功"}
+
+### 8. 添加收藏（需登录）
+- 路径：POST /api/favorites
+- 请求体：{"songId":1}
+
+### 9. 收藏列表（需登录）
+- 路径：GET /api/favorites
+- 响应：{code:0,data:{list:[{歌曲字段}]}}
+
+### 10. 取消收藏（需登录）
+- 路径：DELETE /api/favorites/:songId
+
+### 11. 用户注册
+- 路径：POST /api/user/register
+- 请求体：{"username":"wangwm","nickname":"王同学","password":"123456"}
+
+### 12. 用户登录
+- 路径：POST /api/user/login
+- 请求体：{"username":"wangwm","password":"123456"}
+- 响应：{code:0,data:{token:"xxx",user:{id,username,nickname,avatar}}}
+
+### 13. 个人信息（需登录）
+- 路径：GET /api/user/profile
+- 响应：{code:0,data:{id,username,nickname,avatar,create_time,favorite_count}}
+
+### 14. 后台统计（需登录）
+- 路径：GET /api/admin/stat
+- 响应：{code:0,data:{song_count,playlist_count,user_count,comment_count,top_songs:[{title,play_count}],category_count:[{category,count}]}}
+
+### 15-18. 后台歌曲 CRUD（需登录）
+- GET /api/admin/songs?page=&size=&keyword=
+- POST /api/admin/songs  body:{title,artist,album,cover,duration,category,lyrics}
+- PUT /api/admin/songs/:id
+- DELETE /api/admin/songs/:id
+
+### 19-22. 后台歌单 CRUD（需登录）
+- GET /api/admin/playlists?page=&size=&keyword=
+- POST /api/admin/playlists  body:{name,description,cover,song_ids}
+- PUT /api/admin/playlists/:id
+- DELETE /api/admin/playlists/:id
+
+### 23-24. 后台用户（需登录）
+- GET /api/admin/users?keyword=
+- DELETE /api/admin/users/:id

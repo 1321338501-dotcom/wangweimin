@@ -114,3 +114,115 @@ CREATE TABLE IF NOT EXISTS wwm_kb_chunk (
 > 说明：`wwm_kb_doc` 存文档元信息，`wwm_kb_chunk` 存分块文本与向量（1024 维 JSON 数组）。
 > 检索时在 Node 端计算余弦相似度，因此无需额外部署向量数据库。
 > 两个知识库文件位于 `backend/kb_samples/`，通过页面或 `curl -F` 上传后自动入库。
+
+
+---
+
+## 波点音乐数据表（2026-12-03 新增）
+
+### 歌曲表 wwm_songs
+```sql
+CREATE TABLE IF NOT EXISTS wwm_songs (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(100) NOT NULL COMMENT '歌名',
+  artist VARCHAR(50) DEFAULT '' COMMENT '歌手',
+  album VARCHAR(100) DEFAULT '' COMMENT '专辑',
+  cover VARCHAR(255) DEFAULT 'images/song-01.png' COMMENT '封面',
+  duration INT DEFAULT 0 COMMENT '时长(秒)',
+  category VARCHAR(20) DEFAULT '流行' COMMENT '分类',
+  play_count BIGINT DEFAULT 0 COMMENT '播放量',
+  lyrics TEXT COMMENT '歌词',
+  create_time DATETIME DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+```
+
+### 歌单表 wwm_playlists
+```sql
+CREATE TABLE IF NOT EXISTS wwm_playlists (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  description VARCHAR(255) DEFAULT '',
+  cover VARCHAR(255) DEFAULT 'images/cover-01.png',
+  song_ids VARCHAR(255) DEFAULT '' COMMENT '歌曲ID逗号分隔',
+  play_count BIGINT DEFAULT 0,
+  create_time DATETIME DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+```
+
+### 用户表 wwm_users
+```sql
+CREATE TABLE IF NOT EXISTS wwm_users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(50) NOT NULL UNIQUE,
+  password VARCHAR(64) NOT NULL COMMENT 'md5加密',
+  nickname VARCHAR(50) DEFAULT '',
+  avatar VARCHAR(255) DEFAULT 'images/avatar.png',
+  create_time DATETIME DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+```
+
+### 收藏表 wwm_favorites
+```sql
+CREATE TABLE IF NOT EXISTS wwm_favorites (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  song_id INT NOT NULL,
+  create_time DATETIME DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uk_user_song (user_id, song_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+```
+
+### 评论表 wwm_comments
+```sql
+CREATE TABLE IF NOT EXISTS wwm_comments (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  song_id INT NOT NULL,
+  user_id INT NOT NULL,
+  content VARCHAR(500) NOT NULL,
+  create_time DATETIME DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+```
+
+### 测试数据（示例）
+```sql
+INSERT INTO wwm_songs (title,artist,album,cover,duration,category,play_count,lyrics) VALUES
+('晴天','周杰伦','叶惠美','images/song-01.png',269,'流行',128000000,'故事的小黄花...'),
+('起风了','买辣椒也用券','起风了','images/song-02.png',325,'流行',89000000,'这一路上走走停停...'),
+('海阔天空','Beyond','海阔天空','images/song-03.png',326,'摇滚',210000000,'今天我 寒夜里看雪飘过...'),
+('稻香','周杰伦','魔杰座','images/song-04.png',223,'流行',156000000,'对这个世界如果你有太多的抱怨...'),
+('平凡之路','朴树','猎户星座','images/song-05.png',304,'民谣',98000000,'我曾经跨过山和大海...'),
+('光年之外','邓紫棋','光年之外','images/song-06.png',235,'流行',76000000,'感受停在我发端的指尖...'),
+('夜曲','周杰伦','十一月的萧邦','images/song-01.png',227,'流行',134000000,'一群嗜血的蚂蚁...'),
+('青花瓷','周杰伦','我很忙','images/song-02.png',238,'流行',189000000,'素胚勾勒出青花笔锋浓转淡...'),
+('十年','陈奕迅','黑白灰','images/song-03.png',205,'流行',145000000,'如果那两个字没有颤抖...'),
+('后来','刘若英','我等你','images/song-04.png',336,'流行',112000000,'后来 我总算学会了如何去爱...');
+
+INSERT INTO wwm_playlists (name,description,cover,song_ids,play_count) VALUES
+('华语流行热歌榜','精选华语乐坛最受欢迎的流行歌曲','images/cover-01.png','1,2,4,7,8',5230000),
+('经典摇滚典藏','Beyond 等摇滚经典，热血与情怀并存','images/cover-02.png','3,5',1890000),
+('周杰伦精选','从叶惠美到我很忙，周董金曲合集','images/cover-03.png','1,4,7,8',3450000),
+('深夜治愈系','一个人安静听歌的夜晚','images/cover-04.png','5,6,10',2100000),
+('粤语经典','港乐黄金年代的回忆','images/cover-05.png','3,9',1560000),
+('民谣时光','安静温暖的民谣','images/cover-06.png','5,10',1280000);
+
+INSERT INTO wwm_users (username,password,nickname,avatar) VALUES
+('admin','0192023a7bbd73250516f069df18b500','管理员','images/avatar.png'),
+('wangwm','e10adc3949ba59abbe56e057f20f883e','王伟民','images/avatar.png'),
+('musicfan','e10adc3949ba59abbe56e057f20f883e','音乐发烧友','images/avatar.png'),
+('nightowl','e10adc3949ba59abbe56e057f20f883e','夜猫子','images/avatar.png'),
+('rocker','e10adc3949ba59abbe56e057f20f883e','摇滚青年','images/avatar.png'),
+('folklover','e10adc3949ba59abbe56e057f20f883e','民谣爱好者','images/avatar.png');
+
+INSERT INTO wwm_comments (song_id,user_id,content) VALUES
+(1,2,'每次听晴天都想起高中的夏天'),
+(1,3,'周杰伦永远的神！'),
+(2,4,'起风了，泪目了'),
+(3,5,'Beyond 经典永流传'),
+(4,2,'稻香治愈一切'),
+(5,6,'朴树的歌总能让人安静下来'),
+(8,3,'青花瓷的词太美了'),
+(9,4,'十年，听到就想哭');
+```
+
+> 说明：以上 SQL 仅凭本文件即可在新机器上完整重建波点音乐数据库（含 10 首歌曲、
+> 6 个歌单、6 个用户、8 条评论）；密码字段为 md5('admin123') 与 md5('123456')。
