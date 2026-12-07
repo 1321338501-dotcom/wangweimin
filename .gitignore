@@ -8,3 +8,7 @@ Thumbs.db
 .trae/
 .agents/
 skills-lock.json
+
+# 报告提交物（不纳入源码仓库）
+报告截图/
+*.docx
