@@ -6,6 +6,19 @@
 - 课程：高级网页设计 I
 - 技术栈：原生 HTML / CSS / JavaScript + Node.js + Express + MySQL（无任何第三方库/框架/CDN）
 
+## 后端环境（路径 A）
+
+本项目后端选择**路径 A：Node.js + Express + MySQL**，符合实验指导书要求：
+
+- 运行时：Node.js（`backend/app.js`，端口 8617）
+- Web 框架：Express 4.21（`express`、`cors`）
+- 数据库：MySQL 8.0（`mysql2` 连接池，库名 `wwm_fullstack`，凭据在 `backend/.env`）
+- 接口前缀 `/api/`，统一返回 `{ code, msg, data }`
+- 未使用 Supabase 等 BAAS 服务，所有数据均存储于本地 MySQL
+
+> 说明：路径 A 与路径 B（Supabase 等 BAAS）二选一即可，本项目采用路径 A。
+
+
 ## 项目简介
 
 波点音乐是一个移动端音乐播放 Web 应用，提供歌曲浏览、歌单、搜索、收藏、评论、登录注册以及后台管理功能，并集成 AI 封面识别、听歌识曲、AI 音乐推荐等扩展能力。
