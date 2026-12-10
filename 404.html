@@ -1,0 +1,49 @@
+<!--
+  姓名：王伟民 | 学号：24001010617 | 时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash
+  功能：GitHub Pages 自定义 404 页面，提示页面不存在并提供返回首页与源码入口。
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 · 页面不存在 · 波点音乐</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
+    font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#fff;
+    background:radial-gradient(900px 420px at 20% 0%,rgba(255,255,255,.18),transparent 60%),
+               linear-gradient(135deg,#ff2d78,#c2185b 55%,#7b2ff7);
+  }
+  .wwm_box{
+    width:100%;max-width:460px;padding:38px 30px;border-radius:20px;text-align:center;
+    background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(10px);
+  }
+  .wwm_code{font-size:64px;font-weight:800;letter-spacing:6px;line-height:1;opacity:.92;}
+  h1{font-size:20px;margin:14px 0 8px;}
+  p{font-size:14px;color:rgba(255,255,255,.88);line-height:1.8;}
+  .wwm_links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px;}
+  a{
+    padding:10px 20px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;
+    transition:transform .2s;
+  }
+  a:hover{transform:translateY(-2px);}
+  .wwm_primary{background:#fff;color:#d81b60;}
+  .wwm_ghost{border:1px solid rgba(255,255,255,.6);color:#fff;}
+  .wwm_tip{margin-top:18px;font-size:12.5px;color:rgba(255,255,255,.72);}
+</style>
+</head>
+<body>
+  <div class="wwm_box">
+    <div class="wwm_code">404</div>
+    <h1>这个页面不见了</h1>
+    <p>你访问的地址不存在或已迁移。<br>本站只是项目展示页，音乐功能需在本地运行。</p>
+    <div class="wwm_links">
+      <a class="wwm_primary" href="https://1321338501-dotcom.github.io/wangweimin/">返回首页</a>
+      <a class="wwm_ghost" href="https://github.com/1321338501-dotcom/wangweimin" target="_blank" rel="noopener">查看源码</a>
+    </div>
+    <div class="wwm_tip">波点音乐 · 王伟民 24001010617</div>
+  </div>
+</body>
+</html>
