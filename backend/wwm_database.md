@@ -226,3 +226,67 @@ INSERT INTO wwm_comments (song_id,user_id,content) VALUES
 
 > 说明：以上 SQL 仅凭本文件即可在新机器上完整重建波点音乐数据库（含 10 首歌曲、
 > 6 个歌单、6 个用户、8 条评论）；密码字段为 md5('admin123') 与 md5('123456')。
+
+
+## 2026-12-07 14:51 · 清理遗留表（中华美食街）
+
+-- 以下表属于早期练习，与波点音乐三级项目无关，如数据库中已存在可执行删除
+DROP TABLE IF EXISTS wwm_news;
+DROP TABLE IF EXISTS wwm_gallery;
+DROP TABLE IF EXISTS wwm_kb_chunk;
+DROP TABLE IF EXISTS wwm_kb_doc;
+
+> 说明：原 scripts/init-db.js、scripts/wwm_init_kb.js 已删除；
+> 波点音乐 5 张表（songs/playlists/users/favorites/comments）的建表与测试数据
+> 由 backend/utils/wwm_schema.js 在服务启动时自动执行，无需手动初始化。
+
+
+## 2026-12-10 13:33 · 首页数据增强（新增歌曲/歌单/评论并修正元数据）
+
+-- 1. 修正原有歌曲的专辑作者与时长（真实数据）
+UPDATE wwm_songs SET artist='买辣椒也用券', duration='311' WHERE title='起风了';
+UPDATE wwm_songs SET duration='341' WHERE title='后来';
+UPDATE wwm_songs SET duration='239' WHERE title='青花瓷';
+
+-- 2. 歌单补充新曲目
+UPDATE wwm_playlists SET song_ids='3,15' WHERE name='经典摇滚典藏';
+UPDATE wwm_playlists SET song_ids='1,4,7,8,11' WHERE name='周杰伦精选';
+UPDATE wwm_playlists SET song_ids='5,6,10,16' WHERE name='深夜治愈系';
+UPDATE wwm_playlists SET song_ids='1,2,9,10,17' WHERE name='青春回忆杀';
+
+-- 3. 新增 8 首歌曲（真实专辑、时长、播放量）
+INSERT INTO wwm_songs (title,artist,album,cover,duration,category,play_count,lyrics,create_time) VALUES
+('七里香','周杰伦','七里香','images/song-05.png','299','流行',172000000,'窗外的麻雀 在电线杆上多嘴...','2026-02-01 00:00:00'),
+('演员','薛之谦','绅士','images/song-06.png','261','流行',168000000,'简单点 说话的方式简单点...','2026-02-02 00:00:00'),
+('成都','赵雷','无法长大','images/song-01.png','328','民谣',142000000,'让我掉下眼泪的 不止昨夜的酒...','2026-02-03 00:00:00'),
+('泡沫','邓紫棋','Xposed','images/song-02.png','258','流行',121000000,'阳光下的泡沫 是彩色的...','2026-02-04 00:00:00'),
+('突然好想你','五月天','后青春期的诗','images/song-03.png','353','摇滚',133000000,'最怕空气突然安静 最怕朋友突然的关心...','2026-02-05 00:00:00'),
+('消愁','毛不易','平凡的一天','images/song-04.png','251','民谣',118000000,'当你走进这欢乐场 背上所有的梦与想...','2026-02-06 00:00:00'),
+('追光者','岑宁儿','夏至未至 电视原声带','images/song-05.png','235','流行',108000000,'如果说 你是海上的烟火...','2026-02-07 00:00:00'),
+('董小姐','宋冬野','安和桥北','images/song-06.png','262','民谣',96000000,'董小姐 你从没忘记你的微笑...','2026-02-08 00:00:00');
+
+-- 4. 新增 3 个歌单
+INSERT INTO wwm_playlists (name,description,cover,song_ids,play_count,create_time) VALUES
+('民谣故事集','赵雷、朴树、宋冬野、毛不易，民谣里的中国故事','images/cover-01.png','5,13,16,18',1240000,'2026-02-01 00:00:00'),
+('华语女声精选','邓紫棋、刘若英、岑宁儿，女声里的温柔与力量','images/cover-05.png','6,10,14,17',1680000,'2026-02-02 00:00:00'),
+('青春毕业季','毕业那天单曲循环的青春歌单','images/cover-06.png','1,2,9,10,17',2050000,'2026-02-03 00:00:00');
+
+-- 5. 新增 4 条评论（song_id 以上述新增歌曲在新库中的实际 id 为准，按顺序为 11/12/13/17）
+INSERT INTO wwm_comments (song_id,user_id,content,create_time) VALUES
+(11,2,'七里香的夏天永远不会结束','2026-02-09 10:00:00'),
+(12,3,'薛氏情歌，句句扎心','2026-02-10 11:20:00'),
+(13,4,'成都的街头，走一走就不想走','2026-02-11 20:30:00'),
+(17,5,'追光的人，终会光芒万丈','2026-02-12 09:10:00');
+
+> 执行后数据量：歌曲 18、歌单 9、用户 6、评论 12。
+
+
+## 2026-12-10 13:36 · 用户表新增角色字段（区分管理员与普通用户）
+
+ALTER TABLE wwm_users ADD COLUMN role VARCHAR(20) NOT NULL DEFAULT 'user' AFTER avatar;
+UPDATE wwm_users SET role='admin' WHERE username='admin';
+UPDATE wwm_users SET role='user' WHERE username<>'admin';
+
+> 说明：role 取值 admin（管理员）/ user（普通用户），默认 user；
+> 注册接口新增用户固定为 user，管理员仅由初始化数据产生；
+> 新建库时 wwm_schema.js 建表语句已包含 role 字段，种子数据 admin 为 admin、其余为 user。

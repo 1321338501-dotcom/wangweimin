@@ -1,5 +1,5 @@
 <!--
-  姓名：王伟民 | 学号：24001010617 | 时间：2026-12-03
+  姓名：王伟民 | 学号：24001010617 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
   项目：波点音乐 - 用户管理
   功能：用户列表展示、搜索、删除用户。
 -->
@@ -23,6 +23,7 @@
         <thead style="background:#f5f5f7;"><tr>
           <th style="padding:12px;text-align:left;">ID</th><th style="padding:12px;text-align:left;">头像</th>
           <th style="padding:12px;text-align:left;">用户名</th><th style="padding:12px;text-align:left;">昵称</th>
+          <th style="padding:12px;text-align:left;">角色</th>
           <th style="padding:12px;text-align:left;">注册时间</th><th style="padding:12px;text-align:left;">操作</th></tr></thead>
         <tbody id="wwm_tbody"></tbody>
       </table>
@@ -40,10 +41,11 @@
       document.getElementById('wwm_tbody').innerHTML = wwm_d.data.list.map(wwm_u => `
         <tr style="border-top:1px solid #eee;">
           <td style="padding:10px;">${wwm_u.id}</td>
-          <td style="padding:10px;"><img src="${wwm_u.avatar}" style="width:36px;height:36px;border-radius:50%;"></td>
+          <td style="padding:10px;"><img src="${(wwm_u.avatar || '').replace(/^images\//, '../images/')}" style="width:36px;height:36px;border-radius:50%;"></td>
           <td style="padding:10px;">${wwm_u.username}</td>
           <td style="padding:10px;">${wwm_u.nickname}</td>
-          <td style="padding:10px;">${wwm_u.create_time}</td>
+          <td style="padding:10px;"><span style="padding:2px 8px;border-radius:10px;font-size:12px;color:#fff;background:${wwm_u.role === 'admin' ? '#ff2d78' : '#bbb'};">${wwm_u.role === 'admin' ? '管理员' : '普通用户'}</span></td>
+          <td style="padding:10px;">${String(wwm_u.create_time).replace('T', ' ').slice(0, 16)}</td>
           <td style="padding:10px;"><a href="javascript:;" onclick="wwm_del(${wwm_u.id})" style="color:#e74c3c;">删除</a></td>
         </tr>`).join('');
     }

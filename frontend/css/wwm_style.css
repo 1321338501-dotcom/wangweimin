@@ -1,5 +1,5 @@
 /*
-  姓名：王伟民 | 学号：24001010617 | 时间：2026-12-03
+  姓名：王伟民 | 学号：24001010617 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
   项目：波点音乐 - 三级项目
   功能：全站统一样式，波点音乐风格（主色 #ff2d78），移动端布局。
 */
@@ -85,6 +85,8 @@ input { font-family: inherit; }
 .wwm-song-item__title { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .wwm-song-item__artist { font-size: 11px; color: var(--wwm-text-2); margin-top: 2px; }
 .wwm-song-item__dur { font-size: 11px; color: var(--wwm-text-3); }
+.wwm-song-item__stat { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex-shrink: 0; }
+.wwm-song-item__play { font-size: 12px; font-weight: 600; color: var(--wwm-primary); }
 
 /* 按钮 */
 .wwm-btn { display: inline-block; padding: 10px 20px; background: var(--wwm-primary); color: #fff;

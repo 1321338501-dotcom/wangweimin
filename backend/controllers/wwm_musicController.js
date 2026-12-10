@@ -12,7 +12,10 @@ async function wwm_songList(wwm_req, wwm_res) {
     let wwm_sql = 'SELECT id,title,artist,album,cover,duration,category,play_count,create_time FROM wwm_songs';
     const wwm_params = [];
     if (wwm_cat) { wwm_sql += ' WHERE category = ?'; wwm_params.push(wwm_cat); }
-    wwm_sql += ' ORDER BY play_count DESC LIMIT ? OFFSET ?';
+    // sort=new 按发行时间倒序（新歌速递），默认按播放量倒序
+    wwm_sql += (wwm_req.query.sort === 'new')
+      ? ' ORDER BY create_time DESC, id DESC LIMIT ? OFFSET ?'
+      : ' ORDER BY play_count DESC LIMIT ? OFFSET ?';
     wwm_params.push(wwm_size, (wwm_page - 1) * wwm_size);
     const [wwm_list] = await wwm_pool.query(wwm_sql, wwm_params);
     const [wwm_count] = await wwm_pool.query('SELECT COUNT(*) AS wwm_total FROM wwm_songs' + (wwm_cat ? ' WHERE category = ?' : ''), wwm_cat ? [wwm_cat] : []);

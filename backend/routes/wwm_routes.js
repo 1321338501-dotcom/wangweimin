@@ -3,11 +3,10 @@
 
 const express = require('express');
 const wwm_router = express.Router();
-const { wwm_auth } = require('../utils/wwm_auth');
+const { wwm_auth, wwm_adminAuth } = require('../utils/wwm_auth');
 
 const { wwm_health, wwm_dbTest } = require('../controllers/wwm_dbController');
 const { wwm_chat, wwm_chatConfig } = require('../controllers/wwm_chatController');
-const { wwm_kbUpload, wwm_kbList, wwm_kbDelete, wwm_kbAsk } = require('../controllers/wwm_kbController');
 const { wwm_vision } = require('../controllers/wwm_visionController');
 const { wwm_asr } = require('../controllers/wwm_asrController');
 const { wwm_upload } = require('../utils/wwm_upload');
@@ -19,7 +18,7 @@ const {
   wwm_commentAdd, wwm_commentList
 } = require('../controllers/wwm_musicController');
 
-const { wwm_register, wwm_login, wwm_profile } = require('../controllers/wwm_userController');
+const { wwm_register, wwm_login, wwm_adminLogin, wwm_profile } = require('../controllers/wwm_userController');
 
 const {
   wwm_stat,
@@ -53,26 +52,23 @@ wwm_router.post('/user/register', wwm_register);
 wwm_router.post('/user/login', wwm_login);
 wwm_router.get('/user/profile', wwm_auth, wwm_profile);
 
-// ===== 后台管理（需登录）=====
-wwm_router.get('/admin/stat', wwm_auth, wwm_stat);
-wwm_router.get('/admin/songs', wwm_auth, wwm_adminSongList);
-wwm_router.post('/admin/songs', wwm_auth, wwm_adminSongAdd);
-wwm_router.put('/admin/songs/:id', wwm_auth, wwm_adminSongEdit);
-wwm_router.delete('/admin/songs/:id', wwm_auth, wwm_adminSongDel);
-wwm_router.get('/admin/playlists', wwm_auth, wwm_adminPlaylistList);
-wwm_router.post('/admin/playlists', wwm_auth, wwm_adminPlaylistAdd);
-wwm_router.put('/admin/playlists/:id', wwm_auth, wwm_adminPlaylistEdit);
-wwm_router.delete('/admin/playlists/:id', wwm_auth, wwm_adminPlaylistDel);
-wwm_router.get('/admin/users', wwm_auth, wwm_adminUserList);
-wwm_router.delete('/admin/users/:id', wwm_auth, wwm_adminUserDel);
+// ===== 后台管理（管理员专属）=====
+wwm_router.post('/admin/login', wwm_adminLogin);
+wwm_router.get('/admin/stat', wwm_adminAuth, wwm_stat);
+wwm_router.get('/admin/songs', wwm_adminAuth, wwm_adminSongList);
+wwm_router.post('/admin/songs', wwm_adminAuth, wwm_adminSongAdd);
+wwm_router.put('/admin/songs/:id', wwm_adminAuth, wwm_adminSongEdit);
+wwm_router.delete('/admin/songs/:id', wwm_adminAuth, wwm_adminSongDel);
+wwm_router.get('/admin/playlists', wwm_adminAuth, wwm_adminPlaylistList);
+wwm_router.post('/admin/playlists', wwm_adminAuth, wwm_adminPlaylistAdd);
+wwm_router.put('/admin/playlists/:id', wwm_adminAuth, wwm_adminPlaylistEdit);
+wwm_router.delete('/admin/playlists/:id', wwm_adminAuth, wwm_adminPlaylistDel);
+wwm_router.get('/admin/users', wwm_adminAuth, wwm_adminUserList);
+wwm_router.delete('/admin/users/:id', wwm_adminAuth, wwm_adminUserDel);
 
 // ===== AI 能力（扩展功能）=====
 wwm_router.get('/chat/config', wwm_chatConfig);
 wwm_router.post('/chat', wwm_chat);
-wwm_router.post('/kb/upload', wwm_upload.single('file'), wwm_kbUpload);
-wwm_router.get('/kb/docs', wwm_kbList);
-wwm_router.delete('/kb/docs/:id', wwm_kbDelete);
-wwm_router.post('/kb/ask', wwm_kbAsk);
 wwm_router.post('/vision', wwm_upload.single('image'), wwm_vision);
 wwm_router.post('/asr', wwm_upload.single('audio'), wwm_asr);
 

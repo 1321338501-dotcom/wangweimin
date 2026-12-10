@@ -1,7 +1,7 @@
 <!--
-  姓名：王伟民 | 学号：24001010617 | 时间：2026-12-03
+  姓名：王伟民 | 学号：24001010617 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
   项目：波点音乐 - 首页
-  功能：波点音乐移动端首页，含轮播图、推荐歌单、热门歌曲列表，底部 tabbar 导航。
+  功能：波点音乐移动端首页，含轮播图、推荐歌单、新歌速递、热门歌曲（带播放量），底部 tabbar 导航。
 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
@@ -32,6 +32,10 @@
     <div class="wwm-section"><span class="wwm-section__title">推荐歌单</span><a href="list.html" class="wwm-section__more">更多 ›</a></div>
     <div class="wwm-card-grid" id="wwm_playlists"></div>
 
+    <!-- 新歌速递 -->
+    <div class="wwm-section"><span class="wwm-section__title">新歌速递</span><a href="list.html?tab=song" class="wwm-section__more">更多 ›</a></div>
+    <div class="wwm-card-grid" id="wwm_newsongs"></div>
+
     <!-- 热门歌曲 -->
     <div class="wwm-section"><span class="wwm-section__title">热门歌曲</span><a href="list.html?tab=song" class="wwm-section__more">更多 ›</a></div>
     <div class="wwm-song-list" id="wwm_songs"></div>
@@ -49,10 +53,10 @@
     wwm_initTop();
     wwm_initCanvas();
 
-    // 加载推荐歌单
+    // 加载推荐歌单（8 个）
     wwm_request('/playlists').then(wwm_d => {
       if (wwm_d.code !== 0) return;
-      const wwm_list = wwm_d.data.list.slice(0, 6);
+      const wwm_list = wwm_d.data.list.slice(0, 8);
       document.getElementById('wwm_playlists').innerHTML = wwm_list.map(wwm_p => `
         <a href="detail.html?id=${wwm_p.id}&type=playlist" class="wwm-card">
           <img class="wwm-card__img" src="${wwm_p.cover}" alt="${wwm_p.name}">
@@ -61,7 +65,18 @@
         </a>`).join('');
     });
 
-    // 加载热门歌曲
+    // 加载新歌速递（按发行时间倒序取 4 首）
+    wwm_request('/songs?size=4&sort=new').then(wwm_d => {
+      if (wwm_d.code !== 0) return;
+      document.getElementById('wwm_newsongs').innerHTML = wwm_d.data.list.map(wwm_s => `
+        <a href="detail.html?id=${wwm_s.id}" class="wwm-card">
+          <img class="wwm-card__img" src="${wwm_s.cover}" alt="${wwm_s.title}">
+          <div class="wwm-card__name">${wwm_s.title}</div>
+          <div class="wwm-card__meta">${wwm_s.artist} · ${String(wwm_s.create_time).replace('T',' ').slice(5,10)} 发行</div>
+        </a>`).join('');
+    });
+
+    // 加载热门歌曲（含播放量与时长）
     wwm_request('/songs?size=10').then(wwm_d => {
       if (wwm_d.code !== 0) return;
       document.getElementById('wwm_songs').innerHTML = wwm_d.data.list.map((wwm_s, wwm_i) => `
@@ -72,7 +87,10 @@
             <div class="wwm-song-item__title">${wwm_s.title}</div>
             <div class="wwm-song-item__artist">${wwm_s.artist} · ${wwm_s.album}</div>
           </div>
-          <span class="wwm-song-item__dur">${wwm_s.duration}"</span>
+          <span class="wwm-song-item__stat">
+            <span class="wwm-song-item__play">${wwm_formatCount(wwm_s.play_count)}</span>
+            <span class="wwm-song-item__dur">${wwm_s.duration}"</span>
+          </span>
         </a>`).join('');
     });
   </script>

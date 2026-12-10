@@ -142,7 +142,7 @@ async function wwm_adminPlaylistDel(wwm_req, wwm_res) {
 async function wwm_adminUserList(wwm_req, wwm_res) {
   try {
     const wwm_kw = (wwm_req.query.keyword || wwm_req.query.kw || '').trim();
-    let wwm_sql = 'SELECT id,username,nickname,avatar,create_time FROM wwm_users';
+    let wwm_sql = 'SELECT id,username,nickname,avatar,role,create_time FROM wwm_users';
     const wwm_params = [];
     if (wwm_kw) { wwm_sql += ' WHERE username LIKE ? OR nickname LIKE ?'; wwm_params.push(`%${wwm_kw}%`, `%${wwm_kw}%`); }
     wwm_sql += ' ORDER BY id DESC';

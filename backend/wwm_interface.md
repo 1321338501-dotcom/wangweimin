@@ -404,3 +404,38 @@
 ### 23-24. 后台用户（需登录）
 - GET /api/admin/users?keyword=
 - DELETE /api/admin/users/:id
+
+
+## 2026-12-07 14:51 · 移除非本项目接口（中华美食街遗留）
+
+| 接口路径 | 方法 | 处理结果 |
+|---|---|---|
+| /api/news | GET | 已移除（news.html、wwm_newsController、wwm_news 模型一并删除） |
+| /api/gallery | GET | 已移除（gallery.html、wwm_galleryController、wwm_gallery 模型一并删除） |
+| /api/kb/upload | POST | 已移除（kb.html、wwm_kbController、wwm_kb 模型、kb_samples 一并删除） |
+| /api/kb/docs | GET | 已移除 |
+| /api/kb/docs/:id | DELETE | 已移除 |
+| /api/kb/ask | POST | 已移除 |
+
+> 说明：以上接口属于早期"中华美食街"练习内容，与波点音乐三级项目无关，已从 wwm_routes.js 中移除；
+> /api/db-test 保留，用于数据库连通性测试；/api/chat、/api/vision、/api/asr 为波点音乐 AI 功能，继续保留。
+
+
+## 2026-12-10 13:33 · 列表接口新增排序参数
+
+| 接口路径 | 方法 | 请求参数（示例） | 响应格式 | 修改时间 |
+|---|---|---|---|---|
+| /api/songs | GET | ?size=4&sort=new（sort=new 按发行时间倒序；不传则按播放量倒序） | {"code":0,"msg":"ok","data":{"total":18,"page":1,"size":4,"list":[...]}} | 2026-12-10 13:33 |
+
+> 说明：为首页"新歌速递"区块新增 sort 参数，其余参数（page/size/category）行为不变。
+
+
+## 2026-12-10 13:36 · 前后台登录分离
+
+| 接口路径 | 方法 | 请求参数（示例） | 响应格式 | 修改时间 |
+|---|---|---|---|---|
+| /api/admin/login | POST | {"username":"admin","password":"admin123"} | 成功 {"code":0,"msg":"登录成功","data":{"token":"...","user":{"id":1,"username":"admin","role":"admin"}}}；非管理员 {"code":403,"msg":"该账号不是管理员，无法进入后台","data":null} | 2026-12-10 13:36 |
+| /api/user/login | POST | {"username":"wangwm","password":"123456"} | 成功返回 token 与 user（含 role）；管理员账号返回 {"code":403,"msg":"管理员账号请从后台登录入口登录","data":null} | 2026-12-10 13:36 |
+
+> 说明：token 载荷改为 base64(用户名:角色:过期时间)+签名，后台全部 /api/admin/* 接口改用管理员鉴权中间件，
+> 普通用户 token 访问返回 403「当前账号无管理员权限」；旧 token 因格式变化需重新登录。

@@ -16,7 +16,7 @@ const wwm_pool = mysql.createPool({
   charset: 'utf8mb4'
 });
 
-// 页面传什么用户名密码就测什么，用于 database.html
+// 页面传什么用户名密码就测什么，用于 POST /api/db-test 连接测试
 async function wwm_testConnection(wwm_user, wwm_password) {
   const wwm_conn = await mysql.createConnection({
     host: process.env.DB_HOST || 'localhost',

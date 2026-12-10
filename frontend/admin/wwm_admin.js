@@ -1,9 +1,15 @@
-/* 姓名：王伟民 | 学号：24001010617 | 时间：2026-12-03 | 波点音乐后台公共脚本 */
+/* 姓名：王伟民 | 学号：24001010617 | 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash | 波点音乐后台公共脚本 */
 'use strict';
 
-// 后台鉴权拦截：无 token 跳转登录
+// 后台鉴权拦截：未登录或非管理员一律跳转后台登录页
 function wwm_adminCheck() {
-  if (!localStorage.getItem('wwm_token')) { location.href = 'login.html'; return false; }
+  const wwm_u = wwm_getUser();
+  if (!localStorage.getItem('wwm_token') || !wwm_u || wwm_u.role !== 'admin') {
+    localStorage.removeItem('wwm_token');
+    localStorage.removeItem('wwm_user');
+    location.href = 'login.html';
+    return false;
+  }
   return true;
 }
 

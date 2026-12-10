@@ -10,8 +10,6 @@
   "scripts": {
     "postinstall": "npm --prefix backend install --omit=dev",
     "start": "node backend/app.js",
-    "init-db": "node backend/scripts/init-db.js",
-    "init-kb": "node backend/scripts/wwm_init_kb.js",
     "dev": "node backend/app.js"
   }
 }
