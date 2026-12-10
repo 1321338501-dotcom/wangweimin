@@ -443,3 +443,21 @@ INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,
 ```
 
 > 资源说明：封面位于 `frontend/images/covers/wwm_cover_<id>.svg`，试听音频位于 `frontend/audio/wwm_song_<id>.wav`（8kHz/16bit/约10秒，本项目自行生成的本地试听片段）。
+
+
+---
+
+## 2026-12-10 歌单封面替换为真实专辑封面
+
+```sql
+-- 封面文件位于 frontend/images/playlists/wwm_pl_<id>.jpg
+UPDATE wwm_playlists SET cover = 'images/playlists/wwm_pl_1.jpg' WHERE id = 1;
+UPDATE wwm_playlists SET cover = 'images/playlists/wwm_pl_2.jpg' WHERE id = 2;
+UPDATE wwm_playlists SET cover = 'images/playlists/wwm_pl_3.jpg' WHERE id = 3;
+UPDATE wwm_playlists SET cover = 'images/playlists/wwm_pl_4.jpg' WHERE id = 4;
+UPDATE wwm_playlists SET cover = 'images/playlists/wwm_pl_5.jpg' WHERE id = 5;
+UPDATE wwm_playlists SET cover = 'images/playlists/wwm_pl_6.jpg' WHERE id = 6;
+UPDATE wwm_playlists SET cover = 'images/playlists/wwm_pl_7.jpg' WHERE id = 7;
+UPDATE wwm_playlists SET cover = 'images/playlists/wwm_pl_8.jpg' WHERE id = 8;
+UPDATE wwm_playlists SET cover = 'images/playlists/wwm_pl_9.jpg' WHERE id = 9;
+```
