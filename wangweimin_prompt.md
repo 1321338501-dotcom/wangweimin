@@ -336,3 +336,13 @@ sk-****（七牛云 API Key，已脱敏）
 
 > 说明：将提交 2be3c8b 的说明由「食材残留页面」修正为「美食街残留页面」，
 > 使用 commit --amend 重写并用 --force-with-lease 推送 Gitee，新提交为 f71edde。
+
+
+## 2026-12-10 13:51 | DeepSeek-V4.1-Flash
+
+```
+好的，网络恢复后补推 GitHub
+```
+
+> 说明：网络恢复后补推 GitHub。HTTPS 凭据属于 Vmin-min 导致 403，改用本机 SSH 密钥（对应 1321338501-dotcom）；
+> 远端 main 为旧项目提交 e36c363，为避免覆盖，将本地 main 推送为新分支 fullstack（e778973），未改动远端 main。
