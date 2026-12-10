@@ -1,0 +1,98 @@
+<!--
+  姓名：王伟民 | 学号：24001010617 | 时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash
+  项目：波点音乐 - 榜单页
+  功能：热歌榜 / 新歌榜 / 摇滚榜三榜切换，展示排名、播放量与歌曲跳转。
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>波点音乐 - 排行榜</title>
+  <link rel="stylesheet" href="css/wwm_style.css">
+</head>
+<body>
+  <canvas class="wwm-canvas"></canvas>
+  <div class="wwm-app">
+    <div class="wwm-navbar">
+      <a href="javascript:history.back()" class="wwm-navbar__back">‹</a>
+      <div class="wwm-navbar__title">排行榜</div>
+      <a href="search.html" class="wwm-navbar__back">🔍</a>
+    </div>
+
+    <div class="wwm-tabs" id="wwm_tabs">
+      <div class="wwm-tabs__item active" data-wwm_type="hot">热歌榜</div>
+      <div class="wwm-tabs__item" data-wwm_type="new">新歌榜</div>
+      <div class="wwm-tabs__item" data-wwm_type="rock">摇滚榜</div>
+    </div>
+
+    <div class="wwm-rank-hero">
+      <h3 id="wwm_hero_title">热歌榜</h3>
+      <p id="wwm_hero_desc">按全站播放量排序，每日更新</p>
+    </div>
+
+    <div id="wwm_rank_list"></div>
+
+    <div class="wwm-footer">波点音乐 © 王伟民 24001010617</div>
+    <nav class="wwm-tabbar"></nav>
+    <div class="wwm-top">↑</div>
+  </div>
+
+  <script src="js/wwm_common.js"></script>
+  <script>
+    /* 作者：王伟民 | 建立时间：2026-12-10 | 使用模型：DeepSeek-V4.1-Flash
+       功能：榜单页逻辑 —— 三个榜单切换、榜单数据渲染与排名样式 */
+    wwm_renderTabbar('');
+    wwm_initTop();
+
+    // 榜单配置：标题、说明与对应接口
+    var wwm_ranks = {
+      hot:  { title: '热歌榜', desc: '按全站播放量排序，每日更新', url: '/songs?size=10' },
+      new:  { title: '新歌榜', desc: '按发行时间排序，发现最新单曲', url: '/songs?sort=new&size=10' },
+      rock: { title: '摇滚榜', desc: '摇滚分类精选，燃起来', url: '/songs?category=' + encodeURIComponent('摇滚') + '&size=10' }
+    };
+
+    // 渲染榜单列表
+    function wwm_loadRank(wwm_type) {
+      var wwm_cfg = wwm_ranks[wwm_type];
+      document.getElementById('wwm_hero_title').textContent = wwm_cfg.title;
+      document.getElementById('wwm_hero_desc').textContent = wwm_cfg.desc;
+      wwm_request(wwm_cfg.url).then(function (wwm_d) {
+        console.log('[榜单数据]', wwm_type, wwm_d);
+        if (wwm_d.code !== 0) return;
+        var wwm_list = wwm_d.data.list;
+        if (!wwm_list.length) {
+          document.getElementById('wwm_rank_list').innerHTML = '<div class="wwm-empty">榜单暂无数据</div>';
+          return;
+        }
+        document.getElementById('wwm_rank_list').innerHTML = wwm_list.map(function (wwm_s, wwm_i) {
+          var wwm_noClass = wwm_i < 3 ? 'wwm-rank-top__no wwm-rank-top__no--hot' : 'wwm-rank-top__no';
+          return '<a class="wwm-rank-top" href="player.html?id=' + wwm_s.id + '">' +
+            '<span class="' + wwm_noClass + '">' + (wwm_i + 1) + '</span>' +
+            '<img class="wwm-rank-top__img" src="' + wwm_s.cover + '" alt="' + wwm_s.title + '">' +
+            '<div class="wwm-rank-top__info">' +
+              '<div class="wwm-rank-top__title">' + wwm_s.title + '</div>' +
+              '<div class="wwm-rank-top__artist">' + wwm_s.artist + ' · ' + wwm_s.album + '</div>' +
+            '</div>' +
+            '<span class="wwm-rank-top__play">' + wwm_formatCount(wwm_s.play_count) + '</span>' +
+          '</a>';
+        }).join('');
+      });
+    }
+
+    // 绑定 Tab 切换
+    document.getElementById('wwm_tabs').addEventListener('click', function (wwm_e) {
+      var wwm_item = wwm_e.target.closest('.wwm-tabs__item');
+      if (!wwm_item) return;
+      document.querySelectorAll('#wwm_tabs .wwm-tabs__item').forEach(function (wwm_el) {
+        wwm_el.classList.remove('active');
+      });
+      wwm_item.classList.add('active');
+      wwm_loadRank(wwm_item.dataset.wwm_type);
+    });
+
+    wwm_initCanvas();
+    wwm_loadRank('hot');
+  </script>
+</body>
+</html>

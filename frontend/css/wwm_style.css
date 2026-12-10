@@ -130,3 +130,115 @@ input { font-family: inherit; }
 
 /* canvas 背景粒子 */
 .wwm-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; opacity: .3; }
+
+/* ===== 分类筛选 chips（乐库/榜单共用） ===== */
+.wwm-chips { display: flex; gap: 8px; overflow-x: auto; padding: 12px var(--wwm-gutter);
+  background: #fff; border-bottom: 1px solid var(--wwm-line); }
+.wwm-chips::-webkit-scrollbar { display: none; }
+.wwm-chip { flex-shrink: 0; padding: 6px 14px; border-radius: 16px; background: var(--wwm-bg);
+  color: var(--wwm-text-2); font-size: 13px; transition: all .2s; }
+.wwm-chip:hover { color: var(--wwm-primary); }
+.wwm-chip.active { background: var(--wwm-primary); color: #fff; font-weight: 600; }
+
+/* ===== 播放页 ===== */
+.wwm-player { padding: 26px var(--wwm-gutter) 10px; text-align: center; background: #fff; }
+.wwm-player__disc { width: 230px; height: 230px; margin: 0 auto; border-radius: 50%; padding: 10px;
+  background: radial-gradient(circle at 50% 50%, #2b2b2b 30%, #111 31%, #222 70%, #111 71%);
+  box-shadow: 0 12px 30px rgba(0,0,0,.22); animation: wwm_spin 18s linear infinite;
+  animation-play-state: paused; }
+.wwm-player__disc.playing { animation-play-state: running; }
+.wwm-player__cover { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+@keyframes wwm_spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+.wwm-player__title { font-size: 19px; font-weight: 700; margin-top: 20px; }
+.wwm-player__artist { color: var(--wwm-text-2); font-size: 13px; margin-top: 4px; }
+.wwm-player__bar { margin: 18px var(--wwm-gutter) 0; height: 4px; border-radius: 2px; background: var(--wwm-line); position: relative; }
+.wwm-player__progress { height: 100%; width: 0; border-radius: 2px; background: var(--wwm-primary); transition: width .3s linear; }
+.wwm-player__dots { display: flex; justify-content: space-between; font-size: 11px; color: var(--wwm-text-3); margin-top: 6px; padding: 0 var(--wwm-gutter); }
+.wwm-player__ctrl { display: flex; align-items: center; justify-content: center; gap: 28px; padding: 22px 0 8px; }
+.wwm-player__btn { width: 44px; height: 44px; border-radius: 50%; background: var(--wwm-bg);
+  display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--wwm-text); }
+.wwm-player__btn--main { width: 62px; height: 62px; background: var(--wwm-primary); color: #fff;
+  font-size: 24px; box-shadow: 0 8px 20px rgba(255,45,120,.35); }
+.wwm-player__btn:active { transform: scale(.94); }
+.wwm-player__tools { display: flex; justify-content: center; gap: 34px; padding: 10px 0 4px; }
+.wwm-player__tool { display: flex; flex-direction: column; align-items: center; gap: 3px;
+  font-size: 11px; color: var(--wwm-text-2); }
+.wwm-player__tool.active { color: var(--wwm-primary); }
+
+/* ===== 榜单页 ===== */
+.wwm-rank-hero { margin: var(--wwm-gutter); padding: 20px; border-radius: var(--wwm-radius); color: #fff;
+  background: linear-gradient(135deg, #ff2d78, #ff6b9d); }
+.wwm-rank-hero h3 { font-size: 18px; margin-bottom: 4px; }
+.wwm-rank-hero p { font-size: 12px; opacity: .9; }
+.wwm-rank-top { display: flex; align-items: center; gap: 12px; padding: 12px var(--wwm-gutter);
+  background: #fff; border-bottom: 1px solid var(--wwm-line); }
+.wwm-rank-top__no { width: 26px; text-align: center; font-weight: 800; color: var(--wwm-primary); font-size: 16px; }
+.wwm-rank-top__no--hot { color: #ff9f1c; }
+.wwm-rank-top__img { width: 50px; height: 50px; border-radius: 8px; object-fit: cover; }
+.wwm-rank-top__info { flex: 1; min-width: 0; }
+.wwm-rank-top__title { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wwm-rank-top__artist { font-size: 11px; color: var(--wwm-text-2); margin-top: 2px; }
+.wwm-rank-top__play { font-size: 12px; color: var(--wwm-primary); font-weight: 600; }
+
+/* ===== 乐库 ===== */
+.wwm-lib-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 var(--wwm-gutter); }
+.wwm-lib-card { border-radius: var(--wwm-radius); padding: 18px 16px; color: #fff; position: relative; overflow: hidden; }
+.wwm-lib-card h4 { font-size: 16px; }
+.wwm-lib-card span { font-size: 11px; opacity: .85; }
+.wwm-lib-card::after { content: "♪"; position: absolute; right: 10px; bottom: -6px; font-size: 44px; opacity: .18; }
+.wwm-lib-card:nth-child(1) { background: linear-gradient(135deg, #ff2d78, #ff6b9d); }
+.wwm-lib-card:nth-child(2) { background: linear-gradient(135deg, #667eea, #764ba2); }
+.wwm-lib-card:nth-child(3) { background: linear-gradient(135deg, #f7971e, #ffd200); }
+.wwm-lib-card:nth-child(4) { background: linear-gradient(135deg, #11998e, #38ef7d); }
+.wwm-artist-row { display: flex; gap: 14px; overflow-x: auto; padding: 2px var(--wwm-gutter) 6px; }
+.wwm-artist-row::-webkit-scrollbar { display: none; }
+.wwm-artist { flex-shrink: 0; text-align: center; width: 64px; }
+.wwm-artist__avatar { width: 58px; height: 58px; border-radius: 50%; margin: 0 auto 6px;
+  background: linear-gradient(135deg, #ffd6e7, #ff9ec4); color: #d81b60; font-size: 20px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; }
+.wwm-artist span { font-size: 11px; color: var(--wwm-text-2); }
+
+/* ===== 电台 / 偶遇 ===== */
+.wwm-radio-hero { margin: var(--wwm-gutter); border-radius: var(--wwm-radius); padding: 22px;
+  background: linear-gradient(135deg, #1f1c2c, #4a3f6b); color: #fff; }
+.wwm-radio-hero h3 { font-size: 18px; }
+.wwm-radio-hero p { font-size: 12px; opacity: .8; margin-top: 4px; }
+.wwm-radio-list { padding: 0 var(--wwm-gutter); }
+.wwm-radio-item { display: flex; align-items: center; gap: 12px; background: #fff; border-radius: var(--wwm-radius);
+  padding: 10px 12px; margin-bottom: 10px; transition: transform .2s; }
+.wwm-radio-item:hover { transform: translateX(3px); }
+.wwm-radio-item__img { width: 52px; height: 52px; border-radius: 8px; object-fit: cover; }
+.wwm-radio-item__info { flex: 1; min-width: 0; }
+.wwm-radio-item__title { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wwm-radio-item__artist { font-size: 11px; color: var(--wwm-text-2); margin-top: 3px; }
+.wwm-radio-item__fav { font-size: 19px; color: var(--wwm-text-3); padding: 4px 6px; background: none; }
+.wwm-radio-item__fav.active { color: var(--wwm-primary); animation: wwm_pulse .6s; }
+
+/* ===== 商城 ===== */
+.wwm-wallet { margin: var(--wwm-gutter); border-radius: var(--wwm-radius); padding: 20px; color: #fff;
+  background: linear-gradient(135deg, #f7971e, #ff5e62); display: flex; align-items: center; justify-content: space-between; }
+.wwm-wallet__num { font-size: 30px; font-weight: 800; line-height: 1.1; }
+.wwm-wallet__label { font-size: 12px; opacity: .9; }
+.wwm-wallet__btn { background: rgba(255,255,255,.22); border: 1px solid rgba(255,255,255,.5); color: #fff;
+  border-radius: 18px; padding: 8px 14px; font-size: 12px; }
+.wwm-goods { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 var(--wwm-gutter); }
+.wwm-good { background: #fff; border-radius: var(--wwm-radius); padding: 14px; text-align: center; }
+.wwm-good__icon { font-size: 34px; line-height: 1.2; }
+.wwm-good__name { font-size: 13px; margin-top: 8px; }
+.wwm-good__price { font-size: 12px; color: #ff9f1c; font-weight: 700; margin: 4px 0 10px; }
+.wwm-good__btn { width: 100%; padding: 7px 0; border-radius: 16px; background: var(--wwm-primary);
+  color: #fff; font-size: 12px; }
+.wwm-good__btn:disabled { background: var(--wwm-line); color: var(--wwm-text-3); }
+.wwm-toast { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%) translateY(20px);
+  background: rgba(0,0,0,.78); color: #fff; font-size: 13px; padding: 9px 18px; border-radius: 18px;
+  opacity: 0; pointer-events: none; transition: all .3s; z-index: 200; }
+.wwm-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* 首页快捷入口 */
+.wwm-quick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 0 var(--wwm-gutter); }
+.wwm-quick__item { background: #fff; border-radius: var(--wwm-radius); padding: 14px 8px; text-align: center;
+  transition: transform .2s, box-shadow .2s; }
+.wwm-quick__item:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0,0,0,.08); }
+.wwm-quick__icon { font-size: 22px; }
+.wwm-quick__label { font-size: 12px; margin-top: 6px; color: var(--wwm-text-2); }
+.wwm-empty { text-align: center; color: var(--wwm-text-3); font-size: 13px; padding: 30px 0; }

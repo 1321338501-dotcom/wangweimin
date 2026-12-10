@@ -1,0 +1,157 @@
+<!--
+  姓名：王伟民 | 学号：24001010617 | 时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash
+  项目：波点音乐 - 播放页
+  功能：全屏播放器，黑胶唱片旋转、进度条、上一首/下一首、收藏与歌曲切换。
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>波点音乐 - 正在播放</title>
+  <link rel="stylesheet" href="css/wwm_style.css">
+</head>
+<body>
+  <canvas class="wwm-canvas"></canvas>
+  <div class="wwm-app">
+    <div class="wwm-navbar">
+      <a href="javascript:history.back()" class="wwm-navbar__back">‹</a>
+      <div class="wwm-navbar__title">正在播放</div>
+      <a href="index.html" class="wwm-navbar__back">🏠</a>
+    </div>
+
+    <div class="wwm-player">
+      <div class="wwm-player__disc" id="wwm_disc">
+        <img class="wwm-player__cover" id="wwm_cover" src="images/song-01.png" alt="封面">
+      </div>
+      <div class="wwm-player__title" id="wwm_title">加载中…</div>
+      <div class="wwm-player__artist" id="wwm_artist">—</div>
+    </div>
+
+    <div class="wwm-player__bar">
+      <div class="wwm-player__progress" id="wwm_progress"></div>
+    </div>
+    <div class="wwm-player__dots">
+      <span id="wwm_cur">00:00</span>
+      <span id="wwm_total">00:00</span>
+    </div>
+
+    <div class="wwm-player__ctrl">
+      <button class="wwm-player__btn" id="wwm_prev" title="上一首">⏮</button>
+      <button class="wwm-player__btn wwm-player__btn--main" id="wwm_play">▶</button>
+      <button class="wwm-player__btn" id="wwm_next" title="下一首">⏭</button>
+    </div>
+
+    <div class="wwm-player__tools">
+      <div class="wwm-player__tool" id="wwm_fav">
+        <span style="font-size:20px;">♡</span><span>收藏</span>
+      </div>
+      <a class="wwm-player__tool" href="detail.html" id="wwm_detail">
+        <span style="font-size:20px;">☰</span><span>详情</span>
+      </a>
+      <a class="wwm-player__tool" href="rank.html">
+        <span style="font-size:20px;">▤</span><span>榜单</span>
+      </a>
+    </div>
+
+    <div class="wwm-footer">波点音乐 © 王伟民 24001010617</div>
+    <nav class="wwm-tabbar"></nav>
+  </div>
+
+  <script src="js/wwm_common.js"></script>
+  <script>
+    /* 作者：王伟民 | 建立时间：2026-12-10 | 使用模型：DeepSeek-V4.1-Flash
+       功能：播放页逻辑 —— 加载歌曲、唱片旋转、进度模拟、上/下一首、收藏 */
+    wwm_renderTabbar('');
+
+    var wwm_songList = [];      // 播放列表
+    var wwm_index = 0;          // 当前索引
+    var wwm_song = null;        // 当前歌曲
+    var wwm_timer = null;       // 进度定时器
+    var wwm_playing = false;    // 播放状态
+    var wwm_elapsed = 0;        // 已播放秒数
+
+    // 秒数格式化为 mm:ss
+    function wwm_fmtTime(wwm_s) {
+      var wwm_m = Math.floor(wwm_s / 60), wwm_ss = Math.floor(wwm_s % 60);
+      return (wwm_m < 10 ? '0' + wwm_m : wwm_m) + ':' + (wwm_ss < 10 ? '0' + wwm_ss : wwm_ss);
+    }
+
+    // 渲染当前歌曲信息
+    function wwm_renderSong() {
+      if (!wwm_song) return;
+      document.getElementById('wwm_cover').src = wwm_song.cover;
+      document.getElementById('wwm_title').textContent = wwm_song.title;
+      document.getElementById('wwm_artist').textContent = wwm_song.artist + ' · ' + wwm_song.album;
+      document.getElementById('wwm_total').textContent = wwm_fmtTime(wwm_song.duration || 0);
+      document.getElementById('wwm_detail').href = 'detail.html?id=' + wwm_song.id + '&type=song';
+      wwm_elapsed = 0;
+      wwm_updateProgress();
+      console.log('[播放页] 当前歌曲', wwm_song);
+    }
+
+    // 更新进度条与时间
+    function wwm_updateProgress() {
+      var wwm_total = (wwm_song && wwm_song.duration) || 1;
+      var wwm_pct = Math.min(100, wwm_elapsed / wwm_total * 100);
+      document.getElementById('wwm_progress').style.width = wwm_pct + '%';
+      document.getElementById('wwm_cur').textContent = wwm_fmtTime(wwm_elapsed);
+    }
+
+    // 播放 / 暂停
+    function wwm_togglePlay(wwm_force) {
+      wwm_playing = (typeof wwm_force === 'boolean') ? wwm_force : !wwm_playing;
+      document.getElementById('wwm_play').textContent = wwm_playing ? '⏸' : '▶';
+      document.getElementById('wwm_disc').classList.toggle('playing', wwm_playing);
+      if (wwm_timer) { clearInterval(wwm_timer); wwm_timer = null; }
+      if (wwm_playing) {
+        wwm_timer = setInterval(function () {
+          wwm_elapsed++;
+          if (wwm_elapsed >= (wwm_song.duration || 0)) { wwm_nextSong(1); return; }
+          wwm_updateProgress();
+        }, 1000);
+      }
+    }
+
+    // 切换歌曲（step=1 下一首，-1 上一首）
+    function wwm_nextSong(wwm_step) {
+      if (!wwm_songList.length) return;
+      wwm_index = (wwm_index + wwm_step + wwm_songList.length) % wwm_songList.length;
+      wwm_song = wwm_songList[wwm_index];
+      history.replaceState(null, '', 'player.html?id=' + wwm_song.id);
+      wwm_renderSong();
+      wwm_togglePlay(true);
+    }
+
+    // 收藏当前歌曲
+    function wwm_fav() {
+      if (!wwm_isLogin()) { alert('请先登录后再收藏'); location.href = 'login.html'; return; }
+      wwm_request('/favorites', { method: 'POST', body: JSON.stringify({ songId: wwm_song.id }) }).then(function (wwm_d) {
+        console.log('[收藏结果]', wwm_d);
+        if (wwm_d.code === 0) {
+          document.getElementById('wwm_fav').classList.add('active');
+          document.querySelector('#wwm_fav span').textContent = '♥';
+        }
+      });
+    }
+
+    // 初始化：拉取播放列表与当前歌曲
+    (function wwm_initPlayer() {
+      var wwm_id = Number(new URLSearchParams(location.search).get('id')) || 0;
+      wwm_request('/songs?size=50').then(function (wwm_d) {
+        if (wwm_d.code !== 0) return;
+        wwm_songList = wwm_d.data.list;
+        if (!wwm_songList.length) return;
+        wwm_index = Math.max(0, wwm_songList.findIndex(function (wwm_s) { return wwm_s.id === wwm_id; }));
+        wwm_song = wwm_songList[wwm_index];
+        wwm_renderSong();
+        console.log('[播放页] 播放列表共 ' + wwm_songList.length + ' 首');
+      });
+      document.getElementById('wwm_play').addEventListener('click', function () { wwm_togglePlay(); });
+      document.getElementById('wwm_prev').addEventListener('click', function () { wwm_nextSong(-1); });
+      document.getElementById('wwm_next').addEventListener('click', function () { wwm_nextSong(1); });
+      document.getElementById('wwm_fav').addEventListener('click', wwm_fav);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!--
+  姓名：王伟民 | 学号：24001010617 | 时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash
+  项目：波点音乐 - 商城页
+  功能：金币钱包、每日签到、商品兑换，金币与兑换状态使用 localStorage 持久化。
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>波点音乐 - 金币商城</title>
+  <link rel="stylesheet" href="css/wwm_style.css">
+</head>
+<body>
+  <canvas class="wwm-canvas"></canvas>
+  <div class="wwm-app">
+    <div class="wwm-navbar">
+      <a href="javascript:history.back()" class="wwm-navbar__back">‹</a>
+      <div class="wwm-navbar__title">金币商城</div>
+      <a href="profile.html" class="wwm-navbar__back">👤</a>
+    </div>
+
+    <!-- 钱包 -->
+    <div class="wwm-wallet">
+      <div>
+        <div class="wwm-wallet__label">我的金币</div>
+        <div class="wwm-wallet__num" id="wwm_coin">0</div>
+        <div class="wwm-wallet__label">完成任务可赚取更多金币</div>
+      </div>
+      <button class="wwm-wallet__btn" id="wwm_signin">每日签到 +20</button>
+    </div>
+
+    <!-- 商品 -->
+    <div class="wwm-section"><span class="wwm-section__title">金币兑换</span><span class="wwm-section__more" id="wwm_tip">兑换后自动扣减</span></div>
+    <div class="wwm-goods" id="wwm_goods"></div>
+
+    <!-- 兑换记录 -->
+    <div class="wwm-section"><span class="wwm-section__title">兑换记录</span><a href="javascript:;" class="wwm-section__more" id="wwm_clear">清空</a></div>
+    <div class="wwm-song-list" id="wwm_records"></div>
+
+    <div class="wwm-footer">波点音乐 © 王伟民 24001010617</div>
+    <nav class="wwm-tabbar"></nav>
+    <div class="wwm-toast" id="wwm_toast"></div>
+  </div>
+
+  <script src="js/wwm_common.js"></script>
+  <script>
+    /* 作者：王伟民 | 建立时间：2026-12-10 | 使用模型：DeepSeek-V4.1-Flash
+       功能：商城页逻辑 —— 金币余额、签到、商品兑换与兑换记录持久化 */
+    wwm_renderTabbar('');
+    wwm_initCanvas();
+
+    var wwm_COIN_KEY = 'wwm_coin';          // 金币存储键
+    var wwm_RECORD_KEY = 'wwm_sign_records';// 兑换记录键
+    var wwm_SIGN_KEY = 'wwm_sign_date';     // 签到日期键
+
+    // 商品列表（静态数据）
+    var wwm_goods = [
+      { id: 1, icon: '🎧', name: '定制耳机', price: 500 },
+      { id: 2, icon: '💎', name: '会员月卡', price: 200 },
+      { id: 3, icon: '📀', name: '黑胶唱片', price: 360 },
+      { id: 4, icon: '🎫', name: '演唱会门票', price: 800 },
+      { id: 5, icon: '🔔', name: '专属挂件', price: 60 },
+      { id: 6, icon: '🎵', name: '无损音质包', price: 120 }
+    ];
+
+    // 读取金币（首次访问赠送 288）
+    function wwm_getCoin() {
+      var wwm_v = localStorage.getItem(wwm_COIN_KEY);
+      if (wwm_v === null) { localStorage.setItem(wwm_COIN_KEY, '288'); return 288; }
+      return Number(wwm_v) || 0;
+    }
+    function wwm_setCoin(wwm_n) {
+      localStorage.setItem(wwm_COIN_KEY, String(wwm_n));
+      document.getElementById('wwm_coin').textContent = wwm_n;
+    }
+
+    // 轻提示
+    function wwm_toast(wwm_msg) {
+      var wwm_el = document.getElementById('wwm_toast');
+      wwm_el.textContent = wwm_msg;
+      wwm_el.classList.add('show');
+      setTimeout(function () { wwm_el.classList.remove('show'); }, 1600);
+    }
+
+    // 渲染商品
+    function wwm_renderGoods() {
+      var wwm_coin = wwm_getCoin();
+      document.getElementById('wwm_goods').innerHTML = wwm_goods.map(function (wwm_g) {
+        var wwm_disabled = wwm_coin < wwm_g.price ? ' disabled' : '';
+        return '<div class="wwm-good">' +
+          '<div class="wwm-good__icon">' + wwm_g.icon + '</div>' +
+          '<div class="wwm-good__name">' + wwm_g.name + '</div>' +
+          '<div class="wwm-good__price">' + wwm_g.price + ' 金币</div>' +
+          '<button class="wwm-good__btn" data-wwm_id="' + wwm_g.id + '"' + wwm_disabled + '>兑换</button>' +
+        '</div>';
+      }).join('');
+    }
+
+    // 读取/渲染兑换记录
+    function wwm_getRecords() {
+      try { return JSON.parse(localStorage.getItem(wwm_RECORD_KEY) || '[]'); } catch { return []; }
+    }
+    function wwm_renderRecords() {
+      var wwm_list = wwm_getRecords();
+      document.getElementById('wwm_records').innerHTML = wwm_list.length ? wwm_list.map(function (wwm_r) {
+        return '<div class="wwm-song-item">' +
+          '<span class="wwm-song-item__no">🎁</span>' +
+          '<div class="wwm-song-item__info">' +
+            '<div class="wwm-song-item__title">' + wwm_r.name + '</div>' +
+            '<div class="wwm-song-item__artist">' + wwm_r.time + '</div>' +
+          '</div>' +
+          '<span class="wwm-song-item__dur">-' + wwm_r.price + '</span>' +
+        '</div>';
+      }).join('') : '<div class="wwm-empty">还没有兑换记录</div>';
+    }
+
+    // 兑换商品
+    function wwm_exchange(wwm_id) {
+      var wwm_g = wwm_goods.find(function (wwm_x) { return wwm_x.id === wwm_id; });
+      var wwm_coin = wwm_getCoin();
+      if (!wwm_g) return;
+      if (wwm_coin < wwm_g.price) { wwm_toast('金币不足，先去签到吧'); return; }
+      wwm_setCoin(wwm_coin - wwm_g.price);
+      var wwm_records = wwm_getRecords();
+      var wwm_now = new Date();
+      var wwm_time = wwm_now.getFullYear() + '-' + String(wwm_now.getMonth() + 1).padStart(2, '0') + '-' +
+        String(wwm_now.getDate()).padStart(2, '0') + ' ' + String(wwm_now.getHours()).padStart(2, '0') + ':' +
+        String(wwm_now.getMinutes()).padStart(2, '0');
+      wwm_records.unshift({ name: wwm_g.name, price: wwm_g.price, time: wwm_time });
+      localStorage.setItem(wwm_RECORD_KEY, JSON.stringify(wwm_records.slice(0, 20)));
+      wwm_renderGoods();
+      wwm_renderRecords();
+      wwm_toast('兑换成功：' + wwm_g.name);
+      console.log('[商城] 兑换成功', wwm_g.name, '剩余金币', wwm_getCoin());
+    }
+
+    // 每日签到
+    function wwm_signin() {
+      var wwm_today = new Date().toISOString().slice(0, 10);
+      if (localStorage.getItem(wwm_SIGN_KEY) === wwm_today) { wwm_toast('今天已经签到过了'); return; }
+      localStorage.setItem(wwm_SIGN_KEY, wwm_today);
+      wwm_setCoin(wwm_getCoin() + 20);
+      wwm_renderGoods();
+      wwm_toast('签到成功，金币 +20');
+    }
+
+    // 初始化
+    (function wwm_initMall() {
+      wwm_setCoin(wwm_getCoin());
+      wwm_renderGoods();
+      wwm_renderRecords();
+      document.getElementById('wwm_signin').addEventListener('click', wwm_signin);
+      document.getElementById('wwm_goods').addEventListener('click', function (wwm_e) {
+        var wwm_btn = wwm_e.target.closest('.wwm-good__btn');
+        if (!wwm_btn || wwm_btn.disabled) return;
+        wwm_exchange(Number(wwm_btn.dataset.wwm_id));
+      });
+      document.getElementById('wwm_clear').addEventListener('click', function () {
+        localStorage.removeItem(wwm_RECORD_KEY);
+        wwm_renderRecords();
+        wwm_toast('兑换记录已清空');
+      });
+    })();
+  </script>
+</body>
+</html>

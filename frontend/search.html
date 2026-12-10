@@ -73,6 +73,9 @@
 
     document.getElementById('wwm_kw').addEventListener('keydown', wwm_e => { if (wwm_e.key === 'Enter') wwm_doSearch(); });
     wwm_renderHistory();
+    // 支持从乐库等页面带 keyword 参数直接发起搜索
+    const wwm_urlKw = new URLSearchParams(location.search).get('keyword');
+    if (wwm_urlKw) wwm_doSearch(wwm_urlKw);
   </script>
 </body>
 </html>

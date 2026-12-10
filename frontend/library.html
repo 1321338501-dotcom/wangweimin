@@ -1,0 +1,111 @@
+<!--
+  姓名：王伟民 | 学号：24001010617 | 时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash
+  项目：波点音乐 - 乐库页
+  功能：音乐分类入口、热门歌手与分类歌曲列表，支持按分类筛选（流行/摇滚/民谣）。
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>波点音乐 - 乐库</title>
+  <link rel="stylesheet" href="css/wwm_style.css">
+</head>
+<body>
+  <canvas class="wwm-canvas"></canvas>
+  <div class="wwm-app">
+    <div class="wwm-navbar">
+      <a href="index.html" class="wwm-navbar__back">‹</a>
+      <div class="wwm-navbar__title">乐库</div>
+      <a href="search.html" class="wwm-navbar__back">🔍</a>
+    </div>
+
+    <!-- 分类入口 -->
+    <div class="wwm-section"><span class="wwm-section__title">分类歌单</span></div>
+    <div class="wwm-lib-grid">
+      <a class="wwm-lib-card" href="javascript:;" onclick="wwm_pickCat('流行')"><h4>流行热歌</h4><span>12 首热播单曲</span></a>
+      <a class="wwm-lib-card" href="javascript:;" onclick="wwm_pickCat('摇滚')"><h4>摇滚现场</h4><span>2 首燃系佳作</span></a>
+      <a class="wwm-lib-card" href="javascript:;" onclick="wwm_pickCat('民谣')"><h4>民谣故事</h4><span>4 首走心民谣</span></a>
+      <a class="wwm-lib-card" href="rank.html"><h4>排行榜</h4><span>热歌 / 新歌 / 摇滚</span></a>
+    </div>
+
+    <!-- 热门歌手 -->
+    <div class="wwm-section"><span class="wwm-section__title">热门歌手</span><a href="search.html" class="wwm-section__more">搜索 ›</a></div>
+    <div class="wwm-artist-row" id="wwm_artists"></div>
+
+    <!-- 分类筛选 -->
+    <div class="wwm-chips" id="wwm_chips">
+      <span class="wwm-chip active" data-wwm_cat="">全部</span>
+      <span class="wwm-chip" data-wwm_cat="流行">流行</span>
+      <span class="wwm-chip" data-wwm_cat="摇滚">摇滚</span>
+      <span class="wwm-chip" data-wwm_cat="民谣">民谣</span>
+    </div>
+
+    <div class="wwm-song-list" id="wwm_songs"></div>
+
+    <div class="wwm-footer">波点音乐 © 王伟民 24001010617</div>
+    <nav class="wwm-tabbar"></nav>
+  </div>
+
+  <script src="js/wwm_common.js"></script>
+  <script>
+    /* 作者：王伟民 | 建立时间：2026-12-10 | 使用模型：DeepSeek-V4.1-Flash
+       功能：乐库页逻辑 —— 歌手入口、分类筛选与歌曲列表渲染 */
+    wwm_renderTabbar('');
+    wwm_initCanvas();
+
+    // 热门歌手数据（点击跳搜索页）
+    var wwm_artists = ['周杰伦', '陈奕迅', '五月天', '邓紫棋', '薛之谦', '宋冬野'];
+    document.getElementById('wwm_artists').innerHTML = wwm_artists.map(function (wwm_name) {
+      return '<a class="wwm-artist" href="search.html?keyword=' + encodeURIComponent(wwm_name) + '">' +
+        '<div class="wwm-artist__avatar">' + wwm_name.slice(0, 1) + '</div>' +
+        '<span>' + wwm_name + '</span></a>';
+    }).join('');
+
+    // 加载分类歌曲
+    function wwm_loadSongs(wwm_cat) {
+      var wwm_url = wwm_cat ? '/songs?category=' + encodeURIComponent(wwm_cat) + '&size=50' : '/songs?size=50';
+      wwm_request(wwm_url).then(function (wwm_d) {
+        console.log('[乐库] 分类=' + (wwm_cat || '全部'), wwm_d);
+        if (wwm_d.code !== 0) return;
+        var wwm_list = wwm_d.data.list;
+        document.getElementById('wwm_songs').innerHTML = wwm_list.length ? wwm_list.map(function (wwm_s, wwm_i) {
+          return '<a href="player.html?id=' + wwm_s.id + '" class="wwm-song-item">' +
+            '<span class="wwm-song-item__no">' + (wwm_i + 1) + '</span>' +
+            '<img class="wwm-song-item__img" src="' + wwm_s.cover + '" alt="' + wwm_s.title + '">' +
+            '<div class="wwm-song-item__info">' +
+              '<div class="wwm-song-item__title">' + wwm_s.title + '</div>' +
+              '<div class="wwm-song-item__artist">' + wwm_s.artist + ' · ' + wwm_s.category + '</div>' +
+            '</div>' +
+            '<span class="wwm-song-item__stat">' +
+              '<span class="wwm-song-item__play">' + wwm_formatCount(wwm_s.play_count) + '</span>' +
+              '<span class="wwm-song-item__dur">' + wwm_s.duration + '"</span>' +
+            '</span>' +
+          '</a>';
+        }).join('') : '<div class="wwm-empty">该分类暂无歌曲</div>';
+      });
+    }
+
+    // 切换分类（卡片点击时同步高亮 chip）
+    function wwm_pickCat(wwm_cat) {
+      document.querySelectorAll('#wwm_chips .wwm-chip').forEach(function (wwm_el) {
+        wwm_el.classList.toggle('active', wwm_el.dataset.wwm_cat === wwm_cat);
+      });
+      wwm_loadSongs(wwm_cat);
+      document.getElementById('wwm_chips').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    document.getElementById('wwm_chips').addEventListener('click', function (wwm_e) {
+      var wwm_chip = wwm_e.target.closest('.wwm-chip');
+      if (!wwm_chip) return;
+      document.querySelectorAll('#wwm_chips .wwm-chip').forEach(function (wwm_el) {
+        wwm_el.classList.remove('active');
+      });
+      wwm_chip.classList.add('active');
+      wwm_loadSongs(wwm_chip.dataset.wwm_cat);
+    });
+
+    wwm_loadSongs('');
+  </script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!--
+  姓名：王伟民 | 学号：24001010617 | 时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash
+  项目：波点音乐 - 电台页
+  功能：偶遇心动单曲，随机推荐歌曲、换一批、快捷收藏，营造电台随机播放体验。
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>波点音乐 - 电台</title>
+  <link rel="stylesheet" href="css/wwm_style.css">
+</head>
+<body>
+  <canvas class="wwm-canvas"></canvas>
+  <div class="wwm-app">
+    <div class="wwm-navbar">
+      <a href="javascript:history.back()" class="wwm-navbar__back">‹</a>
+      <div class="wwm-navbar__title">私人电台</div>
+      <a href="search.html" class="wwm-navbar__back">🔍</a>
+    </div>
+
+    <div class="wwm-radio-hero">
+      <h3>偶遇心动单曲 ♫</h3>
+      <p>根据曲库随机推荐的电台歌单，每次都有新发现</p>
+      <button class="wwm-btn" id="wwm_shuffle" style="margin-top:14px;">换一批</button>
+    </div>
+
+    <div class="wwm-section"><span class="wwm-section__title">心动推荐</span><span class="wwm-section__more" id="wwm_count">—</span></div>
+    <div class="wwm-radio-list" id="wwm_radio"></div>
+
+    <div class="wwm-section"><span class="wwm-section__title">主题电台</span></div>
+    <div class="wwm-card-grid">
+      <a class="wwm-card" href="list.html?tab=playlist">
+        <div style="aspect-ratio:1;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;">深夜治愈</div>
+        <div class="wwm-card__name">深夜治愈电台</div>
+        <div class="wwm-card__meta">陪你安静的夜晚</div>
+      </a>
+      <a class="wwm-card" href="list.html?tab=playlist">
+        <div style="aspect-ratio:1;background:linear-gradient(135deg,#f7971e,#ffd200);display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;">通勤耳机</div>
+        <div class="wwm-card__name">通勤耳机电台</div>
+        <div class="wwm-card__meta">路上的好心情</div>
+      </a>
+    </div>
+
+    <div class="wwm-footer">波点音乐 © 王伟民 24001010617</div>
+    <nav class="wwm-tabbar"></nav>
+  </div>
+
+  <script src="js/wwm_common.js"></script>
+  <script>
+    /* 作者：王伟民 | 建立时间：2026-12-10 | 使用模型：DeepSeek-V4.1-Flash
+       功能：电台页逻辑 —— 随机抽取歌曲、换一批、收藏切换 */
+    wwm_renderTabbar('');
+    wwm_initCanvas();
+
+    var wwm_allSongs = [];    // 全量歌曲
+    var wwm_favSet = {};      // 已收藏歌曲 id 集合
+
+    // 洗牌算法，随机取 n 首
+    function wwm_randomPick(wwm_n) {
+      var wwm_arr = wwm_allSongs.slice();
+      for (var i = wwm_arr.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = wwm_arr[i]; wwm_arr[i] = wwm_arr[j]; wwm_arr[j] = t;
+      }
+      return wwm_arr.slice(0, wwm_n);
+    }
+
+    // 渲染随机推荐列表
+    function wwm_renderRadio() {
+      var wwm_pick = wwm_randomPick(5);
+      document.getElementById('wwm_count').textContent = '共 ' + wwm_allSongs.length + ' 首可选';
+      document.getElementById('wwm_radio').innerHTML = wwm_pick.map(function (wwm_s) {
+        var wwm_active = wwm_favSet[wwm_s.id] ? ' active' : '';
+        var wwm_heart = wwm_favSet[wwm_s.id] ? '♥' : '♡';
+        return '<div class="wwm-radio-item">' +
+          '<a href="player.html?id=' + wwm_s.id + '"><img class="wwm-radio-item__img" src="' + wwm_s.cover + '" alt="' + wwm_s.title + '"></a>' +
+          '<a class="wwm-radio-item__info" href="player.html?id=' + wwm_s.id + '">' +
+            '<div class="wwm-radio-item__title">' + wwm_s.title + '</div>' +
+            '<div class="wwm-radio-item__artist">' + wwm_s.artist + ' · ' + wwm_s.category + '</div>' +
+          '</a>' +
+          '<button class="wwm-radio-item__fav' + wwm_active + '" data-wwm_id="' + wwm_s.id + '">' + wwm_heart + '</button>' +
+        '</div>';
+      }).join('');
+      console.log('[电台] 换了一批', wwm_pick.map(function (wwm_s) { return wwm_s.title; }));
+    }
+
+    // 收藏 / 取消收藏
+    function wwm_toggleFav(wwm_id, wwm_btn) {
+      if (!wwm_isLogin()) { alert('请先登录后再收藏'); location.href = 'login.html'; return; }
+      var wwm_has = !!wwm_favSet[wwm_id];
+      var wwm_req = wwm_has
+        ? wwm_request('/favorites/' + wwm_id, { method: 'DELETE' })
+        : wwm_request('/favorites', { method: 'POST', body: JSON.stringify({ songId: wwm_id }) });
+      wwm_req.then(function (wwm_d) {
+        console.log('[电台收藏结果]', wwm_d);
+        if (wwm_d.code !== 0) return;
+        if (wwm_has) { delete wwm_favSet[wwm_id]; wwm_btn.textContent = '♡'; wwm_btn.classList.remove('active'); }
+        else { wwm_favSet[wwm_id] = true; wwm_btn.textContent = '♥'; wwm_btn.classList.add('active'); }
+      });
+    }
+
+    // 初始化：拉取歌曲与已有收藏
+    (function wwm_initRadio() {
+      wwm_request('/songs?size=50').then(function (wwm_d) {
+        if (wwm_d.code !== 0) return;
+        wwm_allSongs = wwm_d.data.list;
+        console.log('[电台] 曲库加载完成，共 ' + wwm_allSongs.length + ' 首');
+        wwm_renderRadio();
+      });
+      if (wwm_isLogin()) {
+        wwm_request('/favorites').then(function (wwm_d) {
+          if (wwm_d.code !== 0) return;
+          wwm_d.data.list.forEach(function (wwm_s) { wwm_favSet[wwm_s.id] = true; });
+          wwm_renderRadio();
+        });
+      }
+      document.getElementById('wwm_shuffle').addEventListener('click', wwm_renderRadio);
+      document.getElementById('wwm_radio').addEventListener('click', function (wwm_e) {
+        var wwm_btn = wwm_e.target.closest('.wwm-radio-item__fav');
+        if (!wwm_btn) return;
+        wwm_toggleFav(Number(wwm_btn.dataset.wwm_id), wwm_btn);
+      });
+    })();
+  </script>
+</body>
+</html>
