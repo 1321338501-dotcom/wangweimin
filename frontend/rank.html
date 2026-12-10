@@ -74,6 +74,7 @@
               '<div class="wwm-rank-top__title">' + wwm_s.title + '</div>' +
               '<div class="wwm-rank-top__artist">' + wwm_s.artist + ' · ' + wwm_s.album + '</div>' +
             '</div>' +
+            wwm_playBtn(wwm_s) +
             '<span class="wwm-rank-top__play">' + wwm_formatCount(wwm_s.play_count) + '</span>' +
           '</a>';
         }).join('');

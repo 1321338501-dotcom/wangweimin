@@ -1,7 +1,7 @@
 <!--
   姓名：王伟民 | 学号：24001010617 | 时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash
   项目：波点音乐 - 播放页
-  功能：全屏播放器，黑胶唱片旋转、进度条、上一首/下一首、收藏与歌曲切换。
+  功能：全屏播放器，黑胶唱片旋转、真实音频试听、进度条、上一首/下一首与收藏。
 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
@@ -54,73 +54,64 @@
       </a>
     </div>
 
-    <div class="wwm-footer">波点音乐 © 王伟民 24001010617</div>
+    <div class="wwm-footer">本地试听音频 · 波点音乐 © 王伟民 24001010617</div>
     <nav class="wwm-tabbar"></nav>
   </div>
 
   <script src="js/wwm_common.js"></script>
   <script>
     /* 作者：王伟民 | 建立时间：2026-12-10 | 使用模型：DeepSeek-V4.1-Flash
-       功能：播放页逻辑 —— 加载歌曲、唱片旋转、进度模拟、上/下一首、收藏 */
+       功能：播放页逻辑 —— 加载歌曲、真实音频播放、唱片旋转、进度同步、上/下一首、收藏 */
     wwm_renderTabbar('');
 
     var wwm_songList = [];      // 播放列表
     var wwm_index = 0;          // 当前索引
     var wwm_song = null;        // 当前歌曲
-    var wwm_timer = null;       // 进度定时器
-    var wwm_playing = false;    // 播放状态
-    var wwm_elapsed = 0;        // 已播放秒数
+    var wwm_audio = new Audio();// 本地音频对象
+    wwm_audio.loop = true;
+    wwm_audio.volume = 0.8;
+    wwm_audio.preload = 'metadata';
 
     // 秒数格式化为 mm:ss
     function wwm_fmtTime(wwm_s) {
+      if (!isFinite(wwm_s)) return '00:00';
       var wwm_m = Math.floor(wwm_s / 60), wwm_ss = Math.floor(wwm_s % 60);
       return (wwm_m < 10 ? '0' + wwm_m : wwm_m) + ':' + (wwm_ss < 10 ? '0' + wwm_ss : wwm_ss);
     }
 
-    // 渲染当前歌曲信息
+    // 渲染当前歌曲信息并加载音频
     function wwm_renderSong() {
       if (!wwm_song) return;
       document.getElementById('wwm_cover').src = wwm_song.cover;
       document.getElementById('wwm_title').textContent = wwm_song.title;
-      document.getElementById('wwm_artist').textContent = wwm_song.artist + ' · ' + wwm_song.album;
-      document.getElementById('wwm_total').textContent = wwm_fmtTime(wwm_song.duration || 0);
+      document.getElementById('wwm_artist').textContent = wwm_song.artist + ' · ' + wwm_song.album + ' · 试听片段';
       document.getElementById('wwm_detail').href = 'detail.html?id=' + wwm_song.id + '&type=song';
-      wwm_elapsed = 0;
-      wwm_updateProgress();
-      console.log('[播放页] 当前歌曲', wwm_song);
-    }
-
-    // 更新进度条与时间
-    function wwm_updateProgress() {
-      var wwm_total = (wwm_song && wwm_song.duration) || 1;
-      var wwm_pct = Math.min(100, wwm_elapsed / wwm_total * 100);
-      document.getElementById('wwm_progress').style.width = wwm_pct + '%';
-      document.getElementById('wwm_cur').textContent = wwm_fmtTime(wwm_elapsed);
+      wwm_audio.src = 'audio/wwm_song_' + wwm_song.id + '.wav';
+      document.getElementById('wwm_cur').textContent = '00:00';
+      document.getElementById('wwm_total').textContent = '00:00';
+      document.getElementById('wwm_progress').style.width = '0%';
+      console.log('[播放页] 当前歌曲', wwm_song.title, '音频 audio/wwm_song_' + wwm_song.id + '.wav');
     }
 
     // 播放 / 暂停
     function wwm_togglePlay(wwm_force) {
-      wwm_playing = (typeof wwm_force === 'boolean') ? wwm_force : !wwm_playing;
-      document.getElementById('wwm_play').textContent = wwm_playing ? '⏸' : '▶';
-      document.getElementById('wwm_disc').classList.toggle('playing', wwm_playing);
-      if (wwm_timer) { clearInterval(wwm_timer); wwm_timer = null; }
-      if (wwm_playing) {
-        wwm_timer = setInterval(function () {
-          wwm_elapsed++;
-          if (wwm_elapsed >= (wwm_song.duration || 0)) { wwm_nextSong(1); return; }
-          wwm_updateProgress();
-        }, 1000);
+      var wwm_shouldPlay = (typeof wwm_force === 'boolean') ? wwm_force : wwm_audio.paused;
+      if (wwm_shouldPlay) {
+        wwm_audio.play().catch(function (wwm_err) { console.error('[播放失败]', wwm_err); });
+      } else {
+        wwm_audio.pause();
       }
     }
 
     // 切换歌曲（step=1 下一首，-1 上一首）
     function wwm_nextSong(wwm_step) {
       if (!wwm_songList.length) return;
+      var wwm_wasPlaying = !wwm_audio.paused;
       wwm_index = (wwm_index + wwm_step + wwm_songList.length) % wwm_songList.length;
       wwm_song = wwm_songList[wwm_index];
       history.replaceState(null, '', 'player.html?id=' + wwm_song.id);
       wwm_renderSong();
-      wwm_togglePlay(true);
+      if (wwm_wasPlaying) wwm_audio.play();
     }
 
     // 收藏当前歌曲
@@ -134,6 +125,24 @@
         }
       });
     }
+
+    // 音频事件：进度、时长、播放状态
+    wwm_audio.addEventListener('timeupdate', function () {
+      var wwm_pct = wwm_audio.duration ? (wwm_audio.currentTime / wwm_audio.duration * 100) : 0;
+      document.getElementById('wwm_progress').style.width = wwm_pct + '%';
+      document.getElementById('wwm_cur').textContent = wwm_fmtTime(wwm_audio.currentTime);
+    });
+    wwm_audio.addEventListener('loadedmetadata', function () {
+      document.getElementById('wwm_total').textContent = wwm_fmtTime(wwm_audio.duration);
+    });
+    wwm_audio.addEventListener('play', function () {
+      document.getElementById('wwm_play').textContent = '⏸';
+      document.getElementById('wwm_disc').classList.add('playing');
+    });
+    wwm_audio.addEventListener('pause', function () {
+      document.getElementById('wwm_play').textContent = '▶';
+      document.getElementById('wwm_disc').classList.remove('playing');
+    });
 
     // 初始化：拉取播放列表与当前歌曲
     (function wwm_initPlayer() {

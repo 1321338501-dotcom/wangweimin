@@ -80,6 +80,7 @@
             '<div class="wwm-radio-item__title">' + wwm_s.title + '</div>' +
             '<div class="wwm-radio-item__artist">' + wwm_s.artist + ' · ' + wwm_s.category + '</div>' +
           '</a>' +
+          wwm_playBtn(wwm_s) +
           '<button class="wwm-radio-item__fav' + wwm_active + '" data-wwm_id="' + wwm_s.id + '">' + wwm_heart + '</button>' +
         '</div>';
       }).join('');

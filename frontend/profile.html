@@ -43,6 +43,7 @@
           <img class="wwm-song-item__img" src="${wwm_s.cover}" alt="${wwm_s.title}">
           <div class="wwm-song-item__info"><div class="wwm-song-item__title">${wwm_s.title}</div>
           <div class="wwm-song-item__artist">${wwm_s.artist}</div></div>
+          ${wwm_playBtn(wwm_s)}
           <span class="wwm-song-item__dur">${wwm_s.duration}"</span>
         </a>`).join('') : '<div style="text-align:center;padding:30px;color:#888;">还没有收藏歌曲</div>';
     }

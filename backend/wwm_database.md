@@ -290,3 +290,156 @@ UPDATE wwm_users SET role='user' WHERE username<>'admin';
 > 说明：role 取值 admin（管理员）/ user（普通用户），默认 user；
 > 注册接口新增用户固定为 user，管理员仅由初始化数据产生；
 > 新建库时 wwm_schema.js 建表语句已包含 role 字段，种子数据 admin 为 admin、其余为 user。
+
+
+---
+
+## 2026-12-10 曲库扩充：61 首新歌 + 关键词封面 + 本地试听音频
+
+```sql
+-- 为全部歌曲设置关键词主题封面（SVG）
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_1.svg' WHERE id = 1;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_2.svg' WHERE id = 2;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_3.svg' WHERE id = 3;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_4.svg' WHERE id = 4;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_5.svg' WHERE id = 5;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_6.svg' WHERE id = 6;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_7.svg' WHERE id = 7;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_8.svg' WHERE id = 8;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_9.svg' WHERE id = 9;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_10.svg' WHERE id = 10;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_11.svg' WHERE id = 11;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_12.svg' WHERE id = 12;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_13.svg' WHERE id = 13;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_14.svg' WHERE id = 14;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_15.svg' WHERE id = 15;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_16.svg' WHERE id = 16;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_17.svg' WHERE id = 17;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_18.svg' WHERE id = 18;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_19.svg' WHERE id = 19;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_20.svg' WHERE id = 20;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_21.svg' WHERE id = 21;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_22.svg' WHERE id = 22;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_23.svg' WHERE id = 23;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_24.svg' WHERE id = 24;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_25.svg' WHERE id = 25;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_26.svg' WHERE id = 26;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_27.svg' WHERE id = 27;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_28.svg' WHERE id = 28;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_29.svg' WHERE id = 29;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_30.svg' WHERE id = 30;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_31.svg' WHERE id = 31;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_32.svg' WHERE id = 32;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_33.svg' WHERE id = 33;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_34.svg' WHERE id = 34;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_35.svg' WHERE id = 35;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_36.svg' WHERE id = 36;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_37.svg' WHERE id = 37;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_38.svg' WHERE id = 38;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_39.svg' WHERE id = 39;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_40.svg' WHERE id = 40;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_41.svg' WHERE id = 41;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_42.svg' WHERE id = 42;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_43.svg' WHERE id = 43;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_44.svg' WHERE id = 44;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_45.svg' WHERE id = 45;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_46.svg' WHERE id = 46;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_47.svg' WHERE id = 47;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_48.svg' WHERE id = 48;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_49.svg' WHERE id = 49;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_50.svg' WHERE id = 50;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_51.svg' WHERE id = 51;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_52.svg' WHERE id = 52;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_53.svg' WHERE id = 53;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_54.svg' WHERE id = 54;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_55.svg' WHERE id = 55;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_56.svg' WHERE id = 56;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_57.svg' WHERE id = 57;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_58.svg' WHERE id = 58;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_59.svg' WHERE id = 59;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_60.svg' WHERE id = 60;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_61.svg' WHERE id = 61;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_62.svg' WHERE id = 62;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_63.svg' WHERE id = 63;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_64.svg' WHERE id = 64;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_65.svg' WHERE id = 65;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_66.svg' WHERE id = 66;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_67.svg' WHERE id = 67;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_68.svg' WHERE id = 68;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_69.svg' WHERE id = 69;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_70.svg' WHERE id = 70;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_71.svg' WHERE id = 71;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_72.svg' WHERE id = 72;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_73.svg' WHERE id = 73;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_74.svg' WHERE id = 74;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_75.svg' WHERE id = 75;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_76.svg' WHERE id = 76;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_77.svg' WHERE id = 77;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_78.svg' WHERE id = 78;
+UPDATE wwm_songs SET cover = 'images/covers/wwm_cover_79.svg' WHERE id = 79;
+
+-- 新增歌曲
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (19,'简单爱','周杰伦','范特西','images/covers/wwm_cover_19.svg',269,'流行',88000000,'Wed Jun 18 2025 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (20,'告白气球','周杰伦','周杰伦的床边故事','images/covers/wwm_cover_20.svg',215,'流行',265000000,'Sat Dec 20 2025 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (21,'菊花台','周杰伦','依然范特西','images/covers/wwm_cover_21.svg',258,'流行',102000000,'Fri Jul 07 2023 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (22,'搁浅','周杰伦','七里香','images/covers/wwm_cover_22.svg',239,'流行',96000000,' ue Dec 16 2025 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (23,'一路向北','周杰伦','十一月的萧邦','images/covers/wwm_cover_23.svg',279,'流行',121000000,'Fri Apr 28 2023 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (24,'浮夸','陈奕迅','U87','images/covers/wwm_cover_24.svg',285,'流行',76000000,'Fri Oct 06 2023 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (25,'好久不见','陈奕迅','认了吧','images/covers/wwm_cover_25.svg',235,'流行',93000000,'Mon Aug 12 2024 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (26,'爱情转移','陈奕迅','认了吧','images/covers/wwm_cover_26.svg',258,'流行',88000000,'Fri Jul 07 2023 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (27,'K歌之王','陈奕迅','黑白灰','images/covers/wwm_cover_27.svg',232,'流行',71000000,' hu May 09 2024 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (28,'富士山下','陈奕迅','What''s Going On...?','images/covers/wwm_cover_28.svg',276,'流行',84000000,'Wed Jan 25 2023 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (29,'倔强','五月天','神的孩子都在跳舞','images/covers/wwm_cover_29.svg',268,'摇滚',97000000,'Fri May 17 2024 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (30,'温柔','五月天','时光机','images/covers/wwm_cover_30.svg',268,'摇滚',83000000,'Fri May 17 2024 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (31,'恋爱ing','五月天','后青春期的诗','images/covers/wwm_cover_31.svg',215,'摇滚',79000000,'Sat Dec 20 2025 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (32,'干杯','五月天','第二人生','images/covers/wwm_cover_32.svg',325,'摇滚',86000000,'Sun Feb 18 2024 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (33,'知足','五月天','知足','images/covers/wwm_cover_33.svg',265,'摇滚',91000000,'Wed Feb 14 2024 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (34,'喜欢你','邓紫棋','新的心跳','images/covers/wwm_cover_34.svg',249,'流行',105000000,' hu Oct 26 2023 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (35,'倒数','邓紫棋','新的心跳','images/covers/wwm_cover_35.svg',236,'流行',88000000,'Sat Sep 13 2025 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (36,'句号','邓紫棋','启示录','images/covers/wwm_cover_36.svg',263,'流行',79000000,'Fri Dec 12 2025 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (37,'多远都要在一起','邓紫棋','新的心跳','images/covers/wwm_cover_37.svg',255,'流行',95000000,' ue Apr 04 2023 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (38,'来自天堂的魔鬼','邓紫棋','新的心跳','images/covers/wwm_cover_38.svg',248,'流行',87000000,' hu Sep 25 2025 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (39,'丑八怪','薛之谦','绅士','images/covers/wwm_cover_39.svg',253,'流行',92000000,'Fri Feb 02 2024 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (40,'刚刚好','薛之谦','初学者','images/covers/wwm_cover_40.svg',257,'流行',88000000,'Fri Jun 06 2025 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (41,'认真的雪','薛之谦','你过得好吗','images/covers/wwm_cover_41.svg',276,'流行',81000000,'Wed Jan 25 2023 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (42,'天外来物','薛之谦','天外来物','images/covers/wwm_cover_42.svg',254,'流行',76000000,'Mon Mar 03 2025 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (43,'你还要我怎样','薛之谦','绅士','images/covers/wwm_cover_43.svg',276,'流行',85000000,'Wed Jan 25 2023 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (44,'江南','林俊杰','第二天堂','images/covers/wwm_cover_44.svg',270,'流行',98000000,'Wed Jul 19 2023 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (45,'修炼爱情','林俊杰','因你而在','images/covers/wwm_cover_45.svg',275,'流行',89000000,'Wed Dec 24 2025 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (46,'曹操','林俊杰','曹操','images/covers/wwm_cover_46.svg',240,'流行',87000000,' ue Jan 17 2023 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (47,'她说','林俊杰','她说','images/covers/wwm_cover_47.svg',275,'流行',82000000,'Wed Dec 24 2025 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (48,'不为谁而作的歌','林俊杰','和自己对话','images/covers/wwm_cover_48.svg',265,'流行',78000000,'Wed Feb 14 2024 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (49,'模特','李荣浩','模特','images/covers/wwm_cover_49.svg',272,'流行',75000000,'Sun Sep 21 2025 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (50,'李白','李荣浩','模特','images/covers/wwm_cover_50.svg',266,'流行',88000000,'Sat Mar 15 2025 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (51,'年少有为','李荣浩','耳朵','images/covers/wwm_cover_51.svg',284,'流行',96000000,'Fri Sep 05 2025 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (52,'麻雀','李荣浩','麻雀','images/covers/wwm_cover_52.svg',258,'流行',79000000,'Fri Jul 07 2023 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (53,'喜剧之王','李荣浩','模特','images/covers/wwm_cover_53.svg',280,'流行',72000000,'Wed May 01 2024 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (54,'像我这样的人','毛不易','平凡的一天','images/covers/wwm_cover_54.svg',228,'民谣',93000000,' hu Jan 05 2023 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (55,'平凡的一天','毛不易','平凡的一天','images/covers/wwm_cover_55.svg',240,'民谣',85000000,' ue Jan 17 2023 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (56,'一荤一素','毛不易','平凡的一天','images/covers/wwm_cover_56.svg',240,'民谣',88000000,' ue Jan 17 2023 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (57,'无问','毛不易','无问','images/covers/wwm_cover_57.svg',255,'民谣',76000000,' ue Apr 04 2023 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (58,'借','毛不易','小王','images/covers/wwm_cover_58.svg',223,'民谣',71000000,'Wed Aug 28 2024 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (59,'南方姑娘','赵雷','赵小雷','images/covers/wwm_cover_59.svg',285,'民谣',82000000,'Fri Oct 06 2023 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (60,'理想','赵雷','吉姆餐厅','images/covers/wwm_cover_60.svg',270,'民谣',78000000,'Wed Jul 19 2023 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (61,'画','赵雷','赵小雷','images/covers/wwm_cover_61.svg',240,'民谣',76000000,' ue Jan 17 2023 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (62,'我记得','赵雷','署前街少年','images/covers/wwm_cover_62.svg',300,'民谣',89000000,'Sat Jan 21 2023 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (63,'三十岁的女人','赵雷','赵小雷','images/covers/wwm_cover_63.svg',280,'民谣',70000000,'Wed May 01 2024 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (64,'安和桥','宋冬野','安和桥北','images/covers/wwm_cover_64.svg',250,'民谣',87000000,'Wed Nov 27 2024 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (65,'斑马斑马','宋冬野','安和桥北','images/covers/wwm_cover_65.svg',250,'民谣',92000000,'Wed Nov 27 2024 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (66,'莉莉安','宋冬野','安和桥北','images/covers/wwm_cover_66.svg',238,'民谣',80000000,'Fri Nov 15 2024 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (67,'关忆北','宋冬野','安和桥北','images/covers/wwm_cover_67.svg',262,'民谣',72000000,'Mon Nov 11 2024 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (68,'郭源潮','宋冬野','郭源潮','images/covers/wwm_cover_68.svg',280,'民谣',75000000,'Wed May 01 2024 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (69,'有何不可','许嵩','自定义','images/covers/wwm_cover_69.svg',255,'流行',84000000,' ue Apr 04 2023 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (70,'素颜','许嵩','寻雾启示','images/covers/wwm_cover_70.svg',250,'流行',88000000,'Wed Nov 27 2024 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (71,'断桥残雪','许嵩','自定义','images/covers/wwm_cover_71.svg',245,'流行',79000000,'Sun Jun 22 2025 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (72,'大鱼','周深','大鱼','images/covers/wwm_cover_72.svg',305,'流行',96000000,' hu Jun 26 2025 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (73,'化身孤岛的鲸','周深','深的深','images/covers/wwm_cover_73.svg',270,'流行',82000000,'Wed Jul 19 2023 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (74,'光辉岁月','Beyond','命运派对','images/covers/wwm_cover_74.svg',320,'摇滚',99000000,'Sat Sep 13 2025 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (75,'真的爱你','Beyond','Beyond IV','images/covers/wwm_cover_75.svg',276,'摇滚',104000000,'Wed Jan 25 2023 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (76,'遇见','孙燕姿','Stefanie','images/covers/wwm_cover_76.svg',220,'流行',90000000,'Sat May 25 2024 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (77,'天黑黑','孙燕姿','孙燕姿','images/covers/wwm_cover_77.svg',260,'流行',86000000,' ue Sep 09 2025 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (78,'红豆','王菲','唱游','images/covers/wwm_cover_78.svg',250,'流行',87000000,'Wed Nov 27 2024 10:');
+INSERT INTO wwm_songs (id,title,artist,album,cover,duration,category,play_count,create_time) VALUES (79,'匆匆那年','王菲','匆匆那年','images/covers/wwm_cover_79.svg',245,'流行',83000000,'Sun Jun 22 2025 10:');
+```
+
+> 资源说明：封面位于 `frontend/images/covers/wwm_cover_<id>.svg`，试听音频位于 `frontend/audio/wwm_song_<id>.wav`（8kHz/16bit/约10秒，本项目自行生成的本地试听片段）。

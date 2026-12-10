@@ -57,7 +57,7 @@
       document.getElementById('wwm_kw').value = wwm_k;
       wwm_setHistory(wwm_k);
       wwm_renderHistory();
-      const wwm_d = await wwm_request(`/songs/search?keyword=${encodeURIComponent(wwm_k)}`);
+      const wwm_d = await wwm_request(`/songs/search?keyword=${encodeURIComponent(wwm_k)}&size=50`);
       const wwm_list = wwm_d.data.list;
       const wwm_box = document.getElementById('wwm_result');
       wwm_box.innerHTML = wwm_list.length ? wwm_list.map(wwm_s => `
@@ -67,6 +67,7 @@
             <div class="wwm-song-item__title">${wwm_s.title}</div>
             <div class="wwm-song-item__artist">${wwm_s.artist} · ${wwm_s.album}</div>
           </div>
+          ${wwm_playBtn(wwm_s)}
           <span class="wwm-song-item__dur">${wwm_s.duration}"</span>
         </a>`).join('') : '<div style="text-align:center;padding:40px;color:#888;">未找到相关歌曲</div>';
     }

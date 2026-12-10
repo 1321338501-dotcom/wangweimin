@@ -54,8 +54,9 @@ fullstack-project/
 │  │  ├─ playlists.html      歌单管理（CRUD + 搜索 + 分页）
 │  │  └─ users.html          用户管理（列表 + 删除）
 │  ├─ css/wwm_style.css      统一样式
-│  ├─ js/wwm_common.js       公共脚本
-│  └─ images/                封面素材
+│  ├─ js/wwm_common.js       公共脚本（含全局播放器）
+│  ├─ audio/                 本地试听音频（wwm_song_<id>.wav）
+│  └─ images/                封面素材（covers/ 为主题封面）
 └─ backend/                  后端（端口 8617）
    ├─ app.js                 服务入口
    ├─ db.js                  MySQL 连接池
@@ -79,6 +80,13 @@ fullstack-project/
 
 - 前台用户：`wangwm` / `123456`
 - 后台管理员：`admin` / `admin123`
+
+## 曲库与本地资源
+
+- 曲库：**79 首歌曲、19 位歌手**，每位歌手的全部歌曲都能通过搜索命中
+- 封面：按歌名关键词生成的主题封面 `frontend/images/covers/wwm_cover_<id>.svg`
+- 音频：每首歌配套本地试听片段 `frontend/audio/wwm_song_<id>.wav`（约 10 秒，程序合成，无外部版权资源）
+- 播放：歌曲列表每行带播放按钮，底部迷你播放条支持播放/暂停/关闭；播放页支持完整控制
 
 ## 单元测试
 

@@ -125,3 +125,100 @@ function wwm_formatCount(wwm_n) {
   if (wwm_n >= 10000) return (wwm_n / 10000).toFixed(1) + '万';
   return wwm_n;
 }
+
+/* ===== 全局播放器（所有页面共用） ===== */
+var wwm_audio = null;          // 音频对象
+var wwm_playingId = 0;         // 正在播放的歌曲 id
+var wwm_miniReady = false;     // 迷你播放器是否已注入
+
+// 初始化音频与迷你播放条
+function wwm_initPlayerBar() {
+  if (wwm_miniReady) return;
+  wwm_miniReady = true;
+  wwm_audio = new Audio();
+  wwm_audio.loop = true;
+  wwm_audio.volume = 0.75;
+
+  var wwm_bar = document.createElement('div');
+  wwm_bar.className = 'wwm-mini';
+  wwm_bar.id = 'wwm_mini';
+  wwm_bar.innerHTML =
+    '<img class="wwm-mini__cover" id="wwm_mini_cover" src="images/song-01.png" alt="封面">' +
+    '<div class="wwm-mini__info">' +
+      '<div class="wwm-mini__title" id="wwm_mini_title">未在播放</div>' +
+      '<div class="wwm-mini__artist" id="wwm_mini_artist">点击歌曲播放按钮开始</div>' +
+    '</div>' +
+    '<button class="wwm-mini__btn" id="wwm_mini_toggle">⏸</button>' +
+    '<button class="wwm-mini__close" id="wwm_mini_close">×</button>' +
+    '<div class="wwm-mini__bar"><div class="wwm-mini__progress" id="wwm_mini_progress"></div></div>';
+  document.body.appendChild(wwm_bar);
+
+  document.getElementById('wwm_mini_toggle').addEventListener('click', function () {
+    if (wwm_audio.paused) { wwm_audio.play(); this.textContent = '⏸'; }
+    else { wwm_audio.pause(); this.textContent = '▶'; }
+  });
+  document.getElementById('wwm_mini_close').addEventListener('click', function () {
+    wwm_audio.pause(); wwm_audio.currentTime = 0; wwm_playingId = 0;
+    document.body.classList.remove('wwm-has-mini');
+    document.getElementById('wwm_mini').classList.remove('show');
+  });
+
+  // 播放进度刷新
+  wwm_audio.addEventListener('timeupdate', function () {
+    var wwm_pct = wwm_audio.duration ? (wwm_audio.currentTime / wwm_audio.duration * 100) : 0;
+    var wwm_el = document.getElementById('wwm_mini_progress');
+    if (wwm_el) wwm_el.style.width = wwm_pct + '%';
+  });
+  wwm_audio.addEventListener('play', function () {
+    var wwm_btn = document.getElementById('wwm_mini_toggle');
+    if (wwm_btn) wwm_btn.textContent = '⏸';
+  });
+  wwm_audio.addEventListener('pause', function () {
+    var wwm_btn = document.getElementById('wwm_mini_toggle');
+    if (wwm_btn) wwm_btn.textContent = '▶';
+  });
+}
+
+// 播放指定歌曲（song 至少包含 id/title/artist/cover）
+function wwm_playSong(wwm_song) {
+  wwm_initPlayerBar();
+  var wwm_bar = document.getElementById('wwm_mini');
+  // 重复点击同一首歌：播放/暂停切换
+  if (wwm_playingId === wwm_song.id && wwm_audio.src) {
+    if (wwm_audio.paused) wwm_audio.play(); else wwm_audio.pause();
+    return;
+  }
+  wwm_playingId = wwm_song.id;
+  wwm_audio.src = 'audio/wwm_song_' + wwm_song.id + '.wav';
+  wwm_audio.play().catch(function (wwm_err) { console.error('[播放失败]', wwm_err); });
+  document.getElementById('wwm_mini_cover').src = wwm_song.cover || 'images/song-01.png';
+  document.getElementById('wwm_mini_title').textContent = wwm_song.title || '未知歌曲';
+  document.getElementById('wwm_mini_artist').textContent = wwm_song.artist || '';
+  wwm_bar.classList.add('show');
+  document.body.classList.add('wwm-has-mini');
+  console.log('[播放]', wwm_song.title, '→ audio/wwm_song_' + wwm_song.id + '.wav');
+}
+
+// 生成播放按钮 HTML（供各页面模板调用）
+function wwm_playBtn(wwm_song) {
+  return '<button class="wwm-play-btn" ' +
+    'data-wwm_id="' + wwm_song.id + '" ' +
+    'data-wwm_title="' + (wwm_song.title || '') + '" ' +
+    'data-wwm_artist="' + (wwm_song.artist || '') + '" ' +
+    'data-wwm_cover="' + (wwm_song.cover || '') + '" ' +
+    'title="播放">▶</button>';
+}
+
+// 事件委托：所有 .wwm-play-btn 点击即播放，不触发外层链接跳转
+document.addEventListener('click', function (wwm_e) {
+  var wwm_btn = wwm_e.target.closest('.wwm-play-btn');
+  if (!wwm_btn) return;
+  wwm_e.preventDefault();
+  wwm_e.stopPropagation();
+  wwm_playSong({
+    id: Number(wwm_btn.dataset.wwm_id),
+    title: wwm_btn.dataset.wwm_title,
+    artist: wwm_btn.dataset.wwm_artist,
+    cover: wwm_btn.dataset.wwm_cover
+  });
+});

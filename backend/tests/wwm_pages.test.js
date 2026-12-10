@@ -142,3 +142,37 @@ test('电台/播放页接口：登录后收藏与取消收藏闭环', async () =
   const wwm_final = await wwm_api('/favorites', { headers: wwm_headers });
   assert.ok(!wwm_final.wwm_body.data.list.some(wwm_s => wwm_s.id === wwm_songId), '取消收藏未生效');
 });
+
+test('曲库资源：每首歌都有主题封面与本地音频', async () => {
+  const wwm_all = [];
+  for (const wwm_page of [1, 2]) {
+    const wwm_res = await wwm_api('/songs?page=' + wwm_page + '&size=50');
+    wwm_all.push(...wwm_res.wwm_body.data.list);
+  }
+  assert.ok(wwm_all.length > 0, '曲库为空');
+  wwm_all.forEach(wwm_s => {
+    assert.ok(fs.existsSync(path.join(wwm_FRONT, wwm_s.cover)), '缺少封面：' + wwm_s.title);
+    assert.ok(fs.existsSync(path.join(wwm_FRONT, 'audio', 'wwm_song_' + wwm_s.id + '.wav')), '缺少音频：' + wwm_s.title);
+  });
+});
+
+test('搜索覆盖：每位歌手的每首歌都能搜到', async () => {
+  const wwm_all = [];
+  for (const wwm_page of [1, 2]) {
+    const wwm_res = await wwm_api('/songs?page=' + wwm_page + '&size=50');
+    wwm_all.push(...wwm_res.wwm_body.data.list);
+  }
+  const wwm_artists = [...new Set(wwm_all.map(wwm_s => wwm_s.artist))];
+  assert.ok(wwm_artists.length >= 15, '歌手数量不足');
+  for (const wwm_artist of wwm_artists) {
+    const wwm_expect = wwm_all.filter(wwm_s => wwm_s.artist === wwm_artist).length;
+    const wwm_res = await wwm_api('/songs/search?keyword=' + encodeURIComponent(wwm_artist) + '&size=50');
+    assert.ok(wwm_res.wwm_body.data.total >= wwm_expect, wwm_artist + ' 搜索结果少于其歌曲数');
+  }
+});
+
+test('播放按钮：歌曲列表页面均已接入 wwm_playBtn', () => {
+  ['index.html', 'list.html', 'search.html', 'library.html', 'rank.html', 'radio.html', 'detail.html'].forEach(wwm_file => {
+    assert.ok(wwm_read(wwm_file).includes('wwm_playBtn'), wwm_file + ' 未接入播放按钮');
+  });
+});

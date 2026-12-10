@@ -242,3 +242,32 @@ input { font-family: inherit; }
 .wwm-quick__icon { font-size: 22px; }
 .wwm-quick__label { font-size: 12px; margin-top: 6px; color: var(--wwm-text-2); }
 .wwm-empty { text-align: center; color: var(--wwm-text-3); font-size: 13px; padding: 30px 0; }
+
+/* ===== 播放按钮与全局迷你播放条 ===== */
+.wwm-play-btn { width: 30px; height: 30px; border-radius: 50%; background: #fff; color: var(--wwm-primary);
+  border: 1px solid var(--wwm-primary); font-size: 11px; display: flex; align-items: center;
+  justify-content: center; flex-shrink: 0; transition: transform .15s, background .2s, color .2s; }
+.wwm-play-btn:hover { background: var(--wwm-primary); color: #fff; }
+.wwm-play-btn:active { transform: scale(.88); }
+
+.wwm-mini { position: fixed; left: 50%; transform: translateX(-50%) translateY(24px); bottom: 54px;
+  width: 100%; max-width: 480px; background: #fff; border-top: 1px solid var(--wwm-line);
+  display: flex; align-items: center; gap: 10px; padding: 9px 12px;
+  box-shadow: 0 -6px 18px rgba(0,0,0,.08); opacity: 0; pointer-events: none;
+  transition: all .25s ease; z-index: 120; }
+.wwm-mini.show { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+.wwm-mini__cover { width: 38px; height: 38px; border-radius: 6px; object-fit: cover; background: var(--wwm-bg); }
+.wwm-mini__info { flex: 1; min-width: 0; }
+.wwm-mini__title { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wwm-mini__artist { font-size: 11px; color: var(--wwm-text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wwm-mini__btn { width: 32px; height: 32px; border-radius: 50%; background: var(--wwm-primary);
+  color: #fff; font-size: 13px; flex-shrink: 0; }
+.wwm-mini__close { width: 24px; height: 24px; border-radius: 50%; background: var(--wwm-bg);
+  color: #999; font-size: 13px; flex-shrink: 0; }
+.wwm-mini__bar { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--wwm-line); }
+.wwm-mini__progress { height: 100%; width: 0; background: var(--wwm-primary); transition: width .2s linear; }
+body.wwm-has-mini .wwm-app { padding-bottom: 124px; }
+
+/* 详情页操作区 */
+.wwm-detail-actions { display: flex; align-items: center; gap: 12px; padding: 0 var(--wwm-gutter) 12px; }
+.wwm-detail-actions .wwm-play-btn { width: 42px; height: 42px; font-size: 15px; }
