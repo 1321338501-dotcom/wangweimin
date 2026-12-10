@@ -379,3 +379,14 @@ sk-****（七牛云 API Key，已脱敏）
 > library.html（乐库分类与歌手）、radio.html（私人电台随机推荐）、mall.html（金币商城）；
 > 同步补充 chips/播放器/榜单/商城等样式，首页新增“更多功能”入口；
 > search.html 支持 keyword 参数；展示页新增 3 张截图并更新页面数量。
+
+
+## 2026-12-10 14:20 | DeepSeek-V4.1-Flash
+
+```
+请为新增页面补充单元测试
+```
+
+> 说明：新增 backend/tests/wwm_pages.test.js，使用 Node 内置 node:test 编写 9 个用例：
+> 页面头注释/公共脚本/CDN 规范检查、5 页可访问性、歌曲列表与详情、榜单排序、分类筛选、
+> 搜索、收藏未登录 401 与登录后收藏闭环；package.json 增加 npm test 脚本，readme 补充测试说明。
