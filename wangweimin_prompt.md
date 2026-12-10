@@ -356,3 +356,14 @@ sk-****（七牛云 API Key，已脱敏）
 
 > 说明：经确认选择强制覆盖 GitHub main，使用 --force-with-lease 将 main 由 e36c363 更新为 ff9a0ad，
 > 旧提交仍保留在 GitHub 历史中可恢复；fullstack 分支同步保留。
+
+
+## 2026-12-10 13:56 | DeepSeek-V4.1-Flash
+
+```
+帮我检查并调整 GitHub Pages 设置
+```
+
+> 说明：检查发现 Pages 原以 Jekyll 渲染 readme.md，旧 /class 页面已 404；
+> 经确认新增根目录 index.html 作为静态项目展示页（项目简介/功能/截图/技术/接口/运行说明），
+> 并新增 assets/pages 下 6 张截图资源，推送到 Gitee 与 GitHub，由 Pages 自动发布。
