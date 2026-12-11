@@ -143,7 +143,7 @@ function wwm_initPlayerBar() {
   wwm_bar.className = 'wwm-mini';
   wwm_bar.id = 'wwm_mini';
   wwm_bar.innerHTML =
-    '<img class="wwm-mini__cover" id="wwm_mini_cover" src="images/song-01.png" alt="封面">' +
+    '<img class="wwm-mini__cover" id="wwm_mini_cover" src="images/songcovers/wwm_album_966846.jpg" alt="封面">' +
     '<div class="wwm-mini__info">' +
       '<div class="wwm-mini__title" id="wwm_mini_title">未在播放</div>' +
       '<div class="wwm-mini__artist" id="wwm_mini_artist">点击歌曲播放按钮开始</div>' +
@@ -191,7 +191,7 @@ function wwm_playSong(wwm_song) {
   wwm_playingId = wwm_song.id;
   wwm_audio.src = 'audio/wwm_song_' + wwm_song.id + '.wav';
   wwm_audio.play().catch(function (wwm_err) { console.error('[播放失败]', wwm_err); });
-  document.getElementById('wwm_mini_cover').src = wwm_song.cover || 'images/song-01.png';
+  document.getElementById('wwm_mini_cover').src = wwm_song.cover || 'images/songcovers/wwm_album_966846.jpg';
   document.getElementById('wwm_mini_title').textContent = wwm_song.title || '未知歌曲';
   document.getElementById('wwm_mini_artist').textContent = wwm_song.artist || '';
   wwm_bar.classList.add('show');

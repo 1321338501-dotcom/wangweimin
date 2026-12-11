@@ -461,3 +461,101 @@ UPDATE wwm_playlists SET cover = 'images/playlists/wwm_pl_7.jpg' WHERE id = 7;
 UPDATE wwm_playlists SET cover = 'images/playlists/wwm_pl_8.jpg' WHERE id = 8;
 UPDATE wwm_playlists SET cover = 'images/playlists/wwm_pl_9.jpg' WHERE id = 9;
 ```
+
+
+## 2026-12-11 08:32 · 全部单曲封面替换为真实专辑封面
+
+> 封面文件位于 `frontend/images/songcovers/wwm_album_<专辑id>.jpg`；
+> 按歌手与专辑逐首核对，同一专辑的多首歌曲共用同一张专辑封面。
+> 本节 UPDATE 覆盖上一节设置的 SVG 封面，执行后 79 首歌曲封面全部为真实 JPG。
+
+```sql
+-- 周杰伦
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_966846.jpg' WHERE title IN ('晴天');
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_960399.jpg' WHERE title IN ('稻香');
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_958909.jpg' WHERE title IN ('夜曲','一路向北');
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_979856.jpg' WHERE title IN ('青花瓷');
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_971783.jpg' WHERE title IN ('七里香','搁浅');
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_958706.jpg' WHERE title IN ('简单爱');
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_34720827.jpg' WHERE title IN ('告白气球');
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_965291.jpg' WHERE title IN ('菊花台');
+
+-- 陈奕迅
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_504194.jpg' WHERE title IN ('十年','K歌之王');
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_962514.jpg' WHERE title IN ('好久不见','爱情转移');
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_50271157.jpg' WHERE title IN ('富士山下');
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_6491.jpg' WHERE title IN ('浮夸');
+
+-- 五月天
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_27779.jpg' WHERE title IN ('倔强');
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_929526.jpg' WHERE title IN ('温柔');
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_976965.jpg' WHERE title IN ('突然好想你','恋爱ing');
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_197193853.jpg' WHERE title IN ('干杯');
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_38247.jpg' WHERE title IN ('知足');
+
+-- 邓紫棋
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_555825.jpg' WHERE title IN ('喜欢你','倒数','多远都要在一起','来自天堂的魔鬼');
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_968370.jpg' WHERE title IN ('泡沫');
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_59674777.jpg' WHERE title IN ('句号');
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_1952211.jpg' WHERE title IN ('光年之外');
+
+-- 薛之谦
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_14456909.jpg' WHERE title IN ('演员','丑八怪','你还要我怎样');
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_1747549.jpg' WHERE title IN ('刚刚好');
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_981687.jpg' WHERE title IN ('认真的雪');
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_40890018.jpg' WHERE title IN ('天外来物');
+
+-- 林俊杰
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_969588.jpg' WHERE title IN ('江南');
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_972188.jpg' WHERE title IN ('修炼爱情');
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_977396.jpg' WHERE title IN ('曹操');
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_973251.jpg' WHERE title IN ('她说');
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_1645030.jpg' WHERE title IN ('不为谁而作的歌');
+
+-- 李荣浩
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_968143.jpg' WHERE title IN ('模特','李白','喜剧之王');
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_11537556.jpg' WHERE title IN ('年少有为');
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_34731198.jpg' WHERE title IN ('麻雀');
+
+-- 毛不易
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_8690919.jpg' WHERE title IN ('消愁','像我这样的人','平凡的一天','一荤一素');
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_8176548.jpg' WHERE title IN ('无问');
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_34631159.jpg' WHERE title IN ('借');
+
+-- 赵雷
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_1946722.jpg' WHERE title IN ('成都');
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_965599.jpg' WHERE title IN ('南方姑娘','画','三十岁的女人');
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_963934.jpg' WHERE title IN ('理想');
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_60018447.jpg' WHERE title IN ('我记得');
+
+-- 宋冬野
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_979124.jpg' WHERE title IN ('董小姐','安和桥','斑马斑马','莉莉安','关忆北');
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_1825040.jpg' WHERE title IN ('郭源潮');
+
+-- 许嵩
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_960460.jpg' WHERE title IN ('素颜');
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_16953.jpg' WHERE title IN ('有何不可','断桥残雪');
+
+-- Beyond / 其他歌手
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_973001.jpg' WHERE title IN ('海阔天空');
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_966780.jpg' WHERE title IN ('光辉岁月');
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_971451.jpg' WHERE title IN ('真的爱你');
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_2944963.jpg' WHERE title IN ('平凡之路');
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_53218722.jpg' WHERE title IN ('起风了');
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_982088.jpg' WHERE title IN ('后来');
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_8102618.jpg' WHERE title IN ('追光者');
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_1637713.jpg' WHERE title IN ('大鱼');
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_5974946.jpg' WHERE title IN ('化身孤岛的鲸');
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_962506.jpg' WHERE title IN ('遇见');
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_28562.jpg' WHERE title IN ('天黑黑');
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_29725.jpg' WHERE title IN ('红豆');
+UPDATE wwm_songs SET cover = 'images/songcovers/wwm_album_4139345.jpg' WHERE title IN ('匆匆那年');
+
+-- 校验
+SELECT COUNT(*) AS wwm_total,
+       SUM(cover LIKE 'images/songcovers/%') AS wwm_jpg,
+       SUM(cover LIKE 'images/covers/%') AS wwm_svg
+FROM wwm_songs;
+```
+
+> 执行后数据量：歌曲 79，封面全部为 `frontend/images/songcovers/` 下的真实专辑 JPG（79/79）。
