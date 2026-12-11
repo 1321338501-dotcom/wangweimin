@@ -11,16 +11,36 @@
   <title>波点音乐 - 发现</title>
   <link rel="stylesheet" href="css/wwm_style.css">
 </head>
-<body>
+<body class="wwm-home">
   <canvas class="wwm-canvas"></canvas>
   <div class="wwm-app">
     <div class="wwm-navbar"><div class="wwm-navbar__title">波点音乐</div></div>
 
+    <!-- 欢迎区 -->
+    <div class="wwm-home-hero">
+      <div class="wwm-home-hero__hi" id="wwm_home_hi">你好，音乐爱好者</div>
+      <div class="wwm-home-hero__title">发现你的下一首心动单曲</div>
+      <a class="wwm-home-search" href="search.html">🔍 搜索歌曲、歌手或专辑</a>
+      <div class="wwm-home-hero__tags">
+        <span class="wwm-home-hero__tag" id="wwm_home_songs">🎧 曲库加载中</span>
+        <span class="wwm-home-hero__tag" id="wwm_home_playlists">📋 歌单加载中</span>
+      </div>
+    </div>
+
     <!-- 轮播图 -->
     <div class="wwm-banner">
-      <div class="wwm-banner__slide active">华语流行热歌榜</div>
-      <div class="wwm-banner__slide">每日推荐 · 为你而选</div>
-      <div class="wwm-banner__slide">经典摇滚典藏</div>
+      <div class="wwm-banner__slide active">
+        <div class="wwm-banner__main">华语流行热歌榜</div>
+        <span class="wwm-banner__sub">每日更新 · 好歌不停</span>
+      </div>
+      <div class="wwm-banner__slide">
+        <div class="wwm-banner__main">每日推荐 · 为你而选</div>
+        <span class="wwm-banner__sub">根据你的口味发现新歌</span>
+      </div>
+      <div class="wwm-banner__slide">
+        <div class="wwm-banner__main">经典摇滚典藏</div>
+        <span class="wwm-banner__sub">Beyond 与五月天的热血年代</span>
+      </div>
       <div class="wwm-banner__dots">
         <span class="wwm-banner__dot active"></span>
         <span class="wwm-banner__dot"></span>
@@ -64,9 +84,20 @@
     wwm_initTop();
     wwm_initCanvas();
 
+    // 顶部问候：按时间与登录用户生成问候语
+    (function wwm_initGreeting() {
+      const wwm_u = wwm_getUser();
+      const wwm_h = new Date().getHours();
+      const wwm_word = wwm_h < 6 ? '凌晨好' : wwm_h < 12 ? '早上好' : wwm_h < 18 ? '下午好' : '晚上好';
+      const wwm_name = (wwm_u && (wwm_u.nickname || wwm_u.username)) || '音乐爱好者';
+      document.getElementById('wwm_home_hi').textContent = wwm_word + '，' + wwm_name;
+    })();
+
     // 加载推荐歌单（8 个）
     wwm_request('/playlists').then(wwm_d => {
       if (wwm_d.code !== 0) return;
+      console.log('[首页] 歌单数据', wwm_d.data);
+      document.getElementById('wwm_home_playlists').textContent = '📋 ' + wwm_d.data.total + ' 个歌单';
       const wwm_list = wwm_d.data.list.slice(0, 8);
       document.getElementById('wwm_playlists').innerHTML = wwm_list.map(wwm_p => `
         <a href="detail.html?id=${wwm_p.id}&type=playlist" class="wwm-card">
@@ -90,6 +121,8 @@
     // 加载热门歌曲（含播放量与时长）
     wwm_request('/songs?size=10').then(wwm_d => {
       if (wwm_d.code !== 0) return;
+      console.log('[首页] 热门歌曲数据', wwm_d.data);
+      document.getElementById('wwm_home_songs').textContent = '🎧 ' + wwm_d.data.total + ' 首歌曲';
       document.getElementById('wwm_songs').innerHTML = wwm_d.data.list.map((wwm_s, wwm_i) => `
         <a href="detail.html?id=${wwm_s.id}" class="wwm-song-item">
           <span class="wwm-song-item__no">${wwm_i + 1}</span>
