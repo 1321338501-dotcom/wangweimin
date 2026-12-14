@@ -481,6 +481,17 @@ sk-****（七牛云 API Key，已脱敏）
 > 生成项目报告 DOCX/PDF、2 分 39 秒演示视频与源码 zip；并补充用户、收藏测试数据至每表不少于 8 条。
 
 
+## 2026-12-14 14:00 | DeepSeek-V4.1-Flash
+
+```
+我要长期稳定的网址
+```
+
+> 说明：确定采用“免费云 MySQL + 平台部署”方案；后端 db.js 增加 DB_PORT、DB_SSL 配置以适配 TiDB Cloud/Aiven，
+> .env.example 同步补充端口与 TLS 示例；等待用户提供云数据库连接信息后打包并发布 FunctionWeb，生成长期 HTTPS 网址。
+
+
+
 
 
 
