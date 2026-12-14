@@ -559,3 +559,30 @@ FROM wwm_songs;
 ```
 
 > 执行后数据量：歌曲 79，封面全部为 `frontend/images/songcovers/` 下的真实专辑 JPG（79/79）。
+
+
+## 2026-12-14 · 课程提交：补充用户与收藏测试数据（满足每表 ≥ 8 条）
+
+```sql
+-- 1. 新增 2 个普通用户（密码仍为 md5 摘要存储，role=user，不修改已有 6 条）
+INSERT INTO wwm_users (username,password,nickname,avatar,role,create_time) VALUES
+('jazzcat','dca65f2c6cff7e12ec83ada3162ebff8','爵士小调','images/song-03.png','user','2026-02-13 00:00:00'),
+('citypop','96aa80f105dc423db8572f26e0caf995','城市流行客','images/song-06.png','user','2026-02-14 00:00:00');
+
+-- 2. 新增 6 条收藏（(user_id,song_id) 有唯一索引 uk_user_song，重复组合会自动跳过）
+INSERT INTO wwm_favorites (user_id,song_id,create_time) VALUES
+(3,1,'2026-02-13 09:20:00'),
+(3,72,'2026-02-13 09:26:00'),
+(4,7,'2026-02-13 23:40:00'),
+(5,3,'2026-02-14 20:15:00'),
+(6,13,'2026-02-14 21:05:00'),
+(8,78,'2026-02-15 10:30:00');
+
+-- 3. 校验
+SELECT COUNT(*) AS wwm_total FROM wwm_users;      -- 8
+SELECT COUNT(*) AS wwm_total FROM wwm_favorites;  -- 8
+```
+
+> 说明：执行后数据量 songs 79 / playlists 9 / users 8 / favorites 8 / comments 12。
+> 课程提交用的完整导出脚本（建库 + 建表 + 全量数据）见 `提交物/24001010617-王伟民.sql`。
+

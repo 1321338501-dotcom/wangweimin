@@ -12,3 +12,9 @@ skills-lock.json
 # 报告提交物（不纳入源码仓库）
 报告截图/
 *.docx
+提交物/
+.screenshots/
+.video_tmp/
+.edge-profile/
+backend/tmp_*.js
+tmp_dbtest.js
