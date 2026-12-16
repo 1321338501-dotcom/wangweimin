@@ -1,37 +1,214 @@
 <!--
-  姓名：王伟民 | 学号：24001010617 | 时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash
-  功能：旧版 Pages 地址 /class/index.html 的重定向页，跳转到项目展示首页。
+  姓名：王伟民 | 学号：24001010617 | 时间：2026-12-16 | 大模型：Kimi-K3.1-Pro
+  功能：王伟民高级网页设计课程作品集首页，展示课程介绍、学习路线与三级项目入口。
 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>页面已迁移 · 波点音乐</title>
-<link rel="canonical" href="../">
-<meta http-equiv="refresh" content="0; url=../">
+<meta name="description" content="王伟民高级网页设计课程作品集，记录 HTML、CSS、JavaScript 与全栈项目实践。">
+<title>王伟民高级网页设计</title>
 <style>
-  body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;
-       font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
-       background:linear-gradient(135deg,#ff2d78,#7b2ff7);color:#fff;text-align:center;}
-  .wwm_box{max-width:420px;padding:34px 28px;border-radius:18px;background:rgba(255,255,255,.14);
-           border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(8px);}
-  h1{font-size:22px;margin:0 0 10px;}
-  p{font-size:14px;color:rgba(255,255,255,.9);margin:0 0 18px;}
-  a{display:inline-block;padding:10px 22px;border-radius:999px;background:#fff;color:#d81b60;
-    font-size:14px;font-weight:600;text-decoration:none;}
+  :root {
+    --wwm_paper: #f5f1e8;
+    --wwm_navy: #10233f;
+    --wwm_navy_light: #1a3455;
+    --wwm_coral: #f56f56;
+    --wwm_lime: #d9f99d;
+    --wwm_blue: #1769e0;
+    --wwm_ink: #17243a;
+    --wwm_muted: #6b6d70;
+    --wwm_line: #25344a;
+    --wwm_white: #fffdf8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--wwm_paper);
+    color: var(--wwm_ink);
+    font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+    line-height: 1.7;
+  }
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible { outline: 3px solid var(--wwm_blue); outline-offset: 5px; }
+  .wwm_shell { width: min(1120px, calc(100% - 64px)); margin: 0 auto; }
+  .wwm_topbar { padding: 24px 0 18px; border-bottom: 2px solid var(--wwm_line); }
+  .wwm_topbar__inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .wwm_brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 700; letter-spacing: .08em; }
+  .wwm_brand__mark {
+    display: grid; place-items: center; width: 38px; height: 38px;
+    border: 2px solid var(--wwm_ink); background: var(--wwm_lime);
+    font-size: 12px; letter-spacing: 0; box-shadow: 3px 3px 0 var(--wwm_ink);
+  }
+  .wwm_brand__text { font-size: 15px; }
+  .wwm_catalog_button {
+    display: inline-flex; align-items: center; gap: 12px; padding: 9px 18px;
+    background: var(--wwm_blue); color: #fff; font-size: 13px; font-weight: 700;
+    transition: transform .2s ease, background .2s ease;
+  }
+  .wwm_catalog_button:hover { background: #0e55b9; transform: translateY(-2px); }
+  .wwm_hero {
+    position: relative; isolation: isolate; overflow: hidden;
+    margin-top: 30px; padding: 82px 68px 76px; min-height: 450px;
+    background: var(--wwm_navy); color: var(--wwm_white);
+    box-shadow: 10px 10px 0 var(--wwm_coral);
+  }
+  .wwm_hero__content { position: relative; z-index: 2; max-width: 740px; }
+  .wwm_eyebrow {
+    margin-bottom: 24px; color: var(--wwm_lime); font-size: 12px;
+    font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+  }
+  .wwm_hero h1 {
+    max-width: 720px; font-family: "Songti SC", SimSun, serif;
+    font-size: clamp(46px, 6.5vw, 78px); font-weight: 500;
+    line-height: 1.12; letter-spacing: .08em;
+  }
+  .wwm_hero__lead { max-width: 620px; margin-top: 32px; color: #d8deea; font-size: 15px; }
+  .wwm_hero__tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; list-style: none; }
+  .wwm_hero__tags li { padding: 4px 12px; border: 1px solid #516078; color: #eef2f8; font-size: 12px; }
+  .wwm_orbit { position: absolute; z-index: 1; border: 1px solid #60718d; border-radius: 50%; pointer-events: none; }
+  .wwm_orbit--small { top: 30px; right: 78px; width: 82px; height: 82px; border-color: var(--wwm_lime); }
+  .wwm_orbit--large { right: 104px; bottom: -108px; width: 230px; height: 230px; }
+  .wwm_section { padding: 72px 0 0; }
+  .wwm_section__heading {
+    display: flex; align-items: end; justify-content: space-between; gap: 30px;
+    padding-bottom: 20px; border-bottom: 2px solid var(--wwm_line);
+  }
+  .wwm_section__heading h2 {
+    font-family: "Songti SC", SimSun, serif; font-size: clamp(30px, 4vw, 42px);
+    font-weight: 500; letter-spacing: .08em;
+  }
+  .wwm_section__heading p { max-width: 360px; color: var(--wwm_muted); font-size: 13px; text-align: right; }
+  .wwm_cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 26px; }
+  .wwm_card {
+    position: relative; display: flex; flex-direction: column; min-height: 290px;
+    padding: 30px; border: 2px solid var(--wwm_line); background: var(--wwm_white);
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .wwm_card:hover { transform: translate(-3px, -3px); box-shadow: 7px 7px 0 var(--wwm_line); }
+  .wwm_card--coral { background: var(--wwm_coral); }
+  .wwm_card--navy { background: var(--wwm_navy); color: var(--wwm_white); }
+  .wwm_card__meta { display: flex; justify-content: space-between; gap: 16px; font-size: 11px; font-weight: 700; letter-spacing: .14em; }
+  .wwm_card h3 { margin-top: 42px; font-family: "Songti SC", SimSun, serif; font-size: 30px; font-weight: 600; }
+  .wwm_card p { margin-top: 12px; font-size: 14px; opacity: .82; }
+  .wwm_card__links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: auto; padding-top: 28px; }
+  .wwm_card__links a { border-bottom: 1px solid currentColor; font-size: 13px; font-weight: 700; }
+  .wwm_card__links a:hover { color: var(--wwm_blue); }
+  .wwm_card--coral .wwm_card__links a:hover { color: #fff; }
+  .wwm_card--navy .wwm_card__links a:hover { color: var(--wwm_lime); }
+  .wwm_topics { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 64px; border-top: 2px solid var(--wwm_line); border-bottom: 2px solid var(--wwm_line); }
+  .wwm_topic { padding: 28px 22px; border-right: 1px solid #9b9b96; }
+  .wwm_topic:last-child { border-right: 0; }
+  .wwm_topic span { color: var(--wwm_blue); font-size: 12px; font-weight: 700; }
+  .wwm_topic h3 { margin-top: 8px; font-size: 18px; }
+  .wwm_topic p { margin-top: 6px; color: var(--wwm_muted); font-size: 12px; }
+  .wwm_footer { display: flex; justify-content: space-between; gap: 24px; padding: 40px 0 48px; color: var(--wwm_muted); font-size: 13px; }
+  .wwm_footer strong { color: var(--wwm_ink); }
+  .wwm_footer a { border-bottom: 1px solid currentColor; }
+  @media (max-width: 760px) {
+    .wwm_shell { width: min(100% - 32px, 1120px); }
+    .wwm_topbar { padding-top: 16px; }
+    .wwm_brand__text { font-size: 13px; letter-spacing: 0; }
+    .wwm_catalog_button { padding: 8px 12px; font-size: 12px; }
+    .wwm_hero { margin-top: 20px; padding: 52px 26px 58px; min-height: 440px; box-shadow: 7px 7px 0 var(--wwm_coral); }
+    .wwm_hero h1 { font-size: clamp(40px, 12vw, 58px); letter-spacing: .04em; }
+    .wwm_hero__lead { font-size: 14px; }
+    .wwm_orbit--small { right: 24px; width: 58px; height: 58px; }
+    .wwm_orbit--large { right: -60px; }
+    .wwm_section { padding-top: 56px; }
+    .wwm_section__heading { display: block; }
+    .wwm_section__heading p { margin-top: 10px; text-align: left; }
+    .wwm_cards { grid-template-columns: 1fr; }
+    .wwm_card { min-height: 270px; padding: 26px; }
+    .wwm_topics { grid-template-columns: repeat(2, 1fr); }
+    .wwm_topic:nth-child(2) { border-right: 0; }
+    .wwm_topic:nth-child(-n+2) { border-bottom: 1px solid #9b9b96; }
+    .wwm_footer { flex-direction: column; gap: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .wwm_card, .wwm_catalog_button { transition: none; }
+  }
 </style>
 </head>
-<body>
-  <div class="wwm_box">
-    <h1>页面已迁移</h1>
-    <p>旧版目录已升级为波点音乐项目展示页，正在自动跳转…</p>
-    <a href="../">立即前往</a>
-  </div>
-  <script>
-    /* 作者：王伟民 | 建立时间：2026-12-10 | 使用模型：DeepSeek-V4.1-Flash
-       功能：legacyRedirect —— 旧地址自动跳转到项目展示首页 */
-    setTimeout(function () { location.replace('../'); }, 300);
-  </script>
+<body id="wwm_top">
+  <header class="wwm_topbar">
+    <div class="wwm_shell wwm_topbar__inner">
+      <a class="wwm_brand" href="#wwm_top" aria-label="返回王伟民高级网页设计首页顶部">
+        <span class="wwm_brand__mark">WWM</span>
+        <span class="wwm_brand__text">王伟民的学习档案</span>
+      </a>
+      <a class="wwm_catalog_button" href="#wwm_catalog">浏览课堂目录 <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+
+  <main class="wwm_shell">
+    <section class="wwm_hero" aria-labelledby="wwm_page_title">
+      <span class="wwm_orbit wwm_orbit--small" aria-hidden="true"></span>
+      <span class="wwm_orbit wwm_orbit--large" aria-hidden="true"></span>
+      <div class="wwm_hero__content">
+        <p class="wwm_eyebrow">Advanced Web Design · Classroom Practice</p>
+        <h1 id="wwm_page_title">王伟民高级网页<br>设计</h1>
+        <p class="wwm_hero__lead">从网页结构到视觉表达，循序掌握 HTML、CSS、图文布局与交互设计，把基础知识转化为清晰、美观且易用的网页作品。</p>
+        <ul class="wwm_hero__tags" aria-label="课程技术方向">
+          <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Node.js</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="wwm_section" id="wwm_catalog" aria-labelledby="wwm_catalog_title">
+      <div class="wwm_section__heading">
+        <h2 id="wwm_catalog_title">课堂目录</h2>
+        <p>从网页基础开始，逐步建立自己的网页作品集。</p>
+      </div>
+      <div class="wwm_cards">
+        <article class="wwm_card wwm_card--coral">
+          <div class="wwm_card__meta"><span>01 / COURSE PROJECT</span><span>三级项目</span></div>
+          <h3>波点音乐</h3>
+          <p>以音乐发现与播放为核心，完成首页、榜单、播放器、AI 对话和后台管理等完整项目实践。</p>
+          <div class="wwm_card__links">
+            <a href="https://1321338501-dotcom.github.io/wangweimin/" target="_blank" rel="noopener">打开项目展示 ↗</a>
+          </div>
+        </article>
+
+        <article class="wwm_card">
+          <div class="wwm_card__meta"><span>02 / SOURCE CODE</span><span>项目存档</span></div>
+          <h3>源码与项目文档</h3>
+          <p>查看项目源码、接口说明、数据库文档与开发提示词记录，了解从设计到实现的完整过程。</p>
+          <div class="wwm_card__links">
+            <a href="https://gitee.com/wwm132515/Node.js" target="_blank" rel="noopener">Gitee 源码 ↗</a>
+            <a href="https://github.com/1321338501-dotcom/wangweimin" target="_blank" rel="noopener">GitHub 源码 ↗</a>
+          </div>
+        </article>
+
+        <article class="wwm_card wwm_card--navy">
+          <div class="wwm_card__meta"><span>03 / FULL STACK</span><span>综合实践</span></div>
+          <h3>全栈技术实践</h3>
+          <p>使用原生 HTML、CSS、JavaScript 构建前端，通过 Node.js、Express 与 MySQL 完成数据接口和业务管理。</p>
+          <div class="wwm_card__links"><a href="https://github.com/1321338501-dotcom/wangweimin" target="_blank" rel="noopener">查看技术实现 ↗</a></div>
+        </article>
+
+        <article class="wwm_card">
+          <div class="wwm_card__meta"><span>04 / DESIGN NOTES</span><span>学习总结</span></div>
+          <h3>网页设计学习档案</h3>
+          <p>围绕结构、样式、交互和用户体验持续练习，在真实项目中记录问题、解决方案与设计思考。</p>
+          <div class="wwm_card__links"><a href="#wwm_learning_path">查看学习路线 ↓</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="wwm_topics" id="wwm_learning_path" aria-label="高级网页设计学习路线">
+      <article class="wwm_topic"><span>STEP 01</span><h3>HTML 结构</h3><p>语义化标签与页面内容组织</p></article>
+      <article class="wwm_topic"><span>STEP 02</span><h3>CSS 布局</h3><p>响应式布局与视觉层次设计</p></article>
+      <article class="wwm_topic"><span>STEP 03</span><h3>JS 交互</h3><p>原生交互与数据动态渲染</p></article>
+      <article class="wwm_topic"><span>STEP 04</span><h3>全栈项目</h3><p>接口、数据库与完整业务实践</p></article>
+    </section>
+  </main>
+
+  <footer class="wwm_shell wwm_footer">
+    <p><strong>王伟民</strong> · 学号 24001010617 · 高级网页设计</p>
+    <a href="#wwm_top">返回顶部 ↑</a>
+  </footer>
 </body>
 </html>
