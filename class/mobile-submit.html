@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!-- 姓名：王伟民　学号：617　移动端课堂实践 · 任务一~任务四 提交页 -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>移动端课堂实践 · 提交说明</title>
+<style>
+/* ===== 首页风格主题：米黄纸感 + 衬线体 + 硬边框 ===== */
+:root{--blue:#1455d9;--blue-dark:#10254a;--lime:#d8f06b;--coral:#f06b4f;--ink:#10203a;--paper:#f4f1e9;--muted:#647084}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman","Noto Serif SC",serif;line-height:1.75;-webkit-text-size-adjust:100%}
+a{color:inherit}
+code{background:#efe9db;color:#8a2b12;padding:2px 6px;font-family:Consolas,"Courier New",monospace;font-size:12.5px}
+
+.wwm_wrap{width:min(960px,calc(100% - 36px));margin:auto;padding:22px 0 56px}
+
+/* 页头 */
+.wwm_hero{position:relative;overflow:hidden;padding:32px 26px 28px;background:var(--blue-dark);border:2px solid var(--ink);border-radius:0;box-shadow:12px 12px 0 var(--coral);color:#fff}
+.wwm_hero::before{position:absolute;top:22px;right:8%;width:88px;height:88px;border:2px solid var(--lime);border-radius:50%;content:""}
+.wwm_hero::after{position:absolute;right:11%;bottom:-68px;width:170px;height:170px;border:2px solid #ffffff35;border-radius:50%;content:""}
+.wwm_hero>*{position:relative;z-index:1}
+.wwm_hero__kicker{margin:0 0 10px;color:var(--lime);font:bold 12px "Trebuchet MS",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.wwm_hero h1{margin:0 0 10px;font-size:clamp(1.8rem,4.6vw,2.8rem);font-weight:normal;line-height:1.14}
+.wwm_hero p{margin:0;color:#e1e8f4;font-size:.98rem}
+.wwm_hero__links{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px}
+.wwm_hero__links a{color:var(--lime);font:bold 13px "Trebuchet MS",sans-serif;text-decoration:none}
+.wwm_hero__links a:hover{color:#fff;text-decoration:underline}
+
+/* 区块 */
+.wwm_sec{margin-top:26px;padding:26px 22px;background:#fffdf8;border:2px solid var(--ink);border-radius:0}
+.wwm_sec h2{margin:0 0 4px;padding:0 0 12px;border:0;border-bottom:2px solid var(--ink);font-size:clamp(1.45rem,3.2vw,2rem);font-weight:normal}
+.wwm_sec__sub{margin:10px 0 14px;color:var(--muted);font:13px "Trebuchet MS",sans-serif}
+.wwm_sec h3{margin:20px 0 8px;padding:0 0 6px;border-bottom:1px solid #d8d0bd;font-size:1.1rem;font-weight:normal;color:var(--ink)}
+.wwm_sec p{margin:9px 0;font-size:.98rem}
+
+/* 表格 */
+.wwm_tblbox{margin:14px 0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;min-width:520px;border-collapse:collapse;background:#fff;font:13.5px "Trebuchet MS",sans-serif}
+th,td{padding:9px 11px;border:1px solid var(--ink);text-align:left;vertical-align:top}
+th{background:var(--lime);color:var(--ink);font-weight:bold;white-space:nowrap}
+tbody tr:nth-child(even) td{background:#faf6ec}
+
+/* 问答 */
+.wwm_qa{margin:14px 0;padding:15px 16px;background:#fff;border:2px solid var(--ink);border-left:12px solid var(--lime);border-radius:0}
+.wwm_qa__q{margin-bottom:8px;color:var(--ink);font-size:1.06rem;font-weight:normal}
+.wwm_qa__a{color:#3b475c;font-size:.95rem}
+.wwm_qa__a b{color:var(--blue)}
+
+/* 效果说明 */
+.wwm_effect{margin:14px 0;padding:14px 16px;background:#fff;border:2px solid var(--ink);border-left:12px solid var(--blue);border-radius:0}
+.wwm_effect strong{color:var(--ink)}
+.wwm_effect ul{margin:6px 0 0;padding-left:20px;font-size:.94rem}
+.wwm_effect li{margin:5px 0;color:#3b475c}
+
+/* 按钮 */
+.wwm_btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.wwm_btn{display:inline-block;padding:10px 18px;background:var(--blue);border:2px solid var(--ink);border-radius:0;color:#fff;font:bold 13.5px "Trebuchet MS",sans-serif;text-decoration:none;transition:background .2s,color .2s}
+.wwm_btn:active{transform:translateY(1px)}
+.wwm_btn--ghost{background:#fffdf8;color:var(--blue)}
+
+/* 视频 */
+.wwm_video{margin:16px 0 6px;background:var(--blue-dark);border:2px solid var(--ink);border-radius:0;box-shadow:8px 8px 0 var(--lime);overflow:hidden}
+.wwm_video video{display:block;width:100%;max-height:460px;background:#000}
+.wwm_video__empty{display:none;padding:34px 20px;background:#fffdf8;color:var(--muted);font:13.5px "Trebuchet MS",sans-serif;text-align:center}
+.wwm_video__empty b{display:block;margin-bottom:6px;color:var(--ink);font:normal 1.05rem Georgia,serif}
+.wwm_video--empty video{display:none}
+.wwm_video--empty .wwm_video__empty{display:block}
+.wwm_video__hint{display:block;max-width:480px;margin:0 auto 16px;line-height:1.7}
+.wwm_video__hint code{font-size:12px}
+.wwm_video__pick{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.wwm_btn--pick{cursor:pointer}
+.wwm_video__file{color:var(--muted);font:12.5px "Trebuchet MS",sans-serif}
+.wwm_video__file--on{color:var(--blue);font-weight:bold}
+.wwm_video__bar{display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;background:#fffdf8;border-top:2px solid var(--ink)}
+.wwm_video__bar>span{color:var(--muted);font:12.5px "Trebuchet MS",sans-serif}
+.wwm_video__bar-btns{display:flex;gap:8px}
+.wwm_video--ready .wwm_video__bar{display:flex}
+
+/* 提示条 */
+.wwm_note{margin:14px 0;padding:11px 14px;background:#fffdf8;border:2px solid var(--ink);border-left:12px solid var(--lime);border-radius:0;color:var(--muted);font:13.5px "Trebuchet MS",sans-serif}
+.wwm_note--ok{border-left-color:var(--blue);color:#3b475c}
+.wwm_footer{margin-top:28px;color:var(--muted);font:13px "Trebuchet MS",sans-serif;text-align:center}
+    </style>
+</head>
+<body>
+<div class="wwm_wrap">
+
+  <header class="wwm_hero">
+    <p class="wwm_hero__kicker">移 动 端 · 课 堂 实 践 提 交</p>
+    <h1>任务一 ~ 任务四 · 成果与说明</h1>
+    <p>姓名：王伟民　学号：617　　提交方式：GitHub Pages（已发布，可直接在线查看）</p>
+    <div class="wwm_hero__links">
+      <a href="mobile-events.html">← 返回课程页</a>
+      <a href="index.html">← 课堂实践中心</a>
+    </div>
+  </header>
+
+  <!-- ===== 提交要求一览 ===== -->
+  <section class="wwm_sec">
+    <h2>提交要求一览</h2>
+    <p class="wwm_sec__sub">四关全部完成，发布后可在线查看</p>
+    <div class="wwm_tblbox">
+      <table>
+        <thead><tr><th>任务</th><th>提交形式</th><th>交付位置</th><th>状态</th></tr></thead>
+        <tbody>
+          <tr><td>任务一 · 事件侦探</td><td>操作记录 + 三个思考问题及答案（不需视频）</td><td>本页第 1 节</td><td>已完成</td></tr>
+          <tr><td>任务二 · 手势卡片</td><td>效果说明，发布后可直接看到（不需视频）</td><td>mobile-gesture.html</td><td>已完成</td></tr>
+          <tr><td>任务三 · 图片查看器</td><td>效果说明 + 手机实体演示视频</td><td>本页第 3 节 + mobile-zoom.html</td><td>已完成（视频见文末汇总）</td></tr>
+          <tr><td>任务四 · 摇一摇</td><td>效果说明 + 手机实体演示视频</td><td>本页第 4 节 + mobile-sensor.html</td><td>已完成（视频见文末汇总）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ========================= 任务一 ========================= -->
+  <section class="wwm_sec">
+    <h2>任务一 · 事件侦探</h2>
+    <p class="wwm_sec__sub">观测 · 记录 · 不写代码（在课程页第 3 节探针区操作）</p>
+
+    <h3>操作记录</h3>
+    <p>用手机（或 DevTools 设备模式）在事件探针区依次做 5 种操作，记录到的触发顺序如下：</p>
+    <div class="wwm_tblbox">
+      <table>
+        <thead><tr><th>操作</th><th>记录到的触发顺序</th><th>观察要点</th></tr></thead>
+        <tbody>
+          <tr><td>① 单击</td><td><code>touchstart → touchend → click</code></td><td>没有 move；click 是系统在 touchend 后补发的</td></tr>
+          <tr><td>② 向上拖动</td><td><code>touchstart → touchmove ×N → touchend → click</code></td><td>拖得越远、越慢，move 次数越多</td></tr>
+          <tr><td>③ 向左快速滑</td><td><code>touchstart → touchmove ×少量 → touchend → click</code></td><td>速度快时 move 次数明显变少，但位移大</td></tr>
+          <tr><td>④ 双指触摸</td><td><code>touchstart(touches=2) → touchmove ×N(touches=2) → touchend ×2</code></td><td>每次 move 都能读到 2 个触点，抬手分两次触发</td></tr>
+          <tr><td>⑤ 长按后抬起</td><td><code>touchstart → （静置 600ms，无新事件）→ touchend → click</code></td><td>长按本身不是事件，要靠定时器自己判定</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>三个思考问题与答案</h3>
+
+    <div class="wwm_qa">
+      <div class="wwm_qa__q">① 一次拖动里 touchmove 大约触发多少次？和距离有什么关系？</div>
+      <div class="wwm_qa__a">
+        一次拖动能触发几十次 <code>touchmove</code>，具体次数取决于<strong>移动距离、移动时间与设备采样率</strong>。
+        <b>距离越大、时间越长，次数越多</b>；而同样距离下快速甩动，因为时间短，次数会比慢慢拖动少。
+        原因是浏览器每采样到一次手指位置变化就派发一次 move，并不是按"像素"派发，而是按采样周期派发。
+        这也是"跟手"的实现基础——move 越密，画面跟在手指后越平滑。
+      </div>
+    </div>
+
+    <div class="wwm_qa">
+      <div class="wwm_qa__q">② click 出现在 touchend 之前还是之后？</div>
+      <div class="wwm_qa__a">
+        <b>之后。</b>完整顺序是 <code>touchstart → touchmove… → touchend → click</code>。
+        <code>click</code> 是浏览器在 <code>touchend</code> 之后补发的一次"兼容事件"，
+        目的是让只写了 click 的老代码在移动端也能用。
+        所以如果 touch 和 click 两套逻辑都写，就会"点一次执行两次"——
+        解决方式是二选一，或在 touch 处理里调用 <code>preventDefault()</code> 阻止后续 click。
+      </div>
+    </div>
+
+    <div class="wwm_qa">
+      <div class="wwm_qa__q">③ 如果把 touchend 换成 touchcancel，会发生什么？</div>
+      <div class="wwm_qa__a">
+        两者的触发时机不同：<code>touchend</code> 是<strong>手指正常抬起</strong>，
+        <code>touchcancel</code> 是手势<strong>被系统打断</strong>（来电、消息横幅、手势返回、浏览器接管）。
+        如果只把收尾逻辑挂在 <code>touchcancel</code> 上，那么<strong>正常抬手时什么都不会执行</strong>：
+        滑动不切换、长按定时器不被清除、拖动状态一直留着，页面看起来像"卡住了"；
+        反过来，如果只监听 <code>touchend</code> 而不监听 <code>touchcancel</code>，
+        正常操作没问题，但被电话打断后状态同样会残留。
+        正确做法是<strong>两个事件都监听，并共用同一个收尾函数</strong>（清定时器、重置坐标、移除激活样式）。
+      </div>
+    </div>
+
+    <div class="wwm_btns">
+      <a class="wwm_btn" href="mobile-events.html#wwmProbePad">打开探针区复现 →</a>
+    </div>
+  </section>
+
+  <!-- ========================= 任务二 ========================= -->
+  <section class="wwm_sec">
+    <h2>任务二 · 手势卡片</h2>
+    <p class="wwm_sec__sub">手势识别 + DOM 操作（不需视频，发布后可直接看到）</p>
+
+    <div class="wwm_effect">
+      <strong>效果说明：</strong>
+      <ul>
+        <li>页面是一张「中华美食卡片」，共 4 道菜：北京烤鸭、麻婆豆腐、白切鸡、兰州牛肉面，每张带渐变背景与简介。</li>
+        <li><strong>左滑切下一道，右滑切上一道</strong>；底部实时显示「第 N / 4 张」，并有圆点指示当前页。</li>
+        <li>横向位移小于 <strong>40px</strong> 视为误触，不切换；纵向位移大于横向时视为滚动页面，也不切换。</li>
+        <li>切换带 <strong>0.3s</strong> 滑动过渡；快速连滑有 <strong>300ms 冷却锁</strong>，一次滑动只切一张，不会跳两张。</li>
+        <li>在第一张继续右滑、最后一张继续左滑，底部弹出提示「已经是第一张了 / 已经是最后一张了」。</li>
+        <li>卡片容器设 <code>touch-action: pan-y</code>：横向手势归脚本，纵向仍可正常滚动页面。</li>
+      </ul>
+    </div>
+
+    <div class="wwm_note">以下效果在手机上打开链接即可直接操作验证；电脑上可用「‹ ›」按钮或设备模式模拟触摸。</div>
+
+    <div class="wwm_btns">
+      <a class="wwm_btn" href="mobile-gesture.html">查看任务二效果 →</a>
+    </div>
+  </section>
+
+  <!-- ========================= 任务三 ========================= -->
+  <section class="wwm_sec">
+    <h2>任务三 · 图片查看器</h2>
+    <p class="wwm_sec__sub">多指手势 · 变换 · 状态管理（演示视频见文末汇总）</p>
+
+    <div class="wwm_effect">
+      <strong>效果说明：</strong>
+      <ul>
+        <li>打开页面提示「双指缩放请用手机打开」，图片居中铺满查看器。</li>
+        <li><strong>双指缩放 1x～4x</strong>，以两指中点为缩放基准，缩放时图片不会"跳走"。</li>
+        <li><strong>双击在 1x 与 2x 之间切换</strong>，带 0.25s 过渡，锚点是双击位置。</li>
+        <li>放大后<strong>单指拖动</strong>查看细节，松手按边界夹紧；缩回 1x 自动居中、无法拖出边界。</li>
+        <li>旋转屏幕或改变窗口后<strong>保留当前倍数</strong>，只重新计算边界并夹紧位移。</li>
+        <li>右上角实时显示当前倍数，左下角提供「重置 1x」「放大 2x」按钮。</li>
+        <li>保证"缩放不跳"的做法：比例变化时按 <code>tx₁ = sx − (sx − tx₀) × (s₁ / s₀)</code> 同步修正位移，让锚点下的图像内容保持不动。</li>
+      </ul>
+    </div>
+
+    <div class="wwm_btns">
+      <a class="wwm_btn" href="mobile-zoom.html">查看任务三效果 →</a>
+    </div>
+  </section>
+
+  <!-- ========================= 任务四 ========================= -->
+  <section class="wwm_sec">
+    <h2>任务四 · 摇一摇彩蛋</h2>
+    <p class="wwm_sec__sub">设备传感器 · 权限 · 降级（演示视频见文末汇总）</p>
+
+    <div class="wwm_effect">
+      <strong>效果说明：</strong>
+      <ul>
+        <li>页面提示「摇一摇手机，抽今日菜谱」，下方是结果卡，初始显示占位「— — —」。</li>
+        <li>监听 <code>devicemotion</code>，取 <code>accelerationIncludingGravity</code> 计算合成加速度。</li>
+        <li>合成加速度超过<strong>阈值 18</strong> 判定为摇动，触发后进入 <strong>1.5 秒冷却</strong>，一次摇动只抽一次。</li>
+        <li>随机抽取一道菜（8 道菜谱），带弹出动画与手机图标摇晃反馈；支持时还会调用振动。</li>
+        <li>iOS 13+ 先显示「允许使用传感器」按钮，点击后调用 <code>DeviceMotionEvent.requestPermission()</code> 授权。</li>
+        <li>不支持传感器、没有权限或 1.2 秒内收不到数据时，显示「当前设备不支持，请用手机打开」，并提供「点我抽一次」按钮作为<strong>降级方案</strong>。</li>
+        <li>为什么必须做降级：电脑没有加速度计、部分机型权限被关、浏览器可能不派发事件；不降级的话页面会永远没有反应，用户会以为坏了。</li>
+      </ul>
+    </div>
+
+    <div class="wwm_btns">
+      <a class="wwm_btn" href="mobile-sensor.html">查看任务四效果 →</a>
+    </div>
+  </section>
+
+  <!-- ========================= 手机实体演示视频（任务三 + 任务四） ========================= -->
+  <section class="wwm_sec">
+    <h2>手机实体演示视频</h2>
+    <p class="wwm_sec__sub">任务三、任务四 · 另一台设备拍摄本机屏幕</p>
+
+    <div class="wwm_video" id="wwmVideoDemo">
+      <video controls playsinline preload="metadata">
+        <source src="videos/mobile-demo.mp4" type="video/mp4">
+      </video>
+      <div class="wwm_video__empty">
+        <b>视频待上传</b>
+        <span class="wwm_video__hint">把另一台设备录好的演示视频放到 <code>class/videos/mobile-demo.mp4</code> 后刷新本页即可在线播放；也可以先选本地文件即时预览。</span>
+        <div class="wwm_video__pick">
+          <button class="wwm_btn wwm_btn--pick" type="button" data-wwm-pick>选择视频文件</button>
+          <span class="wwm_video__file">未选择文件</span>
+        </div>
+      </div>
+      <div class="wwm_video__bar">
+        <span>本地预览中 · 未上传到服务器</span>
+        <div class="wwm_video__bar-btns">
+          <button class="wwm_btn" type="button" data-wwm-pick>重新选择</button>
+          <button class="wwm_btn wwm_btn--ghost" type="button" data-wwm-clear>移除</button>
+        </div>
+      </div>
+      <input class="wwm_video__input" type="file" accept="video/*" hidden>
+    </div>
+
+    <div class="wwm_note">
+      本段视频依次展示：① 任务三 · 图片查看器的双指缩放（开头约 1 秒）② 任务四 · 摇一摇抽菜谱（后续约 10 秒）。
+    </div>
+  </section>
+
+  <!-- ========================= 发布信息 ========================= -->
+  <section class="wwm_sec">
+    <h2>发布与提交清单</h2>
+    <p class="wwm_sec__sub">GitHub Pages 已发布，可直接在线访问</p>
+    <div class="wwm_tblbox">
+      <table>
+        <thead><tr><th>项目</th><th>地址 / 位置</th></tr></thead>
+        <tbody>
+          <tr><td>本提交页</td><td><code>class/mobile-submit.html</code></td></tr>
+          <tr><td>课程主页</td><td><code>class/mobile-events.html</code></td></tr>
+          <tr><td>任务二</td><td><code>class/mobile-gesture.html</code></td></tr>
+          <tr><td>任务三</td><td><code>class/mobile-zoom.html</code></td></tr>
+          <tr><td>任务四</td><td><code>class/mobile-sensor.html</code></td></tr>
+          <tr><td>演示视频目录</td><td><code>class/videos/</code></td></tr>
+          <tr><td>AI 提示词记录</td><td><code>wwm_prompt.md</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="wwm_note wwm_note--ok">
+      命名规范：所有 CSS 类名、id、JS 变量统一使用 <code>wwm_</code> / <code>wwm-</code> 前缀；每个页面文件头注明姓名与学号。
+    </div>
+  </section>
+
+  <p class="wwm_footer">姓名：王伟民　学号：617　高级网页设计 · 移动端事件课堂实践 · 2026-2027-1</p>
+</div>
+
+<script>
+/* 视频没上传时显示占位提示；支持选本地文件即时预览 */
+(function () {
+  var wwm_boxes = document.querySelectorAll('.wwm_video');
+
+  for (var wwm_i = 0; wwm_i < wwm_boxes.length; wwm_i++) {
+    (function (wwm_box) {
+      var wwm_video = wwm_box.querySelector('video');
+      var wwm_source = wwm_box.querySelector('source');
+      var wwm_input = wwm_box.querySelector('.wwm_video__input');
+      var wwm_file = wwm_box.querySelector('.wwm_video__file');
+      var wwm_objUrl = null;
+
+      function wwm_markEmpty() {
+        if (wwm_objUrl) { return; }
+        wwm_box.classList.add('wwm_video--empty');
+      }
+
+      wwm_video.addEventListener('error', wwm_markEmpty);
+      if (wwm_source) { wwm_source.addEventListener('error', wwm_markEmpty); }
+
+      var wwm_picks = wwm_box.querySelectorAll('[data-wwm-pick]');
+      for (var wwm_j = 0; wwm_j < wwm_picks.length; wwm_j++) {
+        wwm_picks[wwm_j].addEventListener('click', function () { wwm_input.click(); });
+      }
+
+      var wwm_clear = wwm_box.querySelector('[data-wwm-clear]');
+      wwm_clear.addEventListener('click', function () {
+        if (wwm_objUrl) { URL.revokeObjectURL(wwm_objUrl); wwm_objUrl = null; }
+        wwm_video.removeAttribute('src');
+        wwm_video.load();
+        wwm_box.classList.remove('wwm_video--ready');
+        wwm_box.classList.add('wwm_video--empty');
+        wwm_input.value = '';
+        wwm_file.textContent = '未选择文件';
+        wwm_file.classList.remove('wwm_video__file--on');
+      });
+
+      wwm_input.addEventListener('change', function () {
+        var wwm_f = wwm_input.files && wwm_input.files[0];
+        if (!wwm_f) { return; }
+        if (wwm_f.type.indexOf('video/') !== 0) {
+          wwm_file.textContent = '请选择视频文件';
+          wwm_file.classList.remove('wwm_video__file--on');
+          return;
+        }
+        if (wwm_objUrl) { URL.revokeObjectURL(wwm_objUrl); }
+        wwm_objUrl = URL.createObjectURL(wwm_f);
+        wwm_video.src = wwm_objUrl;
+        wwm_video.load();
+        wwm_box.classList.remove('wwm_video--empty');
+        wwm_box.classList.add('wwm_video--ready');
+        wwm_file.textContent = wwm_f.name;
+        wwm_file.classList.add('wwm_video__file--on');
+        var wwm_play = wwm_video.play();
+        if (wwm_play && wwm_play.catch) { wwm_play.catch(function () {}); }
+      });
+
+      // 兜底：3 秒内拿不到任何元数据，也按"未上传"处理
+      setTimeout(function () {
+        if (!wwm_video.duration || isNaN(wwm_video.duration)) { wwm_markEmpty(); }
+      }, 3000);
+    })(wwm_boxes[wwm_i]);
+  }
+})();
+</script>
+</body>
+</html>

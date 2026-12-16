@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!-- 姓名：王伟民　学号：617　任务二：手势卡片（左右滑动切换内容） -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>手势卡片 · 左右滑动切换</title>
+<style>
+/* ===== 首页风格主题：米黄纸感 + 衬线体 + 硬边框 ===== */
+:root{--blue:#1455d9;--blue-dark:#10254a;--lime:#d8f06b;--coral:#f06b4f;--ink:#10203a;--paper:#f4f1e9;--muted:#647084}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman","Noto Serif SC",serif;line-height:1.7;-webkit-text-size-adjust:100%}
+a{color:inherit}
+code{background:#efe9db;color:#8a2b12;padding:2px 6px;font-family:Consolas,"Courier New",monospace;font-size:13px}
+pre{margin:14px 0;padding:15px;background:var(--blue-dark);border:2px solid var(--ink);border-radius:0;color:#e1e8f4;overflow-x:auto;font:12.5px/1.65 Consolas,"Courier New",monospace}
+
+.wwm_wrap{width:min(720px,calc(100% - 36px));margin:auto;padding:22px 0 52px}
+
+/* 页头 */
+.wwm_head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.wwm_head h1{margin:0;font-size:clamp(1.6rem,4vw,2.2rem);font-weight:normal;letter-spacing:.02em}
+.wwm_head p{margin:4px 0 0;color:var(--muted);font:12.5px "Trebuchet MS",sans-serif}
+.wwm_back{padding-top:6px;color:var(--blue);font:bold 13px "Trebuchet MS",sans-serif;text-decoration:none;white-space:nowrap}
+.wwm_back:hover{color:var(--coral);text-decoration:underline}
+
+/* 卡片舞台 */
+.wwm_stage{position:relative;overflow:hidden;background:#fff;border:2px solid var(--ink);border-radius:0;box-shadow:12px 12px 0 var(--coral);touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.wwm_track{display:flex;transition:transform .3s cubic-bezier(.25,.8,.3,1);will-change:transform}
+.wwm_slide{position:relative;display:flex;flex:0 0 100%;flex-direction:column;justify-content:flex-end;min-height:300px;padding:26px 22px;color:#fff}
+.wwm_slide__no{position:absolute;top:18px;left:22px;padding:4px 10px;background:var(--lime);border:1px solid var(--ink);border-radius:0;color:var(--ink);font:bold 11px "Trebuchet MS",sans-serif;letter-spacing:.12em}
+.wwm_slide h2{margin:0 0 8px;font-size:1.75rem;font-weight:normal;letter-spacing:.02em}
+.wwm_slide p{margin:0;color:rgba(255,255,255,.92);font-size:.95rem}
+.wwm_slide__tag{align-self:flex-start;margin-top:14px;padding:5px 12px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.55);border-radius:0;font:12px "Trebuchet MS",sans-serif}
+.wwm_s1{background:linear-gradient(135deg,#10254a 0%,#1455d9 100%)}
+.wwm_s2{background:linear-gradient(135deg,#8f2d16 0%,#f06b4f 100%)}
+.wwm_s3{background:linear-gradient(135deg,#2f3d0f 0%,#8a9c22 100%)}
+.wwm_s4{background:linear-gradient(135deg,#10203a 0%,#4a5b78 100%)}
+
+/* 控制条 */
+.wwm_bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
+.wwm_nav{width:44px;height:44px;background:#fffdf8;border:2px solid var(--ink);border-radius:0;color:var(--blue);font-size:20px;line-height:1;cursor:pointer;transition:background .2s,color .2s}
+.wwm_nav:active{background:var(--lime);color:var(--ink)}
+.wwm_nav:disabled{opacity:.35;cursor:not-allowed}
+.wwm_count{color:var(--ink);font:14px "Trebuchet MS",sans-serif}
+.wwm_count b{color:var(--blue);font-size:17px}
+
+.wwm_dots{display:flex;justify-content:center;gap:7px;margin-top:16px}
+.wwm_dot{width:22px;height:6px;background:#d8d0bd;border:1px solid var(--ink);border-radius:0;transition:background .2s}
+.wwm_dot.wwm_dot--on{background:var(--blue)}
+
+/* 边界提示 */
+.wwm_toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);padding:10px 18px;background:var(--ink);border:2px solid var(--lime);border-radius:0;color:var(--lime);font:13.5px "Trebuchet MS",sans-serif;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:99}
+.wwm_toast.wwm_toast--show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* 说明区 */
+.wwm_sec{margin-top:24px;padding:24px 22px;background:#fffdf8;border:2px solid var(--ink);border-radius:0}
+.wwm_sec h3{margin:0 0 12px;padding:0 0 8px;border-bottom:2px solid var(--ink);font-size:1.2rem;font-weight:normal}
+.wwm_sec ul{margin:0;padding-left:20px;font-size:.98rem}
+.wwm_sec li{margin:6px 0}
+.wwm_note{margin:14px 0 0;padding:11px 14px;background:#fffdf8;border:2px solid var(--ink);border-left:12px solid var(--lime);border-radius:0;color:var(--muted);font:13.5px "Trebuchet MS",sans-serif}
+.wwm_footer{margin-top:24px;color:var(--muted);font:13px "Trebuchet MS",sans-serif;text-align:center}
+    </style>
+</head>
+<body>
+<div class="wwm_wrap">
+
+  <div class="wwm_head">
+    <div>
+      <h1>手势卡片</h1>
+      <p>任务二 · 左右滑动切换中华美食</p>
+    </div>
+    <a class="wwm_back" href="mobile-events.html">← 返回课程</a>
+  </div>
+
+  <!-- ===== 卡片 ===== -->
+  <div class="wwm_stage" id="wwmStage">
+    <div class="wwm_track" id="wwmTrack">
+      <div class="wwm_slide wwm_s1">
+        <span class="wwm_slide__no">01 / 北京</span>
+        <h2>北京烤鸭</h2>
+        <p>皮脆肉嫩，片成薄片配荷叶饼、甜面酱和葱丝，卷起来一口下去。</p>
+        <span class="wwm_slide__tag">挂炉果木烤制</span>
+      </div>
+      <div class="wwm_slide wwm_s2">
+        <span class="wwm_slide__no">02 / 四川</span>
+        <h2>麻婆豆腐</h2>
+        <p>麻辣鲜香烫，豆腐嫩滑不碎，一勺盖在米饭上能多吃两碗。</p>
+        <span class="wwm_slide__tag">麻 · 辣 · 烫 · 香</span>
+      </div>
+      <div class="wwm_slide wwm_s3">
+        <span class="wwm_slide__no">03 / 广东</span>
+        <h2>白切鸡</h2>
+        <p>皮爽肉滑骨带香，讲究原汁原味，蘸姜葱豉油才是正宗吃法。</p>
+        <span class="wwm_slide__tag">清而不淡</span>
+      </div>
+      <div class="wwm_slide wwm_s4">
+        <span class="wwm_slide__no">04 / 兰州</span>
+        <h2>兰州牛肉面</h2>
+        <p>一清二白三红四绿五黄，汤清萝卜白，辣油红亮，香菜蒜苗翠绿。</p>
+        <span class="wwm_slide__tag">一清二白三红四绿</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="wwm_bar">
+    <button class="wwm_nav" id="wwmPrev" type="button" aria-label="上一道">‹</button>
+    <div class="wwm_count">第 <b id="wwmIndex">1</b> / 4 张</div>
+    <button class="wwm_nav" id="wwmNext" type="button" aria-label="下一道">›</button>
+  </div>
+
+  <div class="wwm_dots" id="wwmDots">
+    <span class="wwm_dot wwm_dot--on"></span>
+    <span class="wwm_dot"></span>
+    <span class="wwm_dot"></span>
+    <span class="wwm_dot"></span>
+  </div>
+
+  <div class="wwm_toast" id="wwmToast"></div>
+
+  <!-- ===== 说明 ===== -->
+  <section class="wwm_sec">
+    <h3>实现要点</h3>
+    <ul>
+      <li><code>touchstart</code> 记下起点横坐标，<code>touchend</code> 用 <code>changedTouches[0]</code> 算横向位移。</li>
+      <li>阈值 <strong>40px</strong>：短距离误触不切换；纵向位移大于横向时视为滚动，也不切换。</li>
+      <li>冷却 <strong>300ms</strong>：快速连滑只响应一次，不会一次跳两张。</li>
+      <li>容器用 <code>touch-action: pan-y</code>：横向手势归代码，纵向仍交给浏览器滚动页面。</li>
+      <li>切换用 <code>transform: translateX</code> + <code>transition: .3s</code>，滑到边界弹提示。</li>
+    </ul>
+    <pre>wwm_stage.addEventListener('touchstart', function (e) {
+  if (wwm_locked) return;                       // 冷却中
+  wwm_startX = e.touches[0].clientX;
+  wwm_startY = e.touches[0].clientY;
+}, { passive: true });
+
+wwm_stage.addEventListener('touchend', function (e) {
+  var wwm_t = e.changedTouches[0];              // 抬手必须用它
+  var wwm_dx = wwm_t.clientX - wwm_startX;
+  var wwm_dy = wwm_t.clientY - wwm_startY;
+
+  if (Math.abs(wwm_dx) &lt; 40) return;            // 算点击，不切换
+  if (Math.abs(wwm_dy) &gt; Math.abs(wwm_dx)) return; // 纵向滚动，不切换
+
+  wwm_locked = true;                            // 加锁，300ms 后释放
+  setTimeout(function () { wwm_locked = false; }, 300);
+
+  wwm_go(wwm_dx &lt; 0 ? 1 : -1);                  // 左滑下一张，右滑上一张
+}, { passive: true });</pre>
+  </section>
+
+  <section class="wwm_sec">
+    <h3>验收自查</h3>
+    <ul>
+      <li>① 短距离误触（小于 40px）不会切换 —— 已用阈值拦截。</li>
+      <li>② 快速连续滑动不会跳两张 —— 已用 300ms 冷却加锁。</li>
+      <li>③ 手机上拖动时页面不会跟着上下滚动 —— 容器已设 <code>touch-action: pan-y</code>。</li>
+    </ul>
+    <div class="wwm_note">手机上左右滑动卡片即可切换；电脑上可用下方箭头按钮或设备模式模拟触摸。</div>
+  </section>
+
+  <p class="wwm_footer">姓名：王伟民　学号：617　高级网页设计 · 移动端触摸交互</p>
+</div>
+
+<script>
+(function () {
+  var wwm_stage = document.getElementById('wwmStage');
+  var wwm_track = document.getElementById('wwmTrack');
+  var wwm_indexEl = document.getElementById('wwmIndex');
+  var wwm_prevBtn = document.getElementById('wwmPrev');
+  var wwm_nextBtn = document.getElementById('wwmNext');
+  var wwm_dots = document.querySelectorAll('#wwmDots .wwm_dot');
+  var wwm_toast = document.getElementById('wwmToast');
+
+  var wwm_TOTAL = 4;          // 共 4 道菜
+  var wwm_THRESHOLD = 40;     // 滑动阈值 40px，小于它算点击
+  var wwm_COOLDOWN = 300;     // 冷却 300ms，防止一次滑动跳两张
+
+  var wwm_index = 0;
+  var wwm_startX = 0;
+  var wwm_startY = 0;
+  var wwm_locked = false;     // 冷却锁
+  var wwm_toastTimer = null;
+
+  // 渲染：位移轨道 + 更新计数/圆点/按钮状态
+  function wwm_render() {
+    wwm_track.style.transform = 'translateX(' + (-wwm_index * 100) + '%)';
+    wwm_indexEl.textContent = wwm_index + 1;
+    for (var i = 0; i < wwm_dots.length; i++) {
+      wwm_dots[i].classList.toggle('wwm_dot--on', i === wwm_index);
+    }
+    wwm_prevBtn.disabled = (wwm_index === 0);
+    wwm_nextBtn.disabled = (wwm_index === wwm_TOTAL - 1);
+  }
+
+  function wwm_showToast(wwm_text) {
+    wwm_toast.textContent = wwm_text;
+    wwm_toast.classList.add('wwm_toast--show');
+    clearTimeout(wwm_toastTimer);
+    wwm_toastTimer = setTimeout(function () {
+      wwm_toast.classList.remove('wwm_toast--show');
+    }, 1400);
+  }
+
+  // dir = 1 下一张，-1 上一张
+  function wwm_go(wwm_dir) {
+    var wwm_target = wwm_index + wwm_dir;
+
+    if (wwm_target < 0) {
+      wwm_showToast('已经是第一张了');
+      return;
+    }
+    if (wwm_target > wwm_TOTAL - 1) {
+      wwm_showToast('已经是最后一张了');
+      return;
+    }
+    wwm_index = wwm_target;
+    wwm_render();
+  }
+
+  /* ---------- 触摸手势 ---------- */
+  wwm_stage.addEventListener('touchstart', function (e) {
+    if (wwm_locked) return;                     // 冷却中不记录新起点
+    if (e.touches.length > 1) return;           // 多指不处理
+    wwm_startX = e.touches[0].clientX;
+    wwm_startY = e.touches[0].clientY;
+  }, { passive: true });
+
+  wwm_stage.addEventListener('touchend', function (e) {
+    if (wwm_locked) return;
+    if (!e.changedTouches || e.changedTouches.length === 0) return;
+
+    var wwm_t = e.changedTouches[0];            // 抬手时 touches 已移除该指
+    var wwm_dx = wwm_t.clientX - wwm_startX;    // 横向位移
+    var wwm_dy = wwm_t.clientY - wwm_startY;    // 纵向位移
+
+    if (Math.abs(wwm_dx) < wwm_THRESHOLD) return;              // 误触，算点击
+    if (Math.abs(wwm_dy) > Math.abs(wwm_dx)) return;           // 纵向为主，交给页面滚动
+
+    wwm_locked = true;                                          // 上锁
+    setTimeout(function () { wwm_locked = false; }, wwm_COOLDOWN);
+
+    wwm_go(wwm_dx < 0 ? 1 : -1);                                // 左滑下一张
+  }, { passive: true });
+
+  /* ---------- 桌面/无障碍备用按钮 ---------- */
+  wwm_prevBtn.addEventListener('click', function () { wwm_go(-1); });
+  wwm_nextBtn.addEventListener('click', function () { wwm_go(1); });
+
+  wwm_render();
+})();
+</script>
+</body>
+</html>
