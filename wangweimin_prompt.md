@@ -564,3 +564,11 @@ sk-****（七牛云 API Key，已脱敏）
 走免费方案（Render + TiDB Cloud 永久部署，新增 render.yaml 部署配置）
 ` 
 
+
+
+## 2026-12-17 14:26 | DeepSeek-V4.1-Flash
+
+` 
+我要在github上发布网址（选完整功能版：Netlify + TiDB，后端改造为 Netlify 函数、新增 netlify.toml 与 netlify/functions/wwm_api.js）
+` 
+

@@ -33,13 +33,18 @@ wwm_app.use(function (wwm_err, wwm_req, wwm_res, wwm_next) {
   wwm_res.status(500).json({ code: 500, msg: '服务器内部错误：' + wwm_err.message, data: null });
 });
 
-wwm_app.listen(wwm_PORT, function () {
-  console.log('Server running at http://localhost:' + wwm_PORT);
-  console.log('健康检查：http://localhost:' + wwm_PORT + '/api/health');
+// 本地 / 常驻服务器直接运行时才监听端口；作为 Netlify 函数导入时不监听
+if (require.main === module) {
+  wwm_app.listen(wwm_PORT, function () {
+    console.log('Server running at http://localhost:' + wwm_PORT);
+    console.log('健康检查：http://localhost:' + wwm_PORT + '/api/health');
 
-  // 启动自检：建表 + 空表补数据，部署环境无需手工跑脚本
-  const { wwm_ensureSchema } = require('./utils/wwm_schema');
-  wwm_ensureSchema().catch(function (wwm_err) {
-    console.error('[schema] 初始化失败：' + wwm_err.message);
+    // 启动自检：建表 + 空表补数据，部署环境无需手工跑脚本
+    const { wwm_ensureSchema } = require('./utils/wwm_schema');
+    wwm_ensureSchema().catch(function (wwm_err) {
+      console.error('[schema] 初始化失败：' + wwm_err.message);
+    });
   });
-});
+}
+
+module.exports = wwm_app;

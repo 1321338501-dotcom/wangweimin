@@ -1,15 +1,22 @@
 {
-  "_comment": "姓名：王伟民 | 学号：24001010617 | 时间：2026-11-23 | 大模型：DeepSeek-V4.1-Flash",
+  "_comment": "姓名：王伟民 | 学号：24001010617 | 时间：2026-12-17 | 大模型：DeepSeek-V4.1-Flash",
   "name": "wwm-fullstack-project",
   "version": "1.0.0",
   "private": true,
-  "description": "全栈项目初始化实践 · 王伟民 24001010617 · 部署入口（根目录）",
+  "description": "全栈项目初始化实践 · 王伟民 24001010617 · 部署入口（根目录，含 Netlify 函数依赖）",
   "engines": {
     "node": ">=18"
   },
   "scripts": {
-    "postinstall": "npm --prefix backend install --omit=dev",
     "start": "node backend/app.js",
     "dev": "node backend/app.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "multer": "^2.5.0",
+    "mysql2": "^3.12.0",
+    "serverless-http": "^2.7.0"
   }
 }

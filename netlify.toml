@@ -1,0 +1,14 @@
+# 姓名：王伟民 | 学号：24001010617 | 时间：2026-12-17 | 大模型：DeepSeek-V4.1-Flash
+# Netlify 部署配置：frontend 作为静态站点发布，/api/* 交给 Express Serverless 函数处理
+[build]
+  publish = "frontend"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/wwm_api/:splat"
+  status = 200
+  force = true
