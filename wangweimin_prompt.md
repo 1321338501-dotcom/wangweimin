@@ -556,3 +556,11 @@ sk-****（七牛云 API Key，已脱敏）
 
 
 
+
+
+## 2026-12-17 14:10 | DeepSeek-V4.1-Flash
+
+` 
+走免费方案（Render + TiDB Cloud 永久部署，新增 render.yaml 部署配置）
+` 
+

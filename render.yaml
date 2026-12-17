@@ -1,0 +1,26 @@
+# 姓名：王伟民 | 学号：24001010617 | 时间：2026-12-17 | 大模型：DeepSeek-V4.1-Flash
+# Render Blueprint：Node 后端 + 静态前端同服务部署，数据库连云端 MySQL（TiDB Cloud 等）
+services:
+  - type: web
+    name: wwm-music
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    autoDeploy: true
+    healthCheckPath: /api/health
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_NAME
+        sync: false
+      - key: DB_SSL
+        value: "true"
